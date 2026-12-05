@@ -1,0 +1,195 @@
+# Modelo de dados
+
+Um banco PostgreSQL (`yule`) com **um schema por microsserviço**. Quem cria as tabelas é o Flyway, a partir de `backend/services/<serviço>/src/main/resources/db/migration/`. Para mudar uma tabela, crie um arquivo novo `V2__descricao.sql`. Nunca edite uma migration que já rodou.
+
+Convenções:
+- Ids são `UUID`, gerados pelo serviço. A exceção é `calendar.sabbats`, que é semeada pela migration.
+- Datas e horas são `TIMESTAMPTZ` (gravadas em UTC). Datas sem horário, como a data de um ritual, são `DATE`.
+- Os enums são gravados como texto (`VARCHAR`), com os mesmos valores que aparecem na API.
+- `user_id` existe em todas as tabelas de dados do usuário, e toda consulta filtra por ele.
+- Linhas tracejadas nos diagramas são referências por id entre serviços, sem chave estrangeira.
+
+## Visão entre serviços
+
+```mermaid
+erDiagram
+    AUTH_USERS ||--o{ DIARY_ENTRIES : "user_id"
+    AUTH_USERS ||--o{ GRIMOIRE_ITEMS : "user_id"
+    AUTH_USERS ||--o{ CALENDAR_RITUALS : "user_id"
+    DIARY_ENTRIES }o..o{ GRIMOIRE_ITEMS : "entry_grimoire_refs (cita)"
+    CALENDAR_RITUALS }o..o| DIARY_ENTRIES : "entry_id"
+```
+
+---
+
+## Schema `auth` (auth-service)
+
+```mermaid
+erDiagram
+    users ||--o{ refresh_tokens : "tem"
+    users {
+        uuid id PK
+        varchar email UK "minúsculas"
+        varchar password_hash "BCrypt"
+        varchar display_name
+        timestamptz created_at
+    }
+    refresh_tokens {
+        uuid id PK
+        uuid user_id FK
+        char token_hash UK "SHA-256 do token"
+        timestamptz expires_at
+        timestamptz revoked_at "null = ainda vale"
+        timestamptz created_at
+    }
+```
+
+| Tabela.coluna | Significado |
+|---|---|
+| `users.password_hash` | A senha nunca é guardada; só o hash BCrypt. |
+| `refresh_tokens.token_hash` | Só o hash do refresh token. O token em si existe apenas com o cliente. |
+| `refresh_tokens.revoked_at` | Preenchido no logout ou quando o token é trocado em `/auth/refresh`. |
+
+---
+
+## Schema `diary` (diary-service)
+
+```mermaid
+erDiagram
+    entries ||--o{ entry_tags : ""
+    tags ||--o{ entry_tags : ""
+    entries ||--o{ entry_grimoire_refs : "cita"
+    entries {
+        uuid id PK
+        uuid user_id
+        timestamptz entry_date "momento da entrada"
+        varchar title
+        text content
+        varchar mood "CALMA | INTUITIVA | CANSADA | INQUIETA | RADIANTE"
+        varchar moon_phase "calculado"
+        varchar moon_sign "calculado"
+        float moon_illumination "calculado, 0 a 1"
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    tags {
+        uuid id PK
+        uuid user_id
+        varchar name "minúsculas; único por usuário"
+    }
+    entry_tags {
+        uuid entry_id PK, FK
+        uuid tag_id PK, FK
+    }
+    entry_grimoire_refs {
+        uuid entry_id PK, FK
+        uuid grimoire_item_id PK "id no grimoire-service"
+    }
+```
+
+| Coluna | Valores |
+|---|---|
+| `moon_phase` | `NOVA`, `CRESCENTE`, `QUARTO_CRESCENTE`, `GIBOSA_CRESCENTE`, `CHEIA`, `GIBOSA_MINGUANTE`, `QUARTO_MINGUANTE`, `MINGUANTE` |
+| `moon_sign` | `ARIES`, `TOURO`, `GEMEOS`, `CANCER`, `LEAO`, `VIRGEM`, `LIBRA`, `ESCORPIAO`, `SAGITARIO`, `CAPRICORNIO`, `AQUARIO`, `PEIXES` |
+
+- As três colunas `moon_*` são calculadas a partir de `entry_date` sempre que a entrada é criada ou alterada.
+- As tags são criadas automaticamente quando aparecem numa entrada pela primeira vez.
+
+---
+
+## Schema `grimoire` (grimoire-service)
+
+```mermaid
+erDiagram
+    items ||--o{ item_links : "from_item_id"
+    items ||--o{ item_links : "to_item_id"
+    files |o--o{ items : "image_file_id"
+    items {
+        uuid id PK
+        uuid user_id
+        varchar type "CRISTAL | ERVA | TAROT | DEIDADE | RITUAL | CORRESPONDENCIA"
+        varchar name
+        varchar summary "uma linha"
+        text notes "anotações livres"
+        jsonb properties "lista de {label, value}"
+        uuid image_file_id FK
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    item_links {
+        uuid id PK
+        uuid user_id
+        uuid from_item_id FK
+        uuid to_item_id FK
+        timestamptz created_at
+    }
+    files {
+        uuid id PK
+        uuid user_id
+        varchar original_name
+        varchar content_type "image/jpeg | png | webp | gif"
+        bigint size_bytes
+        varchar storage_path "relativo a FILES_DIR"
+        timestamptz created_at
+    }
+```
+
+- `items.properties` é `jsonb` porque cada tipo de ficha tem campos diferentes. Um cristal tem Elemento, Astro e Chakra; uma carta de tarô tem Arcano e Signo. Exemplo: `[{"label":"Elemento","value":"Ar"},{"label":"Chakra","value":"Coronário"}]`.
+- `item_links` guarda a ligação uma vez só, mas a API mostra a ligação nas duas fichas. Ligar A→B e depois B→A dá erro 409. Ao apagar uma ficha, as ligações dela somem junto (`ON DELETE CASCADE`).
+- Os arquivos de imagem ficam no volume Docker `files` (`/data/files/<user_id>/<file_id>`). No banco fica só o registro.
+
+---
+
+## Schema `calendar` (calendar-service)
+
+```mermaid
+erDiagram
+    sabbats {
+        smallint id PK
+        varchar name
+        varchar hemisphere "SUL | NORTE"
+        varchar kind "FIXO | SOLAR"
+        smallint month "se FIXO"
+        smallint day "se FIXO"
+        float solar_longitude "se SOLAR: 0, 90, 180, 270"
+        varchar description
+    }
+    rituals {
+        uuid id PK
+        uuid user_id
+        varchar name
+        date ritual_date
+        varchar intention
+        text materials
+        text notes
+        uuid entry_id "entrada no diary-service (opcional)"
+        timestamptz created_at
+        timestamptz updated_at
+    }
+```
+
+`sabbats` traz as **regras** da Roda do Ano, semeadas pela migration. A data de cada ano é calculada na hora:
+
+| Hemisfério sul | Regra | Data em 2026 |
+|---|---|---|
+| Lughnasadh | fixo 1º/fev | 2026-02-01 |
+| Mabon | Sol a 0° (equinócio de março) | 2026-03-20 |
+| Samhain | fixo 1º/mai | 2026-05-01 |
+| Yule | Sol a 90° (solstício de junho) | 2026-06-21 |
+| Imbolc | fixo 1º/ago | 2026-08-01 |
+| Ostara | Sol a 180° (equinócio de setembro) | 2026-09-22 |
+| Beltane | fixo 31/out | 2026-10-31 |
+| Litha | Sol a 270° (solstício de dezembro) | 2026-12-21 |
+
+O hemisfério norte tem os mesmos 8 sabbats com as datas trocadas. Para usá-lo, passe `?hemisphere=NORTE` nas rotas de calendário.
+
+## Acessar o banco
+
+Com o `docker compose` rodando, o banco fica em `localhost:5433`, banco `yule`. O usuário administrador e a senha vêm do `.env`; os padrões de desenvolvimento são `yule_admin` / `admin_dev`.
+
+```bash
+docker compose exec postgres psql -U yule_admin -d yule
+\dn                      -- lista os schemas
+\dt diary.*              -- tabelas do diário
+SELECT * FROM calendar.sabbats WHERE hemisphere = 'SUL';
+```

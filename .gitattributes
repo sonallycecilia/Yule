@@ -1,0 +1,5 @@
+* text=auto
+# Scripts que rodam dentro de containers Linux precisam de LF
+*.sh    text eol=lf
+gradlew text eol=lf
+*.bat   text eol=crlf

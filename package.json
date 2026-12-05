@@ -1,0 +1,15 @@
+{
+  "name": "yule",
+  "private": true,
+  "description": "Atalhos para rodar o projeto inteiro. Não tem dependências: o frontend e o mobile têm os próprios package.json.",
+  "scripts": {
+    "start": "node scripts/yule.mjs subir",
+    "stop": "node scripts/yule.mjs parar",
+    "status": "node scripts/yule.mjs status",
+    "logs": "node scripts/yule.mjs logs",
+    "test:api": "node scripts/smoke-test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,39 @@
+# auth-service — cadastro, login e emissão de tokens (JWT).
+# Todas as variáveis ${...} têm valor padrão para rodar localmente; no Docker elas vêm do docker-compose.yml.
+spring:
+  application:
+    name: auth-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/yule}
+    username: ${DB_USER:auth_svc}
+    password: ${DB_PASSWORD:auth_dev}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate          # o schema é criado só pelo Flyway (src/main/resources/db/migration)
+    properties:
+      hibernate.default_schema: auth
+  flyway:
+    default-schema: auth
+    schemas: auth
+    create-schemas: false
+
+server:
+  port: ${PORT:8081}
+  forward-headers-strategy: framework
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+yule:
+  jwt:
+    secret: ${JWT_SECRET:dev-only-secret-troque-em-producao-0123456789}
+    access-token-ttl: ${ACCESS_TOKEN_TTL:PT15M}
+    refresh-token-ttl: ${REFRESH_TOKEN_TTL:P30D}
+  security:
+    public-paths: /auth/register,/auth/login,/auth/refresh,/auth/logout
+  openapi:
+    description: Cadastro, login e renovação de tokens. Emite os JWT que os outros serviços aceitam.

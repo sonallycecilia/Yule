@@ -1,0 +1,37 @@
+# calendar-service — Lua de hoje, calendário do mês, Roda do Ano (sabbats) e rituais.
+spring:
+  application:
+    name: calendar-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/yule}
+    username: ${DB_USER:calendar_svc}
+    password: ${DB_PASSWORD:calendar_dev}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.default_schema: calendar
+  flyway:
+    default-schema: calendar
+    schemas: calendar
+    create-schemas: false
+
+server:
+  port: ${PORT:8084}
+  forward-headers-strategy: framework
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+yule:
+  timezone: ${YULE_TIMEZONE:America/Sao_Paulo}   # define o que é "hoje" e em que dia cai cada evento
+  jwt:
+    secret: ${JWT_SECRET:dev-only-secret-troque-em-producao-0123456789}
+  security:
+    public-paths: /today,/sabbats      # dados astronômicos, sem nada do usuário
+  openapi:
+    description: Lua de hoje, calendário mensal (fases + sabbats + rituais), Roda do Ano e rituais.

@@ -1,0 +1,43 @@
+# Segredos
+.env
+.env.*
+!.env.example
+
+# Node / frontend / mobile
+node_modules/
+dist/
+*.local
+npm-debug.log*
+
+# Gradle / Kotlin (backend)
+.gradle/
+build/
+.kotlin/
+!gradle/wrapper/gradle-wrapper.jar
+backend/services/*/data/
+# Saída de compilação da extensão Java/Kotlin do VS Code
+backend/**/bin/
+.project
+.classpath
+.settings/
+
+# Android (Capacitor): a pasta mobile/android é versionada, só os arquivos gerados ficam de fora
+mobile/android/.gradle/
+mobile/android/app/build/
+mobile/android/build/
+mobile/android/local.properties
+mobile/android/app/src/main/assets/public/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# IDEs e sistema
+.idea/
+*.iml
+.vscode/*
+.claude/
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+*.log

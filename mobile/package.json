@@ -1,0 +1,22 @@
+{
+  "name": "yule-mobile",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "App Android (e iOS no futuro) do Yule: empacota o build do frontend com Capacitor.",
+  "scripts": {
+    "build:web": "npm --prefix ../frontend run build",
+    "sync": "npm run build:web && cap sync",
+    "android": "cap open android",
+    "run:android": "npm run sync && cap run android",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.0",
+    "@capacitor/core": "^9.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.1.0",
+    "typescript": "^5.9.3"
+  }
+}

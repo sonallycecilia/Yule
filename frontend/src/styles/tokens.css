@@ -1,0 +1,56 @@
+/* Yule — gerado de docs/design-system/tokens.json */
+:root {
+  --noite: #12101f;
+  --noite-elevada: #1c1930;
+  --ametista-suave: #2e2552;
+  --linha: #2f2a4a;
+  --contorno: #6a6390;
+  --luar: #ece6d8;
+  --nevoa: #a29cb8;
+  --ametista: #8b6fd6;
+  --ouro: #d9b26a;
+  --salvia: #8fb89a;
+  --brasa: #e07a6a;
+  --lua: #ece6d8;
+  --font-serif: "Cormorant Garamond", "Cormorant", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-4: 16px;
+  --space-8: 32px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-full: 9999px;
+  color-scheme: dark;
+}
+
+/* Tema Dia: mesmos nomes de token, valores claros. Ativado por <html data-tema="dia">. */
+:root[data-tema="dia"] {
+  --noite: #f6f1e6;
+  --noite-elevada: #ebe3d2;
+  --ametista-suave: #e3d9f0;
+  --linha: #dbd1bd;
+  --contorno: #857a68;
+  --luar: #231e33;
+  --nevoa: #5c5670;
+  --ametista: #5b3fa8;
+  --ouro: #86601c;
+  --salvia: #336648;
+  --brasa: #a8402c;
+  --lua: #9c701c;
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: var(--noite);
+  color: var(--luar);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 26px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ametista);
+  outline-offset: 2px;
+}

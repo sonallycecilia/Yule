@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  /* Metadados: “LUA CRESCENTE · ÁRIES” */
+  .rotulo {
+    @apply text-rotulo uppercase tracking-[0.08em] text-nevoa;
+  }
+}

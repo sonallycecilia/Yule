@@ -1,0 +1,36 @@
+# diary-service — entradas do diário e tags. Calcula a Lua de cada entrada ao salvar.
+spring:
+  application:
+    name: diary-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/yule}
+    username: ${DB_USER:diary_svc}
+    password: ${DB_PASSWORD:diary_dev}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.default_schema: diary
+      hibernate.default_batch_fetch_size: 50
+  flyway:
+    default-schema: diary
+    schemas: diary
+    create-schemas: false
+
+server:
+  port: ${PORT:8082}
+  forward-headers-strategy: framework
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+yule:
+  timezone: ${YULE_TIMEZONE:America/Sao_Paulo}   # usado para interpretar os filtros from/to (datas sem horário)
+  jwt:
+    secret: ${JWT_SECRET:dev-only-secret-troque-em-producao-0123456789}
+  openapi:
+    description: Entradas do diário (com fase, signo e iluminação da Lua calculados ao salvar) e tags.

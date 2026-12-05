@@ -1,0 +1,40 @@
+# grimoire-service — fichas do grimório (cristais, ervas, tarô…), ligações entre fichas e upload de imagens.
+spring:
+  application:
+    name: grimoire-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/yule}
+    username: ${DB_USER:grimoire_svc}
+    password: ${DB_PASSWORD:grimoire_dev}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.default_schema: grimoire
+  flyway:
+    default-schema: grimoire
+    schemas: grimoire
+    create-schemas: false
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+server:
+  port: ${PORT:8083}
+  forward-headers-strategy: framework
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+yule:
+  files:
+    dir: ${FILES_DIR:./data/files}       # no Docker: volume "files" montado em /data/files
+  jwt:
+    secret: ${JWT_SECRET:dev-only-secret-troque-em-producao-0123456789}
+  openapi:
+    description: Fichas do grimório, ligações entre fichas e imagens.

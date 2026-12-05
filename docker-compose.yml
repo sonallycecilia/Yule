@@ -1,0 +1,107 @@
+# Yule — ambiente completo em containers.
+#   docker compose up --build      → sobe tudo; abra http://localhost:8080
+# Variáveis: copie .env.example para .env e troque as senhas. Sem .env, valem os padrões de desenvolvimento abaixo.
+
+name: yule
+
+x-service-env: &service-env
+  JWT_SECRET: ${JWT_SECRET:-dev-only-secret-troque-em-producao-0123456789}
+  YULE_TIMEZONE: ${YULE_TIMEZONE:-America/Sao_Paulo}
+  DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-yule}
+
+x-service: &service
+  restart: unless-stopped
+  depends_on:
+    postgres:
+      condition: service_healthy
+  networks: [backend]
+
+services:
+  # ——— Banco de dados ———
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-yule}
+      POSTGRES_USER: ${POSTGRES_USER:-yule_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-admin_dev}
+      AUTH_DB_PASSWORD: ${AUTH_DB_PASSWORD:-auth_dev}
+      DIARY_DB_PASSWORD: ${DIARY_DB_PASSWORD:-diary_dev}
+      GRIMOIRE_DB_PASSWORD: ${GRIMOIRE_DB_PASSWORD:-grimoire_dev}
+      CALENDAR_DB_PASSWORD: ${CALENDAR_DB_PASSWORD:-calendar_dev}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend/database/init:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-5433}:5432"   # acesso local (DBeaver, psql, serviços rodando fora do Docker)
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [backend]
+
+  # ——— Microsserviços (mesma imagem base, muda o argumento SERVICE) ———
+  auth-service:
+    <<: *service
+    build: { context: ./backend, args: { SERVICE: auth-service } }
+    image: yule/auth-service
+    environment:
+      <<: *service-env
+      DB_USER: auth_svc
+      DB_PASSWORD: ${AUTH_DB_PASSWORD:-auth_dev}
+
+  diary-service:
+    <<: *service
+    build: { context: ./backend, args: { SERVICE: diary-service } }
+    image: yule/diary-service
+    environment:
+      <<: *service-env
+      DB_USER: diary_svc
+      DB_PASSWORD: ${DIARY_DB_PASSWORD:-diary_dev}
+
+  grimoire-service:
+    <<: *service
+    build: { context: ./backend, args: { SERVICE: grimoire-service } }
+    image: yule/grimoire-service
+    environment:
+      <<: *service-env
+      DB_USER: grimoire_svc
+      DB_PASSWORD: ${GRIMOIRE_DB_PASSWORD:-grimoire_dev}
+      FILES_DIR: /data/files
+    volumes:
+      - files:/data/files
+
+  calendar-service:
+    <<: *service
+    build: { context: ./backend, args: { SERVICE: calendar-service } }
+    image: yule/calendar-service
+    environment:
+      <<: *service-env
+      DB_USER: calendar_svc
+      DB_PASSWORD: ${CALENDAR_DB_PASSWORD:-calendar_dev}
+
+  # ——— Frontend (React estático) ———
+  web:
+    build: ./frontend
+    image: yule/web
+    restart: unless-stopped
+    networks: [backend]
+
+  # ——— Gateway: única porta pública ———
+  gateway:
+    image: nginx:1-alpine
+    restart: unless-stopped
+    volumes:
+      - ./backend/gateway/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "${GATEWAY_PORT:-8080}:80"
+    depends_on: [web, auth-service, diary-service, grimoire-service, calendar-service]
+    networks: [backend]
+
+volumes:
+  pgdata:     # dados do Postgres
+  files:      # imagens enviadas ao grimório
+
+networks:
+  backend:

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoje — Yule</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#12101f}
+a{color:#a29cb8;text-decoration:none}a:hover{color:#ece6d8}
+*:focus-visible{outline:2px solid #8b6fd6;outline-offset:2px}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #12101f; color: #ece6d8; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 26px">
+<header style="border-bottom: 1px solid #2f2a4a">
+<nav style="max-width: 1120px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 32px">
+<a href="#" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; font-weight: 600; color: #ece6d8">Yule</a>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; flex: 1 1 auto; font-size: 14px">
+<a href="#" style="color: #ece6d8; font-weight: 600" aria-current="page">Hoje</a>
+<a href="#">Diário</a>
+<a href="#">Grimório</a>
+<a href="#">Tarô</a>
+<a href="#">Calendário</a>
+</div>
+<a href="#" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 6px; background: #d9b26a; color: #12101f; font-size: 14px; font-weight: 600">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nova entrada</a>
+<button type="button" aria-label="Alternar tema claro e escuro" style="width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; border: 1px solid #6a6390; background: transparent; color: #ece6d8; cursor: pointer; margin-left: -16px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</nav>
+</header>
+
+<main style="max-width: 1120px; margin: 0 auto; padding: 48px 32px 64px; display: flex; flex-direction: column; gap: 48px">
+
+<section style="display: flex; flex-wrap: wrap; gap: 32px; align-items: stretch">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; gap: 32px; align-items: center; flex-wrap: wrap">
+<svg width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="Lua minguante, 12% iluminada" style="flex: 0 0 auto">
+<circle cx="80" cy="80" r="72" fill="#ece6d8"/>
+<circle cx="100" cy="80" r="70" fill="#12101f"/>
+<circle cx="80" cy="80" r="72" fill="none" stroke="#2f2a4a" stroke-width="1"/>
+</svg>
+<div style="flex: 1 1 320px; min-width: 0">
+<p style="margin: 0 0 8px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; color: #a29cb8">SÁBADO, 5 DE DEZEMBRO</p>
+<h1 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 48px; line-height: 52px; font-weight: 500">Lua Minguante em Escorpião</h1>
+<p style="margin: 12px 0 0; color: #a29cb8">12% iluminada · Lua Nova na terça, 8 de dezembro, às 21h51</p>
+</div>
+</div>
+<div style="flex: 1 1 280px; background: #1c1930; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; color: #a29cb8">PRÓXIMO SABBAT</p>
+<p style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 32px; line-height: 38px; font-weight: 500; color: #d9b26a">Litha</p>
+<p style="margin: 0; font-size: 14px; line-height: 20px">Solstício de verão · 21 de dezembro</p>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: #a29cb8">Faltam 16 dias</p>
+</div>
+</section>
+
+<section style="background: #1c1930; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<label for="rapida" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; line-height: 28px; font-weight: 600">Como foi sua noite?</label>
+<textarea id="rapida" rows="3" placeholder="Escreva o que sentiu, sonhou ou percebeu…" style="width: 100%; box-sizing: border-box; resize: vertical; background: #12101f; color: #ece6d8; border: 1px solid #6a6390; border-radius: 6px; padding: 12px 16px; font: inherit"></textarea>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between">
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: #a29cb8">A fase da lua e o signo entram sozinhos na entrada.</p>
+<button type="button" style="min-height: 44px; padding: 0 20px; border-radius: 6px; border: 1px solid #6a6390; background: transparent; color: #ece6d8; font: 600 14px Inter, sans-serif; cursor: pointer">Salvar no diário</button>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 32px; line-height: 38px; font-weight: 500">Próximas fases</h2>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+<div style="background: #1c1930; border-radius: 12px; padding: 16px; display: flex; gap: 12px; align-items: center">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#2e2552" stroke="#6a6390"/></svg>
+<div><p style="margin: 0; font-weight: 600">Lua Nova</p><p style="margin: 0; font-size: 14px; line-height: 20px; color: #a29cb8">8 dez · Sagitário</p></div>
+</div>
+<div style="background: #1c1930; border-radius: 12px; padding: 16px; display: flex; gap: 12px; align-items: center">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#ece6d8"/><rect x="2" y="2" width="14" height="28" fill="#1c1930"/></svg>
+<div><p style="margin: 0; font-weight: 600">Quarto Crescente</p><p style="margin: 0; font-size: 14px; line-height: 20px; color: #a29cb8">17 dez · Peixes</p></div>
+</div>
+<div style="background: #2e2552; border-radius: 12px; padding: 16px; display: flex; gap: 12px; align-items: center">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#d9b26a"/></svg>
+<div><p style="margin: 0; font-weight: 600">Lua Cheia</p><p style="margin: 0; font-size: 14px; line-height: 20px; color: #a29cb8">23 dez · Câncer</p></div>
+</div>
+<div style="background: #1c1930; border-radius: 12px; padding: 16px; display: flex; gap: 12px; align-items: center">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#ece6d8"/><rect x="16" y="2" width="14" height="28" fill="#1c1930"/></svg>
+<div><p style="margin: 0; font-weight: 600">Quarto Minguante</p><p style="margin: 0; font-size: 14px; line-height: 20px; color: #a29cb8">30 dez · Libra</p></div>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap">
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 32px; line-height: 38px; font-weight: 500">Últimas entradas</h2>
+<a href="#" style="color: #8b6fd6; font-size: 14px; font-weight: 600">Ver todo o diário</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<article style="background: #1c1930; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; color: #a29cb8">3 DEZ · MINGUANTE EM LIBRA</p>
+<h3 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; line-height: 28px; font-weight: 600">[Título da entrada]</h3>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: #a29cb8">[Primeiras linhas do texto do diário aparecem aqui, cortadas em três linhas…]</p>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><span style="background: #2e2552; border-radius: 6px; padding: 2px 8px; font-size: 12px; line-height: 20px">tarô</span><span style="background: #2e2552; border-radius: 6px; padding: 2px 8px; font-size: 12px; line-height: 20px">sonhos</span></div>
+</article>
+<article style="background: #1c1930; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; color: #a29cb8">30 NOV · MINGUANTE EM VIRGEM</p>
+<h3 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; line-height: 28px; font-weight: 600">[Título da entrada]</h3>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: #a29cb8">[Primeiras linhas do texto do diário aparecem aqui, cortadas em três linhas…]</p>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><span style="background: #2e2552; border-radius: 6px; padding: 2px 8px; font-size: 12px; line-height: 20px">ritual</span></div>
+</article>
+<article style="background: #1c1930; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; color: #a29cb8">24 NOV · CHEIA EM GÊMEOS</p>
+<h3 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; line-height: 28px; font-weight: 600">[Título da entrada]</h3>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: #a29cb8">[Primeiras linhas do texto do diário aparecem aqui, cortadas em três linhas…]</p>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><span style="background: #2e2552; border-radius: 6px; padding: 2px 8px; font-size: 12px; line-height: 20px">lua cheia</span><span style="background: #2e2552; border-radius: 6px; padding: 2px 8px; font-size: 12px; line-height: 20px">cristais</span></div>
+</article>
+</div>
+</section>
+
+</main>
+</div>
+</body>
+</html>
