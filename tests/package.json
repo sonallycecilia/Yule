@@ -1,0 +1,15 @@
+{
+  "name": "yule-tests",
+  "private": true,
+  "description": "Testes do sistema (Playwright): critérios de aceite das telas e, depois, fluxos de ponta a ponta.",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:telas": "playwright test telas --project=site --project=app",
+    "test:web": "playwright test telas --project=web-site --project=web-app",
+    "relatorio": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}

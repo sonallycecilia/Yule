@@ -120,7 +120,7 @@ Ver [dados.md](dados.md). Resumo:
 - `auth`: `users`, `refresh_tokens`
 - `diary`: `entries` (com `moon_phase`, `moon_sign`, `moon_illumination` calculados ao salvar), `tags`, `entry_tags`, `entry_grimoire_refs`
 - `grimoire`: `items` (`properties jsonb`), `item_links`, `files`
-- `calendar`: `sabbats` (regras semeadas, hemisférios sul e norte), `rituals`
+- `calendar`: `sabbats` (regras semeadas, hemisférios sul e norte), `sabbat_content` (texto dos sabbats, semeado a partir de `docs/conteudo/sabbats.md`), `rituals`
 - Roda do Ano no **hemisfério sul** por padrão (Yule em junho, Litha em dezembro).
 
 ---
@@ -133,7 +133,14 @@ Ver [api/README.md](api/README.md) para todos os detalhes. Todos passam pelo gat
 POST   /auth/register | /auth/login | /auth/refresh | /auth/logout      GET /auth/me
 GET    /today                         lua do dia, próximas fases, próximo sabbat (público)
 GET    /sabbats?year=&hemisphere=     Roda do Ano (público)
+GET    /sabbats/content               significado e correspondências dos 8 sabbats (público)
+GET    /sabbats/notes                 suas notas sobre os sabbats
+PUT    /sabbats/notes/{sabbat}        cria ou substitui a sua nota
+DELETE /sabbats/notes/{sabbat}        apaga a sua nota
 GET    /calendar?month=2026-12        fases + sabbats + rituais do mês
+GET    /calendar/items?month=2026-12  fichas do grimório colocadas nos dias
+POST   /calendar/items                coloca uma ficha num dia
+DELETE /calendar/items/{id}           tira a ficha do dia
 CRUD   /rituals
 GET    /entries?tag=&phase=&from=&to=&grimoireItem=&page=&size=
 CRUD   /entries/{id}                  GET /tags
@@ -180,7 +187,15 @@ POST   /files                         GET /files/{id}
 - [x] Tabelas `sabbats` (seed da Roda do Ano, sul e norte) e `rituals`
 - [x] Endpoint `/calendar` e `/sabbats`
 - [x] CRUD de rituais ligado a entradas
-- [ ] Front: calendário mensal com fases, sabbats e entradas
+- [x] Front: Roda do Ano na aba Sabbaths, em `/sabbats` (antes `/calendario`, que hoje redireciona) (roda, lista do ano, próximo sabbat, seletor de ano e de hemisfério salvo no aparelho)
+- [x] Testes do sistema em `tests/` (Playwright): critérios de aceite contra as telas de referência e a página real
+- [x] Front: "Céu do mês" como barra lateral do site em todas as telas (recolhível, escolha salva no aparelho; no celular fica no fim da aba Sabbaths): grade do mês (fases, sabbats, rituais) e lista das transições do céu (fases com signo e hora, Sol mudando de signo, eclipses, Mercúrio/Vênus/Marte retrógrados), com detalhe do dia escolhido
+- [x] Aba Calendário (`/calendario`): painel do dia em cima (céu daquele dia e fichas do grimório colocadas nele; tabela `day_items`, rotas `/calendar/items`) e, embaixo, a grade do mês com quadrados 1×1 (Lua, sabbats, transições do céu, rituais e fichas). A barra lateral continua visível.
+- [ ] Front: entradas do diário no calendário mensal (`GET /entries?from=&to=`)
+- [x] Conteúdo dos 8 sabbats: significado e correspondências (`docs/conteudo/sabbats.md`)
+- [x] Seed do conteúdo dos sabbats na migration (H3): tabela `sabbat_content`, rota `GET /sabbats/content`, gerado por `npm run sabbats:seed`
+- [x] Front: setinha em cada sabbat da lista da Roda do Ano, que abre o significado e as correspondências
+- [x] Nota pessoal por sabbat ("Minhas percepções"): tabela `sabbat_notes`, rotas `/sabbats/notes`, editor no fim do painel de cada sabbat
 
 ### Fase 4 — App e produção
 - [x] Capacitor configurado em `mobile/`
@@ -205,7 +220,7 @@ Ver o [README](../README.md) da raiz. Resumo: `docker compose up -d --build` e a
 - **Design system:** `docs/design-system/` (`README.md` = guia de marca, `tokens.json` = fonte dos tokens, `fonts.html.txt` = tags das fontes). Versão online: https://claude.ai/artifact/7gmNEeMktEAbNx4Zq799t3
 - **Telas de referência:** `docs/telas/*.html` (abra no navegador ou com a extensão *Live Server*). Versão editável: https://claude.ai/artifact/HNuhxxTJ8W2zGr2vfHwTg1
   - `hoje-site.html`, `grimorio-site.html` (site, menu de cima com aba Tarô e botão de tema após "Nova entrada")
-  - `hoje-app.html`, `nova-entrada-app.html` (app, menu de baixo com 5 abas: Hoje, Diário, Grimório, Tarô, Calendário)
+  - `hoje-app.html`, `nova-entrada-app.html` (app, menu de baixo com 5 abas: Hoje, Diário, Grimório, Tarô, Sabbaths)
 - **Tokens no código (já aplicados):**
   - `frontend/src/styles/tokens.css` → importado no `main.tsx`
   - `frontend/tailwind.tokens.js` → `tailwind.config.js` com `theme: { extend: yule }`

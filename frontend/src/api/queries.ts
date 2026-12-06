@@ -1,8 +1,8 @@
 // Hooks do TanStack Query: cache, carregamento e atualização das telas depois de cada gravação.
 import { useEffect, useState } from 'react'
 import { keepPreviousData, useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { entriesApi, filesApi, grimoireApi } from './endpoints.ts'
-import type { EntryFilter, EntryRequest, ItemRequest, ItemType } from './types.ts'
+import { calendarApi, entriesApi, filesApi, grimoireApi } from './endpoints.ts'
+import type { EntryFilter, EntryRequest, Hemisphere, ItemRequest, ItemType } from './types.ts'
 
 /** Chaves do cache. Invalidar `keys.entries` recarrega todas as listas de entradas, com qualquer filtro. */
 export const keys = {
@@ -15,6 +15,12 @@ export const keys = {
   grimoireList: (f: { type?: ItemType; q?: string }) => ['grimoire', 'list', f] as const,
   item: (id: string) => ['grimoire', 'detail', id] as const,
   file: (id: string) => ['file', id] as const,
+  sabbats: (year: number, hemisphere: Hemisphere) => ['sabbats', year, hemisphere] as const,
+  sabbatContent: ['sabbats', 'content'] as const,
+  sabbatNotes: ['sabbat-notes'] as const,
+  dayItems: ['day-items'] as const,
+  dayItemsOf: (month: string) => ['day-items', month] as const,
+  calendarMonth: (month: string, hemisphere: Hemisphere) => ['calendar', month, hemisphere] as const,
 }
 
 // ——— Diário ———
@@ -95,6 +101,59 @@ export function useLinkItems() {
     mutationFn: ({ id, targetId, linked }: { id: string; targetId: string; linked: boolean }) =>
       linked ? grimoireApi.link(id, targetId).then(() => undefined) : grimoireApi.unlink(id, targetId),
     onSuccess: () => qc.invalidateQueries({ queryKey: keys.grimoire }),
+  })
+}
+
+// ——— Calendário ———
+
+/** As datas de um ano não mudam, então ficam em cache enquanto o app estiver aberto. */
+export const useSabbats = (year: number, hemisphere: Hemisphere) =>
+  useQuery({
+    queryKey: keys.sabbats(year, hemisphere),
+    queryFn: () => calendarApi.sabbats(year, hemisphere),
+    staleTime: Infinity,
+  })
+
+/** O texto dos sabbats só muda com uma migration nova, então fica em cache enquanto o app estiver aberto. */
+export const useSabbatContent = () =>
+  useQuery({ queryKey: keys.sabbatContent, queryFn: calendarApi.sabbatContent, staleTime: Infinity })
+
+/** Mês do calendário. Mantém o mês anterior na tela enquanto o novo carrega. */
+export const useCalendarMonth = (month: string, hemisphere: Hemisphere) =>
+  useQuery({
+    queryKey: keys.calendarMonth(month, hemisphere),
+    queryFn: () => calendarApi.month(month, hemisphere),
+    placeholderData: keepPreviousData,
+  })
+
+export const useDayItems = (month: string) =>
+  useQuery({ queryKey: keys.dayItemsOf(month), queryFn: () => calendarApi.dayItems(month), placeholderData: keepPreviousData })
+
+export function useAddDayItem() {
+  const qc = useQueryClient()
+  return useMutation({ mutationFn: calendarApi.addDayItem, onSuccess: () => qc.invalidateQueries({ queryKey: keys.dayItems }) })
+}
+
+export function useRemoveDayItem() {
+  const qc = useQueryClient()
+  return useMutation({ mutationFn: calendarApi.removeDayItem, onSuccess: () => qc.invalidateQueries({ queryKey: keys.dayItems }) })
+}
+
+export const useSabbatNotes = () => useQuery({ queryKey: keys.sabbatNotes, queryFn: calendarApi.sabbatNotes })
+
+export function useSaveSabbatNote() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: ({ sabbat, text }: { sabbat: string; text: string }) => calendarApi.saveSabbatNote(sabbat, text),
+    onSuccess: () => qc.invalidateQueries({ queryKey: keys.sabbatNotes }),
+  })
+}
+
+export function useDeleteSabbatNote() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: calendarApi.deleteSabbatNote,
+    onSuccess: () => qc.invalidateQueries({ queryKey: keys.sabbatNotes }),
   })
 }
 

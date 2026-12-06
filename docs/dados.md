@@ -154,6 +154,34 @@ erDiagram
         float solar_longitude "se SOLAR: 0, 90, 180, 270"
         varchar description
     }
+    sabbat_content {
+        varchar name PK "mesmo nome de sabbats.name"
+        text also_called "separados por vírgula"
+        text themes "separados por vírgula"
+        text meaning "parágrafos separados por linha em branco"
+        text colors "um item por linha"
+        text herbs "um item por linha"
+        text crystals "um item por linha"
+        text symbols "um item por linha"
+        text practices "um item por linha"
+        text journal_prompt
+    }
+    day_items {
+        uuid id PK
+        uuid user_id
+        date day
+        uuid item_id "ficha no grimoire-service (sem FK)"
+        varchar note "até 300"
+        timestamptz created_at
+    }
+    sabbat_notes {
+        uuid id PK
+        uuid user_id
+        varchar sabbat_name "mesmo nome de sabbat_content.name"
+        text text
+        timestamptz created_at
+        timestamptz updated_at
+    }
     rituals {
         uuid id PK
         uuid user_id
@@ -182,6 +210,12 @@ erDiagram
 | Litha | Sol a 270° (solstício de dezembro) | 2026-12-21 |
 
 O hemisfério norte tem os mesmos 8 sabbats com as datas trocadas. Para usá-lo, passe `?hemisphere=NORTE` nas rotas de calendário.
+
+`sabbat_content` guarda o **texto** de cada sabbat (significado e correspondências). É igual nos dois hemisférios, por isso a chave é o nome, sem FK para `sabbats`. Um item de lista pode terminar com uma observação entre parênteses, como "Artemísia (sonhos e intuição)", que a API devolve separada em `note`. A fonte é `docs/conteudo/sabbats.md`: depois de editar o arquivo, rode `npm run sabbats:seed`, que gera uma migration nova com `INSERT … ON CONFLICT DO UPDATE`. Não escreva esses INSERTs à mão.
+
+`sabbat_notes` guarda a nota pessoal de cada conta sobre um sabbat ("Minhas percepções"), no máximo uma por conta e sabbat (`UNIQUE (user_id, sabbat_name)`). O texto base em `sabbat_content` nunca muda por causa da nota.
+
+`day_items` guarda as fichas do grimório que a pessoa colocou em cada dia da aba Calendário, com uma nota curta opcional. Uma ficha aparece no máximo uma vez por dia (`UNIQUE (user_id, day, item_id)`). `item_id` é só o UUID da ficha: o calendar-service não chama o grimoire-service; o front junta os nomes com `GET /grimoire` e esconde as fichas que não existem mais.
 
 ## Acessar o banco
 

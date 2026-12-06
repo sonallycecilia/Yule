@@ -8,7 +8,9 @@ import { Diario, EntradaDetalhe } from './pages/Diario.tsx'
 import Grimorio from './pages/Grimorio.tsx'
 import Ficha from './pages/Ficha.tsx'
 import { EditarFicha, NovaFicha } from './pages/FichaForm.tsx'
-import { Calendario, NaoEncontrado, Tarot } from './pages/EmBreve.tsx'
+import { NaoEncontrado, Tarot } from './pages/EmBreve.tsx'
+import { Calendario } from './pages/Calendario.tsx'
+import { CalendarioMes } from './pages/CalendarioMes.tsx'
 
 export default function App() {
   return (
@@ -31,7 +33,8 @@ export default function App() {
         <Route path="grimorio/:id" element={<Ficha />} />
         <Route path="grimorio/:id/editar" element={<EditarFicha />} />
         <Route path="tarot" element={<Tarot />} />
-        <Route path="calendario" element={<Calendario />} />
+        <Route path="sabbats" element={<Calendario />} />
+        <Route path="calendario" element={<CalendarioMes />} />
         <Route path="*" element={<NaoEncontrado />} />
       </Route>
     </Routes>

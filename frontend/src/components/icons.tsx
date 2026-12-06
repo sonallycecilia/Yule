@@ -1,4 +1,4 @@
-import { BookOpen, CalendarDays, Gem, Moon, type LucideProps } from 'lucide-react'
+import { BookOpen, CalendarDays, Gem, Moon, Sparkles, type LucideProps } from 'lucide-react'
 
 /** Carta com estrela — o Lucide não tem um ícone de tarô; mesmo estilo de traço. */
 export function TarotIcon({ size = 24, strokeWidth = 1.75, ...rest }: LucideProps) {
@@ -26,5 +26,6 @@ export const NAV_ITEMS = [
   { to: '/diario', label: 'Diário', Icon: BookOpen, end: false },
   { to: '/grimorio', label: 'Grimório', Icon: Gem, end: false },
   { to: '/tarot', label: 'Tarô', Icon: TarotIcon, end: false },
+  { to: '/sabbats', label: 'Sabbaths', Icon: Sparkles, end: false },
   { to: '/calendario', label: 'Calendário', Icon: CalendarDays, end: false },
 ] as const

@@ -61,6 +61,20 @@ check('Lua de hoje', Boolean(today.moon?.phaseName), `${today.moon.phaseName} em
 check('próximo sabbat', Boolean(today.nextSabbat?.name), `${today.nextSabbat.name} em ${today.nextSabbat.date} (faltam ${today.nextSabbat.daysLeft} dias)`)
 const sabbats = await call('GET', '/sabbats?year=2026', { auth: false })
 check('8 sabbats no ano', sabbats.length === 8, sabbats.map((s) => `${s.name} ${s.date}`).join(', '))
+const content = await call('GET', '/sabbats/content', { auth: false })
+check('conteúdo dos 8 sabbats', content.length === 8 && content.every((c) => c.meaning.length >= 2 && c.meaning.length <= 4 && c.colors.length && c.herbs.length && c.crystals.length && c.symbols.length && c.practices.length),
+  content.map((c) => `${c.name} (${c.meaning.length} parágrafos)`).join(', '))
+await call('GET', '/sabbats/notes', { auth: false, expect: 401 })
+await call('PUT', '/sabbats/notes/litha', { body: { text: 'Primeira percepção' } })
+const note = await call('PUT', '/sabbats/notes/Litha', { body: { text: '  Senti o sol forte.  ' } })
+check('nota do sabbat (nome em qualquer caixa, sem espaços nas pontas)', note.sabbat === 'Litha' && note.text === 'Senti o sol forte.', JSON.stringify(note))
+const notes = await call('GET', '/sabbats/notes')
+check('uma nota por sabbat', notes.length === 1, notes.map((n) => n.sabbat).join(', '))
+await call('PUT', '/sabbats/notes/Natal', { body: { text: 'x' }, expect: 404 })
+await call('PUT', '/sabbats/notes/Litha', { body: { text: '   ' }, expect: 400 })
+await call('DELETE', '/sabbats/notes/Litha', { expect: 204 })
+await call('DELETE', '/sabbats/notes/Litha', { expect: 404 })
+await call('GET', '/calendar/items?month=2026-12', { auth: false, expect: 401 })
 
 // ——— grimoire-service ———
 console.log('\ngrimoire-service')
@@ -90,6 +104,18 @@ check('busca por tipo e texto', cristais.length === 1 && cristais[0].name === 'S
 const img = await call('GET', `/files/${file.id}`)
 check('imagem baixada', img.byteLength === png.length, `${img.byteLength} bytes`)
 await call('POST', '/grimoire', { body: { type: 'CRISTAL', name: '' }, expect: 400 })
+
+// Fichas do grimório nos dias do calendário (calendar-service guarda só o id da ficha)
+const pin = await call('POST', '/calendar/items', { body: { day: '2026-12-23', itemId: selenita.id, note: '  Lua cheia  ' }, expect: 201 })
+check('ficha no dia (nota sem espaços nas pontas)', pin.day === '2026-12-23' && pin.itemId === selenita.id && pin.note === 'Lua cheia', JSON.stringify(pin))
+await call('POST', '/calendar/items', { body: { day: '2026-12-23', itemId: selenita.id }, expect: 409 })
+await call('POST', '/calendar/items', { body: { itemId: selenita.id }, expect: 400 })
+const pins = await call('GET', '/calendar/items?month=2026-12')
+check('fichas do mês', pins.length === 1 && pins[0].id === pin.id, pins.map((p) => p.day).join(', '))
+check('outro mês vem vazio', (await call('GET', '/calendar/items?month=2027-01')).length === 0)
+await call('GET', '/calendar/items?month=dezembro', { expect: 400 })
+await call('DELETE', `/calendar/items/${pin.id}`, { expect: 204 })
+await call('DELETE', `/calendar/items/${pin.id}`, { expect: 404 })
 
 // ——— diary-service ———
 console.log('\ndiary-service')

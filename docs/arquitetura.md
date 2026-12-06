@@ -47,7 +47,7 @@ Tudo roda em containers definidos no [docker-compose.yml](../docker-compose.yml)
 | **auth-service** | contas, senha, tokens | `auth.users`, `auth.refresh_tokens` | `/auth/*` |
 | **diary-service** | entradas do diário e tags; calcula a Lua de cada entrada | `diary.entries`, `diary.tags`, `diary.entry_tags`, `diary.entry_grimoire_refs` | `/entries`, `/tags` |
 | **grimoire-service** | fichas, ligações entre fichas, imagens | `grimoire.items`, `grimoire.item_links`, `grimoire.files` | `/grimoire`, `/files` |
-| **calendar-service** | Lua de hoje, calendário do mês, Roda do Ano, rituais | `calendar.sabbats`, `calendar.rituals` | `/today`, `/calendar`, `/sabbats`, `/rituals` |
+| **calendar-service** | Lua de hoje, calendário do mês, Roda do Ano, rituais | `calendar.sabbats`, `calendar.sabbat_content`, `calendar.sabbat_notes`, `calendar.day_items`, `calendar.rituals` | `/today`, `/calendar`, `/sabbats`, `/rituals` |
 
 Cada serviço tem o mesmo esqueleto, organizado por domínio:
 
@@ -85,7 +85,7 @@ services/diary-service/
 
 - O JWT é assinado com HS256 usando o segredo `JWT_SECRET`, que todos os serviços compartilham. O `sub` do token é o id do usuário. Cada serviço filtra tudo por esse id, então ninguém vê dados de outro usuário.
 - O refresh token fica guardado no banco só como hash SHA-256 e muda a cada uso (rotação).
-- Rotas públicas: `/auth/register`, `/auth/login`, `/auth/refresh`, `/auth/logout`, `/today`, `/sabbats` e os Swaggers.
+- Rotas públicas: `/auth/register`, `/auth/login`, `/auth/refresh`, `/auth/logout`, `/today`, `/sabbats`, `/sabbats/content` e os Swaggers.
 
 ## A Lua
 

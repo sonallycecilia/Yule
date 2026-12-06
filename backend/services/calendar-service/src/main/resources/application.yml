@@ -32,6 +32,6 @@ yule:
   jwt:
     secret: ${JWT_SECRET:dev-only-secret-troque-em-producao-0123456789}
   security:
-    public-paths: /today,/sabbats      # dados astronômicos, sem nada do usuário
+    public-paths: /today,/sabbats,/sabbats/content      # dados astronômicos e texto fixo, sem nada do usuário
   openapi:
     description: Lua de hoje, calendário mensal (fases + sabbats + rituais), Roda do Ano e rituais.

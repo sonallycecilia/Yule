@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roda do Ano — app Yule</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<!-- Tela de referência. Para ver no tema Dia, abra com ?tema=dia.
+     Os data-testid são os mesmos que a página real deve usar: os testes em tests/telas rodam contra os dois. -->
+<script>if (new URLSearchParams(location.search).get('tema') === 'dia') document.documentElement.dataset.tema = 'dia'</script>
+<style>
+:root{--noite:#12101f;--noite-elevada:#1c1930;--ametista-suave:#2e2552;--linha:#2f2a4a;--contorno:#6a6390;--luar:#ece6d8;--nevoa:#a29cb8;--ametista:#8b6fd6;--ouro:#d9b26a;--lua:#ece6d8}
+:root[data-tema="dia"]{--noite:#f6f1e6;--noite-elevada:#ebe3d2;--ametista-suave:#e3d9f0;--linha:#dbd1bd;--contorno:#857a68;--luar:#231e33;--nevoa:#5c5670;--ametista:#5b3fa8;--ouro:#86601c;--lua:#9c701c}
+body{margin:0}
+a{color:var(--nevoa);text-decoration:none}a:hover{color:var(--luar)}
+*:focus-visible{outline:2px solid var(--ametista);outline-offset:2px}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+.titulo{font-family:'Cormorant Garamond',Georgia,serif;font-size:32px;line-height:38px;font-weight:500}
+.subtitulo{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;line-height:28px;font-weight:600}
+.corpo-pequeno{font-size:14px;line-height:20px}
+.rotulo{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--nevoa)}
+.cartao{background:var(--noite-elevada);border-radius:12px}
+.controle{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--contorno);border-radius:6px;background:transparent;color:var(--luar);cursor:pointer}
+.segmento{min-height:44px;padding:0 16px;border:0;background:transparent;color:var(--nevoa);font:600 14px Inter,sans-serif;cursor:pointer}
+.segmento[aria-checked="true"]{background:var(--ametista);color:var(--noite)}
+.aba{min-height:44px;flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;color:var(--nevoa);font-weight:600;font-size:14px;border-bottom:2px solid transparent}
+.aba[aria-selected="true"]{color:var(--luar);border-bottom-color:var(--ametista)}
+.sabbat{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 16px;color:var(--luar);border-top:1px solid var(--linha)}
+.sabbat time{white-space:nowrap}
+.aba-app{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;justify-content:center;font-size:12px;line-height:16px}
+</style>
+</head>
+<body>
+<div style="display:flex;justify-content:center;padding:24px;background:var(--linha);min-height:100vh;box-sizing:border-box">
+<div data-testid="pagina-roda-do-ano" data-hoje="2026-12-05" style="width:390px;height:844px;box-sizing:border-box;background:var(--noite);color:var(--luar);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:26px;display:flex;flex-direction:column;position:relative;overflow:hidden">
+
+<div style="flex:1 1 auto;overflow-y:auto;padding:16px 16px 96px;display:flex;flex-direction:column;gap:16px">
+<h1 class="titulo" style="margin:8px 0 0">Sabbaths</h1>
+
+<div role="tablist" aria-label="Visões do calendário" style="display:flex;border-bottom:1px solid var(--linha)">
+<a href="#" role="tab" aria-selected="true" class="aba">Roda do Ano</a>
+<a href="#" role="tab" aria-selected="false" class="aba">Mês</a>
+</div>
+
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+<div data-testid="seletor-ano" role="group" aria-label="Ano" style="display:flex;align-items:center;gap:4px">
+<button type="button" class="controle" aria-label="Ano anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+<span data-testid="ano-atual" class="subtitulo" aria-live="polite" style="min-width:56px;text-align:center">2026</span>
+<button type="button" class="controle" aria-label="Próximo ano"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+</div>
+<div data-testid="seletor-hemisferio" role="radiogroup" aria-label="Hemisfério" style="display:inline-flex;border:1px solid var(--contorno);border-radius:6px;overflow:hidden">
+<button type="button" role="radio" aria-checked="true" class="segmento">Sul</button>
+<button type="button" role="radio" aria-checked="false" class="segmento">Norte</button>
+</div>
+</div>
+
+<div data-testid="proximo-sabbat" class="cartao" style="padding:16px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+<div>
+<p class="rotulo" style="margin:0">Próximo sabbat</p>
+<p data-testid="proximo-sabbat-nome" class="titulo" style="margin:4px 0 0;color:var(--ouro)">Litha</p>
+<p class="corpo-pequeno" style="margin:0">Solstício de verão · <time datetime="2026-12-21">21 dez</time></p>
+</div>
+<span data-testid="contagem" class="corpo-pequeno" style="background:var(--ametista-suave);border-radius:9999px;padding:4px 16px;white-space:nowrap">Faltam 16 dias</span>
+</div>
+
+<svg data-testid="roda" width="100%" viewBox="-8 0 376 360" style="flex:none" role="img" aria-label="Roda do Ano de 2026 no hemisfério sul. Hoje, 5 de dezembro, fica entre Beltane e Litha.">
+<circle cx="180" cy="180" r="120" style="fill:none;stroke:var(--linha);stroke-width:2"/>
+<!-- de Yule (topo) até hoje, no sentido horário -->
+<path d="M180 60 A120 120 0 0 1 209.3 296.4" style="fill:none;stroke:var(--ametista);stroke-width:3;stroke-linecap:round"/>
+<text x="180" y="176" text-anchor="middle" class="serif" style="font-size:32px;font-weight:500;fill:var(--luar)">2026</text>
+<text x="180" y="200" text-anchor="middle" style="font-size:14px;fill:var(--nevoa)">Hemisfério sul</text>
+<g data-testid="roda-sabbat" data-nome="Yule"><circle cx="180" cy="60" r="6" style="fill:var(--ouro)"/><text x="180" y="36" text-anchor="middle" style="font-size:16px;fill:var(--luar)">Yule</text></g>
+<g data-testid="roda-sabbat" data-nome="Imbolc"><circle cx="264.85" cy="95.15" r="6" style="fill:var(--ouro)"/><text x="287.5" y="76" text-anchor="middle" style="font-size:16px;fill:var(--luar)">Imbolc</text></g>
+<g data-testid="roda-sabbat" data-nome="Ostara"><circle cx="300" cy="180" r="6" style="fill:var(--ouro)"/><text x="312" y="186" text-anchor="start" style="font-size:16px;fill:var(--luar)">Ostara</text></g>
+<g data-testid="roda-sabbat" data-nome="Beltane"><circle cx="264.85" cy="264.85" r="6" style="fill:var(--ouro)"/><text x="292" y="298" text-anchor="middle" style="font-size:16px;fill:var(--luar)">Beltane</text></g>
+<g data-testid="roda-sabbat" data-nome="Litha" data-proximo><circle cx="180" cy="300" r="10" style="fill:none;stroke:var(--ouro);stroke-width:2"/><circle cx="180" cy="300" r="6" style="fill:var(--ouro)"/><text x="180" y="336" text-anchor="middle" style="font-size:16px;font-weight:600;fill:var(--luar)">Litha</text></g>
+<g data-testid="roda-sabbat" data-nome="Lughnasadh"><circle cx="95.15" cy="264.85" r="6" style="fill:var(--ouro)"/><text x="62" y="298" text-anchor="middle" style="font-size:16px;fill:var(--luar)">Lughnasadh</text></g>
+<g data-testid="roda-sabbat" data-nome="Mabon"><circle cx="60" cy="180" r="6" style="fill:var(--ouro)"/><text x="48" y="186" text-anchor="end" style="font-size:16px;fill:var(--luar)">Mabon</text></g>
+<g data-testid="roda-sabbat" data-nome="Samhain"><circle cx="95.15" cy="95.15" r="6" style="fill:var(--ouro)"/><text x="72.5" y="76" text-anchor="middle" style="font-size:16px;fill:var(--luar)">Samhain</text></g>
+<g data-testid="roda-hoje"><circle cx="209.3" cy="296.4" r="7" style="fill:var(--ametista);stroke:var(--noite);stroke-width:3"/><text x="204" y="266" text-anchor="middle" style="font-size:14px;font-weight:600;fill:var(--nevoa)">Hoje</text></g>
+</svg>
+
+<div style="display:flex;flex-direction:column;gap:8px">
+<p class="rotulo" style="margin:0">Sabbats de 2026</p>
+<ol data-testid="lista-sabbats" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column">
+<li><a href="#" class="sabbat"><span><span style="font-weight:600">Lughnasadh</span><span class="corpo-pequeno" style="display:block;color:var(--nevoa)">Primeira colheita</span></span><time class="corpo-pequeno" style="color:var(--nevoa)" datetime="2026-02-01">1 fev</time></a></li>
+<li><a href="#" class="sabbat"><span><span style="font-weight:600">Mabon</span><span class="corpo-pequeno" style="display:block;color:var(--nevoa)">Equinócio de outono</span></span><time class="corpo-pequeno" style="color:var(--nevoa)" datetime="2026-03-20">20 mar</time></a></li>
+<li><a href="#" class="sabbat"><span><span style="font-weight:600">Samhain</span><span class="corpo-pequeno" style="display:block;color:var(--nevoa)">Ano-novo das bruxas</span></span><time class="corpo-pequeno" style="color:var(--nevoa)" datetime="2026-05-01">1 mai</time></a></li>
+<li><a href="#" class="sabbat"><span><span style="font-weight:600">Yule</span><span class="corpo-pequeno" style="display:block;color:var(--nevoa)">Solstício de inverno</span></span><time class="corpo-pequeno" style="color:var(--nevoa)" datetime="2026-06-21">21 jun</time></a></li>
+<li><a href="#" class="sabbat"><span><span style="font-weight:600">Imbolc</span><span class="corpo-pequeno" style="display:block;color:var(--nevoa)">Despertar da luz</span></span><time class="corpo-pequeno" style="color:var(--nevoa)" datetime="2026-08-01">1 ago</time></a></li>
+<li><a href="#" class="sabbat"><span><span style="font-weight:600">Ostara</span><span class="corpo-pequeno" style="display:block;color:var(--nevoa)">Equinócio de primavera</span></span><time class="corpo-pequeno" style="color:var(--nevoa)" datetime="2026-09-22">22 set</time></a></li>
+<li><a href="#" class="sabbat"><span><span style="font-weight:600">Beltane</span><span class="corpo-pequeno" style="display:block;color:var(--nevoa)">Festa do fogo</span></span><time class="corpo-pequeno" style="color:var(--nevoa)" datetime="2026-10-31">31 out</time></a></li>
+<li><a href="#" class="sabbat" data-proximo style="background:var(--ametista-suave);border-radius:6px"><span><span style="font-weight:600">Litha</span><span class="corpo-pequeno" style="display:block;color:var(--nevoa)">Solstício de verão</span></span><time class="corpo-pequeno" style="color:var(--luar);font-weight:600" datetime="2026-12-21">21 dez</time></a></li>
+</ol>
+</div>
+</div>
+
+<a href="nova-entrada-app.html" data-acao-principal aria-label="Nova entrada" style="position:absolute;right:16px;bottom:96px;width:56px;height:56px;border-radius:9999px;background:var(--ouro);color:var(--noite);display:flex;align-items:center;justify-content:center">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+
+<nav style="flex:0 0 auto;position:absolute;left:0;right:0;bottom:0;background:var(--noite-elevada);border-top:1px solid var(--linha);padding:8px 8px 16px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))">
+<a href="hoje-app.html" class="aba-app">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Hoje</a>
+<a href="#" class="aba-app">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Diário</a>
+<a href="#" class="aba-app">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 9l8 12 8-12z"/><path d="M4 9h16M9 9l3 12 3-12"/></svg>Grimório</a>
+<a href="#" class="aba-app">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="m12 8 1.5 3 3 .5-2.2 2 .6 3-2.9-1.5-2.9 1.5.6-3-2.2-2 3-.5z"/></svg>Tarô</a>
+<a href="#" aria-current="page" class="aba-app" style="color:var(--luar);font-weight:600">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--ametista)"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Sabbaths</a>
+</nav>
+</div>
+</div>
+</body>
+</html>

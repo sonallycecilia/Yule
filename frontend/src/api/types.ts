@@ -155,3 +155,93 @@ export interface Problem {
   instance?: string
   errors?: { field: string; message: string }[]
 }
+
+// ——— Calendário (calendar-service) ———
+
+export type Hemisphere = 'SUL' | 'NORTE'
+
+/** `FIXO`: mesmo dia todo ano. `SOLAR`: calculado pela posição do Sol no ano. */
+export type SabbatKind = 'FIXO' | 'SOLAR'
+
+/** Um sabbat com a data calculada para o ano pedido (`GET /sabbats`). */
+export interface Sabbat {
+  name: string
+  description: string
+  /** AAAA-MM-DD */
+  date: string
+  kind: SabbatKind
+}
+
+/** Um item de correspondência. `note` é a observação curta que vinha entre parênteses. */
+export interface Correspondence {
+  name: string
+  note: string | null
+}
+
+/** Significado e correspondências de um sabbat (`GET /sabbats/content`). Igual nos dois hemisférios. */
+export interface SabbatContent {
+  name: string
+  alsoCalled: string[]
+  themes: string[]
+  /** Parágrafos, em ordem. */
+  meaning: string[]
+  colors: Correspondence[]
+  herbs: Correspondence[]
+  crystals: Correspondence[]
+  symbols: Correspondence[]
+  practices: Correspondence[]
+  journalPrompt: string
+}
+
+/** Uma fase principal da Lua (nova, quartos, cheia) com o instante exato. */
+export interface MoonEvent {
+  phase: MoonPhaseCode
+  phaseName: string
+  /** Instante ISO em UTC */
+  at: string
+  sign: string
+  signName: string
+}
+
+export interface Ritual {
+  id: string
+  name: string
+  /** AAAA-MM-DD */
+  ritualDate: string
+  intention: string
+  materials: string
+  notes: string
+  entryId: string | null
+  createdAt: string
+  updatedAt: string
+}
+
+/** `GET /calendar?month=`: fases, sabbats e rituais de um mês. */
+export interface CalendarMonth {
+  /** AAAA-MM */
+  month: string
+  hemisphere: Hemisphere
+  moonEvents: MoonEvent[]
+  sabbats: Sabbat[]
+  rituals: Ritual[]
+}
+
+/** Uma ficha do grimório colocada num dia do calendário (`GET /calendar/items`). */
+export interface DayItem {
+  id: string
+  /** AAAA-MM-DD */
+  day: string
+  /** Id da ficha no grimório. */
+  itemId: string
+  note: string
+  createdAt: string
+}
+
+/** Sua nota pessoal sobre um sabbat (`GET /sabbats/notes`). */
+export interface SabbatNote {
+  /** Nome do sabbat, ex.: "Litha". */
+  sabbat: string
+  text: string
+  createdAt: string
+  updatedAt: string
+}

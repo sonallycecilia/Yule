@@ -4,6 +4,7 @@ import type {
   Entry,
   EntryFilter,
   EntryRequest,
+  Hemisphere,
   ItemDetail,
   ItemRequest,
   ItemSummary,
@@ -11,6 +12,11 @@ import type {
   LoginRequest,
   Page,
   RegisterRequest,
+  Sabbat,
+  CalendarMonth,
+  DayItem,
+  SabbatContent,
+  SabbatNote,
   StoredFile,
   TagCount,
   TokenResponse,
@@ -42,6 +48,26 @@ export const grimoireApi = {
   link: (id: string, targetId: string) =>
     request<ItemDetail>(`/grimoire/${id}/links`, { method: 'POST', body: { targetId } }),
   unlink: (id: string, targetId: string) => request<void>(`/grimoire/${id}/links/${targetId}`, { method: 'DELETE' }),
+}
+
+export const calendarApi = {
+  /** Rota pública: os 8 sabbats do ano, em ordem de data. */
+  sabbats: (year: number, hemisphere: Hemisphere) =>
+    request<Sabbat[]>('/sabbats', { query: { year, hemisphere }, auth: false }),
+  /** Fases, sabbats e rituais de um mês (`month` = AAAA-MM). */
+  month: (month: string, hemisphere: Hemisphere) => request<CalendarMonth>('/calendar', { query: { month, hemisphere } }),
+  /** Fichas do grimório colocadas nos dias do mês (`month` = AAAA-MM). */
+  dayItems: (month: string) => request<DayItem[]>('/calendar/items', { query: { month } }),
+  addDayItem: (body: { day: string; itemId: string; note?: string }) =>
+    request<DayItem>('/calendar/items', { method: 'POST', body }),
+  removeDayItem: (id: string) => request<void>(`/calendar/items/${id}`, { method: 'DELETE' }),
+  /** Rota pública: significado e correspondências dos 8 sabbats, na ordem da Roda. */
+  sabbatContent: () => request<SabbatContent[]>('/sabbats/content', { auth: false }),
+  /** Suas notas sobre os sabbats (uma por sabbat, no máximo). */
+  sabbatNotes: () => request<SabbatNote[]>('/sabbats/notes'),
+  saveSabbatNote: (sabbat: string, text: string) =>
+    request<SabbatNote>(`/sabbats/notes/${encodeURIComponent(sabbat)}`, { method: 'PUT', body: { text } }),
+  deleteSabbatNote: (sabbat: string) => request<void>(`/sabbats/notes/${encodeURIComponent(sabbat)}`, { method: 'DELETE' }),
 }
 
 export const filesApi = {

@@ -9,6 +9,10 @@ dist/
 *.local
 npm-debug.log*
 
+# Testes do sistema (Playwright)
+tests/test-results/
+tests/playwright-report/
+
 # Gradle / Kotlin (backend)
 .gradle/
 build/

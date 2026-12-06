@@ -10,7 +10,16 @@ import java.time.LocalDate
 
 @RestController
 @Tag(name = "Roda do Ano")
-class SabbatController(private val service: SabbatService) {
+class SabbatController(private val service: SabbatService, private val contents: SabbatContentRepository) {
+
+    /** Ordem da Roda, a partir do ano-novo das bruxas. */
+    private val wheelOrder = listOf("Samhain", "Yule", "Imbolc", "Ostara", "Beltane", "Litha", "Lughnasadh", "Mabon")
+
+    @GetMapping("/sabbats/content")
+    @SecurityRequirements
+    @Operation(summary = "Significado e correspondências dos 8 sabbats, iguais nos dois hemisférios (público)")
+    fun content(): List<SabbatContentResponse> =
+        contents.findAll().sortedBy { wheelOrder.indexOf(it.name) }.map(SabbatContentResponse::of)
 
     @GetMapping("/sabbats")
     @SecurityRequirements

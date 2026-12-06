@@ -62,6 +62,43 @@ Rota pública. Parâmetros: `year` (padrão: ano atual) e `hemisphere`. **200** 
 ```
 `kind` diz como a data foi obtida. `FIXO` é sempre o mesmo dia; `SOLAR` é calculado pela posição do Sol em cada ano.
 
+## `GET /sabbats/content`: significado e correspondências
+Rota pública, sem parâmetros. **200** com os 8 sabbats na ordem da Roda (Samhain, Yule, Imbolc, Ostara, Beltane, Litha, Lughnasadh, Mabon). O texto é o mesmo nos dois hemisférios; junte com `GET /sabbats` pelo `name` para ter a data.
+```json
+[
+  {
+    "name": "Samhain",
+    "alsoCalled": ["Ano-novo das bruxas", "Festa dos Ancestrais", "Noite dos Mortos"],
+    "themes": ["ancestrais", "morte e renascimento", "véu fino", "encerramento", "intuição"],
+    "meaning": ["O Samhain marca o fim da última colheita…", "Diz-se que nesta noite o véu…", "…"],
+    "colors": [{ "name": "Preto", "note": null }, { "name": "Laranja", "note": null }, …],
+    "herbs": [{ "name": "Artemísia", "note": "sonhos e intuição; não usar na gravidez" }, …],
+    "crystals": [{ "name": "Obsidiana", "note": null }, …],
+    "symbols": [{ "name": "Maçã cortada ao meio", "note": "a estrela de cinco pontas escondida" }, …],
+    "practices": [{ "name": "Montar um altar para os ancestrais, com fotos…", "note": null }, …],
+    "journalPrompt": "O que está terminando em você agora, e o que você quer levar para o novo ciclo?"
+  },
+  …
+]
+```
+`meaning` traz os parágrafos em ordem. Em cada correspondência, `note` é a observação curta que vinha entre parênteses, ou `null`.
+
+## Suas notas sobre os sabbats
+Precisam de login. Cada conta tem no máximo uma nota por sabbat ("Minhas percepções"). O `{sabbat}` da rota é o nome, em qualquer caixa (`Litha` ou `litha`).
+
+**`SabbatNoteResponse`**
+```json
+{ "sabbat": "Litha", "text": "Senti o sol forte.", "createdAt": "2026-12-05T20:54:54Z", "updatedAt": "2026-12-05T20:54:54Z" }
+```
+
+| Rota | Resposta |
+|---|---|
+| `GET /sabbats/notes` | **200**, lista com as suas notas (vazia se não houver nenhuma) |
+| `PUT /sabbats/notes/{sabbat}` | **200**, cria ou substitui a nota |
+| `DELETE /sabbats/notes/{sabbat}` | **204**; **404** se não houver nota |
+
+Corpo do `PUT`: `{ "text": "Senti o sol forte." }`. `text` é obrigatório, até 50.000 caracteres, e os espaços das pontas são removidos. Erros: **400** se o texto estiver vazio; **404** se o sabbat não existir (`"Sabbat desconhecido: 'Natal'."`).
+
 ## `GET /calendar`: um mês
 Precisa de login. Parâmetros: `month` (**obrigatório**, `AAAA-MM`) e `hemisphere`. **200**:
 ```json
@@ -81,6 +118,22 @@ As entradas do diário do mês não vêm aqui, porque são do diary-service. Par
 Erros: **400** se o mês for inválido (`"Mês inválido: 'dezembro'. Use AAAA-MM, ex.: 2026-12."`).
 
 ---
+
+## Fichas do grimório nos dias
+Precisam de login. A aba Calendário deixa colocar fichas do grimório em cada dia, com uma nota curta. O serviço guarda só o id da ficha; o nome e o tipo vêm de `GET /grimoire`.
+
+**`DayItemResponse`**
+```json
+{ "id": "acd9…", "day": "2026-12-23", "itemId": "85a0…", "note": "Lua cheia", "createdAt": "2026-12-06T00:51:37Z" }
+```
+
+| Rota | Resposta |
+|---|---|
+| `GET /calendar/items?month=2026-12` | **200**, as fichas do mês, por dia; **400** se o mês for inválido |
+| `POST /calendar/items` | **201**; **409** se a ficha já estiver nesse dia |
+| `DELETE /calendar/items/{id}` | **204**; **404** se não existir (a ficha continua no grimório) |
+
+Corpo do `POST`: `{ "day": "2026-12-23", "itemId": "85a0…", "note": "Lua cheia" }`. `day` e `itemId` são obrigatórios; `note` tem até 300 caracteres e os espaços das pontas são removidos.
 
 ## Rituais
 

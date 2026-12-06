@@ -7,7 +7,7 @@ export default function AppTabBar() {
   return (
     <nav
       aria-label="Principal"
-      className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-linha bg-noite-elevada px-2 pt-2 pb-[max(20px,env(safe-area-inset-bottom))]"
+      className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-6 border-t border-linha bg-noite-elevada px-2 pt-2 pb-[max(20px,env(safe-area-inset-bottom))]"
     >
       {NAV_ITEMS.map(({ to, label, Icon, end }) => (
         <NavLink
