@@ -22,12 +22,15 @@ import javax.crypto.spec.SecretKeySpec
  * Segurança padrão de todos os serviços:
  * - sem sessão (stateless); cada requisição traz `Authorization: Bearer <access token>`;
  * - o token é um JWT HS256 emitido pelo auth-service e validado aqui com o segredo compartilhado `yule.jwt.secret`;
- * - rotas em `yule.security.public-paths` não exigem token.
+ * - rotas em `yule.security.public-paths` não exigem token;
+ * - rotas em `yule.security.protected-paths` exigem token mesmo que um padrão público as cubra
+ *   (ex.: `/sabbats/{slug}` é público, mas `/sabbats/notes` não).
  */
 @Configuration
 class SecurityConfig(
     @Value("\${yule.jwt.secret}") private val secret: String,
     @Value("\${yule.security.public-paths:}") private val publicPaths: List<String>,
+    @Value("\${yule.security.protected-paths:}") private val protectedPaths: List<String>,
 ) {
     init {
         require(secret.toByteArray().size >= 32) { "yule.jwt.secret precisa ter pelo menos 32 bytes" }
@@ -54,10 +57,13 @@ class SecurityConfig(
     @Bean
     fun securityFilterChain(http: HttpSecurity): SecurityFilterChain {
         val open = DOCS_AND_HEALTH + publicPaths.filter { it.isNotBlank() }
+        val closed = protectedPaths.filter { it.isNotBlank() }
         http
             .csrf { it.disable() }
             .sessionManagement { it.sessionCreationPolicy(SessionCreationPolicy.STATELESS) }
             .authorizeHttpRequests {
+                // A primeira regra que casa vence: as protegidas vêm antes das públicas.
+                if (closed.isNotEmpty()) it.requestMatchers(*closed.toTypedArray()).authenticated()
                 it.requestMatchers(*open.toTypedArray()).permitAll()
                 it.anyRequest().authenticated()
             }

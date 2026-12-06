@@ -17,6 +17,7 @@ enum class SabbatKind { FIXO, SOLAR }
 @Table(name = "sabbats")
 class Sabbat(
     @Id val id: Short,
+    @Column(nullable = false) val slug: String,
     @Column(nullable = false) val name: String,
     @Enumerated(EnumType.STRING) @Column(nullable = false) val hemisphere: Hemisphere,
     @Enumerated(EnumType.STRING) @Column(nullable = false) val kind: SabbatKind,
@@ -24,8 +25,11 @@ class Sabbat(
     val day: Short?,
     @Column(name = "solar_longitude") val solarLongitude: Double?,
     @Column(nullable = false) val description: String,
+    /** Parágrafos separados por linha em branco. Cópia de sabbat_content.meaning, mantida pelas migrations. */
+    @Column(nullable = false) val meaning: String,
 )
 
 interface SabbatRepository : JpaRepository<Sabbat, Short> {
     fun findByHemisphere(hemisphere: Hemisphere): List<Sabbat>
+    fun findBySlugAndHemisphere(slug: String, hemisphere: Hemisphere): Sabbat?
 }

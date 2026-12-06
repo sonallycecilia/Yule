@@ -47,7 +47,7 @@ Tudo roda em containers definidos no [docker-compose.yml](../docker-compose.yml)
 | **auth-service** | contas, senha, tokens | `auth.users`, `auth.refresh_tokens` | `/auth/*` |
 | **diary-service** | entradas do diário e tags; calcula a Lua de cada entrada | `diary.entries`, `diary.tags`, `diary.entry_tags`, `diary.entry_grimoire_refs` | `/entries`, `/tags` |
 | **grimoire-service** | fichas, ligações entre fichas, imagens | `grimoire.items`, `grimoire.item_links`, `grimoire.files` | `/grimoire`, `/files` |
-| **calendar-service** | Lua de hoje, calendário do mês, Roda do Ano, rituais | `calendar.sabbats`, `calendar.sabbat_content`, `calendar.sabbat_notes`, `calendar.day_items`, `calendar.rituals` | `/today`, `/calendar`, `/sabbats`, `/rituals` |
+| **calendar-service** | Lua de hoje, calendário do mês, Roda do Ano, rituais | `calendar.sabbats`, `calendar.sabbat_content`, `calendar.sabbat_correspondences`, `calendar.sabbat_notes`, `calendar.day_items`, `calendar.rituals` | `/today`, `/calendar`, `/sabbats`, `/rituals` |
 
 Cada serviço tem o mesmo esqueleto, organizado por domínio:
 
@@ -72,7 +72,7 @@ services/diary-service/
 
 - **Cada serviço é dono dos próprios dados.** Ele usa um usuário de banco próprio (`diary_svc`, …) que só enxerga o próprio schema. Um serviço nunca lê tabela de outro.
 - **Referências entre serviços são só ids.** Por exemplo, `diary.entry_grimoire_refs.grimoire_item_id` guarda o id de uma ficha, mas não tem chave estrangeira, porque a ficha mora em outro schema.
-- **Os serviços não chamam uns aos outros.** Quando uma tela precisa de dados de dois serviços, o frontend faz duas chamadas. Por exemplo, a ficha do grimório vem de `GET /grimoire/{id}`, e a seção "Citado no diário" vem de `GET /entries?grimoireItem={id}`.
+- **Os serviços não chamam uns aos outros.** Quando uma tela precisa de dados de dois serviços, o frontend faz duas chamadas. Por exemplo, a ficha do grimório vem de `GET /grimoire/{id}`, e a seção "Citado no diário" vem de `GET /entries?grimoireItem={id}`. A aba Calendário e o Céu do mês juntam quatro chamadas: `GET /calendar?month=` (fases, sabbats e rituais), `GET /calendar/items?month=` (fichas nos dias), `GET /grimoire` (os nomes das fichas) e `GET /entries?from=&to=` (as entradas do diário do mês).
 - **O schema é criado só pelo Flyway.** O Hibernate roda com `ddl-auto: validate`, então se a entidade e a tabela divergirem, o serviço não sobe.
 
 ## Autenticação
@@ -85,14 +85,14 @@ services/diary-service/
 
 - O JWT é assinado com HS256 usando o segredo `JWT_SECRET`, que todos os serviços compartilham. O `sub` do token é o id do usuário. Cada serviço filtra tudo por esse id, então ninguém vê dados de outro usuário.
 - O refresh token fica guardado no banco só como hash SHA-256 e muda a cada uso (rotação).
-- Rotas públicas: `/auth/register`, `/auth/login`, `/auth/refresh`, `/auth/logout`, `/today`, `/sabbats`, `/sabbats/content` e os Swaggers.
+- Rotas públicas: `/auth/register`, `/auth/login`, `/auth/refresh`, `/auth/logout`, `/today`, `/sabbats`, `/sabbats/*` (`/sabbats/content` e `/sabbats/{slug}`) e os Swaggers. Elas ficam em `yule.security.public-paths`. Uma rota com dado da pessoa que caia num padrão público vai também em `yule.security.protected-paths`, que vence as públicas: é o caso de `/sabbats/notes` e `/sabbats/notes/**`. Uma rota nova embaixo de `/sabbats/` com dado da pessoa precisa entrar nessa lista.
 
 ## A Lua
 
 O backend calcula a Lua com `backend/libs/lunar`, usando as fórmulas de Jean Meeus (*Astronomical Algorithms*). O frontend calcula com a lib `astronomy-engine`. Os testes em `libs/lunar/src/test` comparam os dois resultados: horários de fase com até 10 minutos de diferença e o mesmo signo.
 
 - **Ao salvar uma entrada**, o diary-service grava `moon_phase`, `moon_sign` e `moon_illumination` calculados a partir de `entry_date`. O cliente nunca envia esses campos.
-- **A Roda do Ano segue o hemisfério sul por padrão.** Os sabbats solares (solstícios e equinócios) são calculados ano a ano pela posição do Sol. Os outros têm data fixa. As regras ficam na tabela `calendar.sabbats`.
+- **A Roda do Ano segue o hemisfério sul por padrão.** Os sabbats solares (solstícios e equinócios) são calculados ano a ano pela posição do Sol. Os outros têm data fixa. As regras ficam na tabela `calendar.sabbats`. No front, a escolha de hemisfério fica no `localStorage` (chave `yule.hemisferio`, hook `useHemisphere` em `src/lib/hemisphere.ts`), vale para a Roda do Ano, o Céu do mês e a aba Calendário, e é sincronizada entre abas pelo evento `storage`.
 
 ## Docker
 

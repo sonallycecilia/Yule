@@ -1,5 +1,5 @@
 import { useMemo, useState, type FormEvent } from 'react'
-import { Link, useNavigate, useParams } from 'react-router'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import { Gem, X } from 'lucide-react'
 import Button from '../components/Button.tsx'
 import Input from '../components/Input.tsx'
@@ -12,11 +12,18 @@ import { useEntry, useGrimoire, useSaveEntry, useTags } from '../api/queries.ts'
 import type { Entry, MoodCode } from '../api/types.ts'
 import { MOODS } from '../lib/codes.ts'
 import { PHASE_NAMES, PHASE_SHORT, getMoonInfo } from '../lib/lunar.ts'
-import { stampDate } from '../lib/format.ts'
+import { fromIsoDate, stampDate, toIsoDate } from '../lib/format.ts'
 
-/** /nova-entrada */
+/**
+ * /nova-entrada. Com `?data=AAAA-MM-DD` (o "Escrever sobre este dia" do calendário), a entrada fica
+ * naquele dia, ao meio-dia (a mesma hora que o painel do dia usa para a Lua). Hoje ou data inválida: agora.
+ */
 export function NovaEntrada() {
-  return <EntradaForm />
+  const [params] = useSearchParams()
+  const iso = params.get('data') ?? ''
+  const valid = /^\d{4}-\d{2}-\d{2}$/.test(iso) && toIsoDate(fromIsoDate(iso)) === iso
+  const day = valid && iso !== toIsoDate(new Date()) ? fromIsoDate(iso) : undefined
+  return <EntradaForm day={day && new Date(day.getFullYear(), day.getMonth(), day.getDate(), 12)} />
 }
 
 /** /diario/:id/editar */
@@ -28,14 +35,14 @@ export function EditarEntrada() {
   return <EntradaForm key={entry.data.id} entry={entry.data} />
 }
 
-function EntradaForm({ entry }: { entry?: Entry }) {
+function EntradaForm({ entry, day }: { entry?: Entry; day?: Date }) {
   const navigate = useNavigate()
   const save = useSaveEntry()
   const grimoire = useGrimoire()
   const knownTags = useTags()
 
   // Ao editar, a Lua mostrada é a do momento da entrada; o servidor recalcula ao salvar.
-  const date = useMemo(() => (entry ? new Date(entry.entryDate) : new Date()), [entry])
+  const date = useMemo(() => (entry ? new Date(entry.entryDate) : (day ?? new Date())), [entry, day])
   const moon = useMemo(() => getMoonInfo(date), [date])
 
   const [title, setTitle] = useState(entry?.title ?? '')

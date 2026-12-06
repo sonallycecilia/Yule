@@ -16,6 +16,7 @@ import type {
   CalendarMonth,
   DayItem,
   SabbatContent,
+  SabbatDetail,
   SabbatNote,
   StoredFile,
   TagCount,
@@ -36,6 +37,19 @@ export const entriesApi = {
   create: (body: EntryRequest) => request<Entry>('/entries', { method: 'POST', body }),
   update: (id: string, body: EntryRequest) => request<Entry>(`/entries/${id}`, { method: 'PUT', body }),
   remove: (id: string) => request<void>(`/entries/${id}`, { method: 'DELETE' }),
+  /**
+   * Todas as entradas do filtro, juntando as páginas da rota (100 por página, o máximo), para não cortar
+   * nenhuma. Usado pelo calendário, que precisa do mês inteiro.
+   */
+  listAll: async (filter: Omit<EntryFilter, 'page' | 'size'>) => {
+    const first = await entriesApi.list({ ...filter, page: 0, size: 100 })
+    const rest = await Promise.all(
+      Array.from({ length: Math.max(0, first.totalPages - 1) }, (_, i) => entriesApi.list({ ...filter, page: i + 1, size: 100 })),
+    )
+    // Uma entrada criada entre duas páginas empurra outra para a página seguinte: sem repetir.
+    const seen = new Set<string>()
+    return [first, ...rest].flatMap((p) => p.items).filter((e) => !seen.has(e.id) && seen.add(e.id))
+  },
   tags: () => request<TagCount[]>('/tags'),
 }
 
@@ -63,6 +77,9 @@ export const calendarApi = {
   removeDayItem: (id: string) => request<void>(`/calendar/items/${id}`, { method: 'DELETE' }),
   /** Rota pública: significado e correspondências dos 8 sabbats, na ordem da Roda. */
   sabbatContent: () => request<SabbatContent[]>('/sabbats/content', { auth: false }),
+  /** Rota pública: um sabbat pelo slug (ex.: `litha`), com a data no ano e as correspondências por categoria. */
+  sabbat: (slug: string, year: number, hemisphere: Hemisphere) =>
+    request<SabbatDetail>(`/sabbats/${encodeURIComponent(slug)}`, { query: { year, hemisphere }, auth: false }),
   /** Suas notas sobre os sabbats (uma por sabbat, no máximo). */
   sabbatNotes: () => request<SabbatNote[]>('/sabbats/notes'),
   saveSabbatNote: (sabbat: string, text: string) =>

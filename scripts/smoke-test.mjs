@@ -61,6 +61,16 @@ check('Lua de hoje', Boolean(today.moon?.phaseName), `${today.moon.phaseName} em
 check('próximo sabbat', Boolean(today.nextSabbat?.name), `${today.nextSabbat.name} em ${today.nextSabbat.date} (faltam ${today.nextSabbat.daysLeft} dias)`)
 const sabbats = await call('GET', '/sabbats?year=2026', { auth: false })
 check('8 sabbats no ano', sabbats.length === 8, sabbats.map((s) => `${s.name} ${s.date}`).join(', '))
+check('GET /sabbats traz o slug', sabbats.every((s) => s.slug === s.name.toLowerCase()))
+const litha = await call('GET', '/sabbats/litha?year=2026&hemisphere=SUL', { auth: false })
+const cats = ['colors', 'herbs', 'crystals', 'symbols', 'practices']
+check('sabbat pelo slug: data, significado e correspondências por categoria',
+  litha.slug === 'litha' && litha.name === 'Litha' && litha.date === '2026-12-21' && litha.meaning.length >= 2 &&
+    cats.every((c) => litha.correspondences[c]?.length > 0 && litha.correspondences[c].every((i) => i.name)),
+  `${litha.date}, ${litha.meaning.length} parágrafos, ${cats.map((c) => `${c} ${litha.correspondences[c]?.length ?? 0}`).join(', ')}`)
+const lithaNorte = await call('GET', '/sabbats/Litha?year=2026&hemisphere=NORTE', { auth: false })
+check('slug em qualquer caixa e hemisfério norte', lithaNorte.slug === 'litha' && lithaNorte.date === '2026-06-21', lithaNorte.date)
+await call('GET', '/sabbats/natal', { auth: false, expect: 404 })
 const content = await call('GET', '/sabbats/content', { auth: false })
 check('conteúdo dos 8 sabbats', content.length === 8 && content.every((c) => c.meaning.length >= 2 && c.meaning.length <= 4 && c.colors.length && c.herbs.length && c.crystals.length && c.symbols.length && c.practices.length),
   content.map((c) => `${c.name} (${c.meaning.length} parágrafos)`).join(', '))

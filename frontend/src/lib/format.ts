@@ -52,3 +52,11 @@ export function fromIsoDate(iso: string): Date {
 
 /** Data local → "2026-12-21". */
 export const toIsoDate = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+
+/** Semana do ano pela ISO 8601 (começa na segunda; a semana 1 é a que tem a primeira quinta-feira do ano). 5 dez 2026 → 49. */
+export function weekOfYear(d: Date): number {
+  const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()))
+  t.setUTCDate(t.getUTCDate() + 4 - (t.getUTCDay() || 7)) // a quinta-feira da mesma semana
+  const jan1 = Date.UTC(t.getUTCFullYear(), 0, 1)
+  return Math.ceil(((t.getTime() - jan1) / 86400000 + 1) / 7)
+}

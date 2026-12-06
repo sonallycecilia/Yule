@@ -165,6 +165,8 @@ export type SabbatKind = 'FIXO' | 'SOLAR'
 
 /** Um sabbat com a data calculada para o ano pedido (`GET /sabbats`). */
 export interface Sabbat {
+  /** nome em minúsculas, usado em `GET /sabbats/{slug}` (ex.: `litha`) */
+  slug: string
   name: string
   description: string
   /** AAAA-MM-DD */
@@ -191,6 +193,23 @@ export interface SabbatContent {
   symbols: Correspondence[]
   practices: Correspondence[]
   journalPrompt: string
+}
+
+/** Categorias de correspondência devolvidas por `GET /sabbats/{slug}`. */
+export type CorrespondenceCategory = 'colors' | 'herbs' | 'crystals' | 'symbols' | 'practices'
+
+/** Um sabbat pelo slug, com a data no ano pedido (`GET /sabbats/{slug}?year=&hemisphere=`). */
+export interface SabbatDetail {
+  slug: string
+  name: string
+  description: string
+  hemisphere: Hemisphere
+  kind: SabbatKind
+  /** AAAA-MM-DD */
+  date: string
+  /** Parágrafos, em ordem. */
+  meaning: string[]
+  correspondences: Partial<Record<CorrespondenceCategory, Correspondence[]>>
 }
 
 /** Uma fase principal da Lua (nova, quartos, cheia) com o instante exato. */

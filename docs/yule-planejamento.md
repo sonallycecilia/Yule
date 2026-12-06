@@ -134,6 +134,7 @@ POST   /auth/register | /auth/login | /auth/refresh | /auth/logout      GET /aut
 GET    /today                         lua do dia, próximas fases, próximo sabbat (público)
 GET    /sabbats?year=&hemisphere=     Roda do Ano (público)
 GET    /sabbats/content               significado e correspondências dos 8 sabbats (público)
+GET    /sabbats/{slug}?year=&hemisphere=  um sabbat: data, significado e correspondências por categoria (público)
 GET    /sabbats/notes                 suas notas sobre os sabbats
 PUT    /sabbats/notes/{sabbat}        cria ou substitui a sua nota
 DELETE /sabbats/notes/{sabbat}        apaga a sua nota
@@ -189,11 +190,14 @@ POST   /files                         GET /files/{id}
 - [x] CRUD de rituais ligado a entradas
 - [x] Front: Roda do Ano na aba Sabbaths, em `/sabbats` (antes `/calendario`, que hoje redireciona) (roda, lista do ano, próximo sabbat, seletor de ano e de hemisfério salvo no aparelho)
 - [x] Testes do sistema em `tests/` (Playwright): critérios de aceite contra as telas de referência e a página real
-- [x] Front: "Céu do mês" como barra lateral do site em todas as telas (recolhível, escolha salva no aparelho; no celular fica no fim da aba Sabbaths): grade do mês (fases, sabbats, rituais) e lista das transições do céu (fases com signo e hora, Sol mudando de signo, eclipses, Mercúrio/Vênus/Marte retrógrados), com detalhe do dia escolhido
+- [x] Front: "Céu do mês" como barra lateral do site em todas as telas (recolhível pela seta na faixa do topo, alinhada ao cabeçalho; largura ajustável arrastando a borda, de 400 a 640px; escolhas salvas no aparelho; no celular fica no fim da aba Sabbaths): grade do mês (fases, sabbats, rituais, as fichas do grimório colocadas nos dias e as entradas do diário, com os mesmos dados da aba Calendário: `/calendar/items` + `/grimoire` + `/entries?from=&to=`; a entrada é um anel em `luar`, também na legenda) e lista das transições do céu (fases com signo e hora, Sol mudando de signo, eclipses, Mercúrio/Vênus/Marte retrógrados), com detalhe do dia escolhido, onde também aparecem as entradas do dia ("Do diário") e dá para colocar e tirar fichas
 - [x] Aba Calendário (`/calendario`): painel do dia em cima (céu daquele dia e fichas do grimório colocadas nele; tabela `day_items`, rotas `/calendar/items`) e, embaixo, a grade do mês com quadrados 1×1 (Lua, sabbats, transições do céu, rituais e fichas). A barra lateral continua visível.
-- [ ] Front: entradas do diário no calendário mensal (`GET /entries?from=&to=`)
+- [x] Telas de referência do Calendário (`docs/telas/calendario-site.html` e `calendario-app.html`, temas Noite e Dia): grade com fases, sabbats, transições do céu, rituais, fichas e entradas do diário; painel do dia com o céu, "Do diário", "Do grimório" e o formulário de colocar ficha. Os testes de `tests/telas/calendario.spec.mjs` rodam contra elas e contra a página real
+- [x] Front: entradas do diário no calendário mensal (`GET /entries?from=&to=`, com um dia de folga em cada ponta e todas as páginas; cada entrada vai para o dia pela hora local). No site, o título no quadrado do dia; no celular, um anel em `luar`; no `aria-label`, "Entrada do diário: título". No painel do dia, "Do diário" com link para `/diario/:id`, hora e humor, mensagem quando não há entradas, carregando e erro, e "Escrever sobre este dia" (`/nova-entrada?data=AAAA-MM-DD`, a entrada fica ao meio-dia daquele dia). O painel segue a tela de referência: duas colunas no site, o dia (céu e diário) e o grimório (lista e formulário)
 - [x] Conteúdo dos 8 sabbats: significado e correspondências (`docs/conteudo/sabbats.md`)
-- [x] Seed do conteúdo dos sabbats na migration (H3): tabela `sabbat_content`, rota `GET /sabbats/content`, gerado por `npm run sabbats:seed`
+- [x] Seed do conteúdo dos sabbats na migration (H3): tabela `sabbat_content`, rota `GET /sabbats/content`, gerado por `npm run sabbats:seed`; V6 com `slug` e `meaning` em `sabbats`, tabela `sabbat_correspondences` e rota `GET /sabbats/{slug}?year=&hemisphere=` (404 para slug desconhecido)
+- [x] Front: camada de API dos sabbats (H4): tipos `Sabbat`/`SabbatDetail` em `types.ts`, `calendarApi.sabbats`/`calendarApi.sabbat` em `endpoints.ts`, hooks `useSabbats(year, hemisphere)` e `useSabbat(slug, year, hemisphere)` em `queries.ts` (`staleTime: Infinity`)
+- [x] Preferência de hemisfério (H5): sul por padrão, salva no `localStorage` (`yule.hemisferio`, `src/lib/hemisphere.ts`), sincronizada entre abas, seletor Sul/Norte na Roda do Ano; testes em `tests/telas/hemisferio.spec.mjs`
 - [x] Front: setinha em cada sabbat da lista da Roda do Ano, que abre o significado e as correspondências
 - [x] Nota pessoal por sabbat ("Minhas percepções"): tabela `sabbat_notes`, rotas `/sabbats/notes`, editor no fim do painel de cada sabbat
 
@@ -221,12 +225,13 @@ Ver o [README](../README.md) da raiz. Resumo: `docker compose up -d --build` e a
 - **Telas de referência:** `docs/telas/*.html` (abra no navegador ou com a extensão *Live Server*). Versão editável: https://claude.ai/artifact/HNuhxxTJ8W2zGr2vfHwTg1
   - `hoje-site.html`, `grimorio-site.html` (site, menu de cima com aba Tarô e botão de tema após "Nova entrada")
   - `hoje-app.html`, `nova-entrada-app.html` (app, menu de baixo com 5 abas: Hoje, Diário, Grimório, Tarô, Sabbaths)
+  - `calendario-site.html`, `calendario-app.html` (aba Calendário em dezembro de 2026, hoje = 5; app já com as 6 abas, incluindo Calendário): grade do mês com fases, sabbats, transições do céu, rituais, fichas e **entradas do diário** (no app, anel em `luar`; no site, o título com o ícone de livro; no `aria-label`, "Entrada do diário: título"), e o painel do dia com o céu, "Do diário" (entradas com hora e humor, link "Escrever sobre este dia"), "Do grimório" e o formulário de colocar ficha. No site, o painel tem duas colunas: o dia (céu e diário) e o grimório (lista e formulário). A página real já segue esta tela; em `tests/telas/calendario.spec.mjs`, os testes que usam os dados fixos da tela rodam só nela, e a página real tem testes próprios para as entradas
 - **Tokens no código (já aplicados):**
   - `frontend/src/styles/tokens.css` → importado no `main.tsx`
   - `frontend/tailwind.tokens.js` → `tailwind.config.js` com `theme: { extend: yule }`
   - fontes no `<head>` de `frontend/index.html`
 - **Feito:** tema claro "Dia", com o botão no cabeçalho, no login e no topo da tela Hoje (celular). A escolha fica salva no aparelho.
-- **Ainda não feito:** telas de Tarô e Calendário.
+- **Ainda não feito:** tela de Tarô.
 
 ### Tasks de front (Fase 1)
 - [x] Tokens e fontes no `frontend`

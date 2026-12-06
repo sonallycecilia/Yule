@@ -1,16 +1,18 @@
 import { useId, useMemo, useState } from 'react'
 import { ChevronDown, ChevronLeft, ChevronRight, Eclipse, Flame, Redo2, Sparkles, Sun, Undo2, type LucideIcon } from 'lucide-react'
 import Card from './Card.tsx'
+import { DayEntriesList, entryLabel, useMonthDayEntries } from './DayEntries.tsx'
+import { AddItemForm, DayItemsList, itemLabel, useMonthDayItems } from './DayItems.tsx'
 import MoonPhase from './MoonPhase.tsx'
 import { cx } from './cx.ts'
 import { Carregando, ErroApi } from './Status.tsx'
 import { useCalendarMonth } from '../api/queries.ts'
-import type { Hemisphere } from '../api/types.ts'
+import type { Entry, Hemisphere, ItemSummary } from '../api/types.ts'
 import { useHemisphere } from '../lib/hemisphere.ts'
 import { phaseKey } from '../lib/codes.ts'
 import { EVENT_SHAPE, PHASE_NAMES, getMoonInfo } from '../lib/lunar.ts'
 import { skyEventsOfMonth, moonIngressOn, retrogradesOn, type SkyKind } from '../lib/sky.ts'
-import { MONTHS, WEEKDAYS_SHORT, fromIsoDate, hourMinute, longDate, shortDate, toIsoDate } from '../lib/format.ts'
+import { MONTHS, WEEKDAYS_SHORT, fromIsoDate, hourMinute, longDate, shortDate, toIsoDate, weekOfYear } from '../lib/format.ts'
 
 type Kind = 'fase' | 'sabbat' | 'ritual' | SkyKind
 
@@ -74,15 +76,20 @@ export function useMonthEvents(year: number, month: number, hemisphere: Hemisphe
 }
 
 /**
- * Céu do mês: grade com as datas importantes e a lista, sempre aberta, das transições do céu
+ * Céu do mês: grade com as datas importantes (e as fichas do grimório e as entradas do diário de cada dia,
+ * os mesmos dados da aba Calendário; no dia escolhido dá para abrir as entradas e colocar e tirar fichas) e a lista, sempre aberta, das transições do céu
  * (fases da Lua, Sol mudando de signo, eclipses, planetas retrógrados), dos sabbats e dos seus rituais.
- * No site fica na barra lateral (SkySidebar); no celular, no fim da aba Sabbaths.
+ * No site fica na barra lateral (SkySidebar, `inSidebar`: o título mostra só o mês); no celular, no fim da aba Sabbaths.
  */
-export default function SkyMonth() {
+export default function SkyMonth({ inSidebar = false }: { inSidebar?: boolean }) {
   const today = useMemo(() => new Date(), [])
   const { hemisphere } = useHemisphere()
   const [{ year, month }, setShown] = useState({ year: today.getFullYear(), month: today.getMonth() })
   const { monthIso, api, events } = useMonthEvents(year, month, hemisphere)
+  // As mesmas fichas da aba Calendário (GET /calendar/items + GET /grimoire).
+  const { placed, byId, itemsOn, grimoire, error: itemsError } = useMonthDayItems(monthIso)
+  // As mesmas entradas do diário da aba Calendário (GET /entries?from=&to=).
+  const diary = useMonthDayEntries(monthIso)
 
   const isCurrentMonth = today.getFullYear() === year && today.getMonth() === month
   const [picked, setPicked] = useState<string | null>(null)
@@ -101,9 +108,16 @@ export default function SkyMonth() {
   return (
     <Card data-testid="ceu-do-mes" className="flex flex-col gap-4">
       <div className="flex items-center justify-between gap-2">
-        <h2 className="font-serif text-subtitulo">
-          Céu de <span data-testid="ceu-mes">{monthName}</span>
-        </h2>
+        {inSidebar ? (
+          // Na barra lateral, o nome "Céu do mês" já está na faixa do topo; aqui fica só o mês.
+          <h3 className="font-serif text-subtitulo">
+            <span data-testid="ceu-mes">{capitalize(monthName)}</span>
+          </h3>
+        ) : (
+          <h2 className="font-serif text-subtitulo">
+            Céu de <span data-testid="ceu-mes">{monthName}</span>
+          </h2>
+        )}
         <div className="flex gap-2">
           <button type="button" className={navButton} aria-label="Mês anterior" onClick={() => go(-1)}>
             <ChevronLeft size={20} strokeWidth={1.75} aria-hidden="true" />
@@ -120,12 +134,30 @@ export default function SkyMonth() {
         today={today}
         selected={selected}
         events={events}
+        itemsOn={itemsOn}
+        entriesOn={diary.entriesOn}
         onPick={(d) => setPicked(toIsoDate(d))}
       />
       <Legend />
-      <ErroApi error={api.error} />
+      <ErroApi error={api.error ?? itemsError ?? diary.error} />
 
-      {selected && <DayDetails day={selected} events={events.filter((e) => sameDay(e.date, selected))} />}
+      {selected && (
+        <div data-testid="ceu-dia" className="flex flex-col gap-2">
+          <DayDetails day={selected} events={events.filter((e) => sameDay(e.date, selected))} />
+          <DayEntriesList day={selected} entries={diary.entriesOn(toIsoDate(selected))} isPending={diary.isPending} error={diary.error} />
+          <DayItemsList placed={placed.filter((d) => d.day === toIsoDate(selected))} byId={byId} />
+          {grimoire.isPending ? (
+            <Carregando />
+          ) : (
+            <AddItemForm
+              key={toIsoDate(selected)}
+              day={selected}
+              grimoire={grimoire.data ?? []}
+              alreadyPlaced={new Set(placed.filter((d) => d.day === toIsoDate(selected)).map((d) => d.itemId))}
+            />
+          )}
+        </div>
+      )}
 
       <div className="flex flex-col gap-2 border-t border-linha pt-4">
         <h3 className="rotulo">Transições de {MONTHS[month]}</h3>
@@ -171,6 +203,8 @@ function MonthGrid({
   today,
   selected,
   events,
+  itemsOn,
+  entriesOn,
   onPick,
 }: {
   year: number
@@ -178,6 +212,8 @@ function MonthGrid({
   today: Date
   selected: Date | null
   events: MonthEvent[]
+  itemsOn: (iso: string) => ItemSummary[]
+  entriesOn: (iso: string) => Entry[]
   onPick: (d: Date) => void
 }) {
   const first = new Date(year, month, 1)
@@ -197,10 +233,12 @@ function MonthGrid({
       {Array.from({ length: days }, (_, i) => {
         const date = new Date(year, month, i + 1)
         const own = events.filter((e) => sameDay(e.date, date))
+        const items = itemsOn(toIsoDate(date))
+        const entries = entriesOn(toIsoDate(date))
         const phase = own.find((e) => e.kind === 'fase')
         const isToday = sameDay(date, today)
         const isSelected = selected !== null && sameDay(date, selected)
-        const label = [dayLabel(date), own.map((e) => e.title).join(', ')].filter(Boolean).join(': ')
+        const label = [dayLabel(date), [...own.map((e) => e.title), ...items.map(itemLabel), ...entries.map(entryLabel)].join(', ')].filter(Boolean).join(': ')
         return (
           <button
             key={i}
@@ -230,10 +268,14 @@ function MonthGrid({
                 />
               )}
               {own.some((e) => e.kind === 'sabbat') && <span className="h-1.5 w-1.5 rounded-full bg-ouro" />}
-              {own.some((e) => e.kind === 'ritual') && <span className="h-1.5 w-1.5 rounded-full bg-ametista" />}
+              {(items.length > 0 || own.some((e) => e.kind === 'ritual')) && (
+                <span data-testid="marca-ametista" className="h-1.5 w-1.5 rounded-full bg-ametista" />
+              )}
               {own.some((e) => e.kind !== 'fase' && e.kind !== 'sabbat' && e.kind !== 'ritual') && (
                 <span className="h-1.5 w-1.5 rounded-full bg-luar" />
               )}
+              {/* Entrada do diário: anel vazado, diferente dos pontos cheios. */}
+              {entries.length > 0 && <span data-testid="marca-entrada" className="h-1.5 w-1.5 rounded-full border-[1.5px] border-luar" />}
             </span>
           </button>
         )
@@ -275,10 +317,13 @@ function Legend() {
             <span className={cx(dot, 'bg-ouro')} /> Sabbat
           </li>
           <li className="flex items-center gap-2">
-            <span className={cx(dot, 'bg-ametista')} /> Seu ritual
+            <span className={cx(dot, 'bg-ametista')} /> Seu ritual ou ficha do grimório
           </li>
           <li className="flex items-center gap-2">
             <span className={cx(dot, 'bg-luar')} /> Sol, eclipse ou planeta
+          </li>
+          <li className="flex items-center gap-2">
+            <span className={cx(dot, 'border-[1.5px] border-luar')} /> Entrada do diário
           </li>
         </ul>
       )}
@@ -286,19 +331,31 @@ function Legend() {
   )
 }
 
-/** O dia escolhido na grade: a Lua daquele dia, se ela muda de signo, os retrógrados e os eventos. */
-export function DayDetails({ day, events }: { day: Date; events: MonthEvent[] }) {
+/**
+ * O dia escolhido na grade: a Lua daquele dia, se ela muda de signo, os retrógrados e os eventos.
+ * Na barra lateral é um quadro em ametista-suave com a semana do ano acima da data.
+ * `plain` (aba Calendário): cartão com borda ametista e sem a semana, que lá é o título do painel inteiro.
+ */
+export function DayDetails({ day, events, plain = false }: { day: Date; events: MonthEvent[]; plain?: boolean }) {
   // Hoje: a Lua de agora, como na tela Hoje. Outros dias: ao meio-dia.
   const now = new Date()
   const moon = getMoonInfo(sameDay(day, now) ? now : new Date(day.getFullYear(), day.getMonth(), day.getDate(), 12))
   const ingress = moonIngressOn(day)
   const retro = retrogradesOn(day)
+  const surface = plain ? 'noite-elevada' : 'ametista-suave'
 
   return (
-    <div data-testid="calendario-dia-detalhe" className="flex flex-col gap-2 rounded-sm bg-ametista-suave p-4">
-      <p className="font-semibold">{dayLabel(day)}</p>
+    <div data-testid="calendario-dia-detalhe" className={cx('flex flex-col gap-2', 'rounded-sm p-4', plain ? 'border border-ametista' : 'bg-ametista-suave')}>
+      {plain ? (
+        <h3 className="font-semibold">{dayLabel(day)}</h3>
+      ) : (
+        <div className="flex flex-col">
+          <p data-testid="dia-semana-do-ano" className="text-rotulo text-nevoa">Semana #{weekOfYear(day)}</p>
+          <p className="font-semibold">{dayLabel(day)}</p>
+        </div>
+      )}
       <p className="flex items-center gap-2 text-corpo-pequeno">
-        <MoonPhase illumination={moon.illumination} waxing={moon.waxing} size={20} surface="ametista-suave" />
+        <MoonPhase illumination={moon.illumination} waxing={moon.waxing} size={20} surface={surface} />
         {PHASE_NAMES[moon.phase]} em {moon.sign} · {Math.round(moon.illumination * 100)}% iluminada
       </p>
       {ingress && (
@@ -313,7 +370,7 @@ export function DayDetails({ day, events }: { day: Date; events: MonthEvent[] })
         <ul className="flex flex-col gap-2">
           {events.map((e) => (
             <li key={e.key} className="flex items-center gap-2 text-corpo-pequeno">
-              <EventIcon event={e} surface="ametista-suave" />
+              <EventIcon event={e} surface={surface} />
               <span>
                 {e.title}
                 {!e.dayOnly && <span className="text-nevoa"> · {hourMinute(e.date)}</span>}

@@ -45,3 +45,34 @@ export function useMediaQuery(query: string): boolean {
 
 /** Mesmo breakpoint do Tailwind (`md`) que troca o layout de celular para site. */
 export const DESKTOP = '(min-width: 768px)'
+
+// Largura da barra aberta, arrastando a borda direita: de 400px (o mínimo, que cabe a grade) a 640px.
+const WIDTH_KEY = 'yule.ceu.largura'
+export const SKY_MIN = 400
+export const SKY_MAX = 640
+const widthListeners = new Set<() => void>()
+
+export const clampSkyWidth = (w: number) => Math.round(Math.min(SKY_MAX, Math.max(SKY_MIN, w)))
+
+const readWidth = (): number => {
+  const saved = Number(localStorage.getItem(WIDTH_KEY))
+  return saved ? clampSkyWidth(saved) : SKY_MIN
+}
+
+window.addEventListener('storage', (e) => {
+  if (e.key === WIDTH_KEY) widthListeners.forEach((l) => l())
+})
+
+export function useSkyWidth() {
+  const width = useSyncExternalStore((l) => {
+    widthListeners.add(l)
+    return () => void widthListeners.delete(l)
+  }, readWidth)
+
+  const setWidth = useCallback((value: number) => {
+    localStorage.setItem(WIDTH_KEY, String(clampSkyWidth(value)))
+    widthListeners.forEach((l) => l())
+  }, [])
+
+  return { width, setWidth }
+}

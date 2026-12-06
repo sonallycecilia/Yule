@@ -10,12 +10,14 @@ export const keys = {
   entryList: (f: EntryFilter) => ['entries', 'list', f] as const,
   entryPages: (f: EntryFilter) => ['entries', 'pages', f] as const,
   entry: (id: string) => ['entries', 'detail', id] as const,
+  entriesBetween: (from: string, to: string) => ['entries', 'between', from, to] as const,
   tags: ['tags'] as const,
   grimoire: ['grimoire'] as const,
   grimoireList: (f: { type?: ItemType; q?: string }) => ['grimoire', 'list', f] as const,
   item: (id: string) => ['grimoire', 'detail', id] as const,
   file: (id: string) => ['file', id] as const,
   sabbats: (year: number, hemisphere: Hemisphere) => ['sabbats', year, hemisphere] as const,
+  sabbat: (slug: string, year: number, hemisphere: Hemisphere) => ['sabbats', 'detail', slug.toLowerCase(), year, hemisphere] as const,
   sabbatContent: ['sabbats', 'content'] as const,
   sabbatNotes: ['sabbat-notes'] as const,
   dayItems: ['day-items'] as const,
@@ -36,6 +38,10 @@ export const useEntryPages = (filter: Omit<EntryFilter, 'page'>) =>
     initialPageParam: 0,
     getNextPageParam: (last) => (last.page + 1 < last.totalPages ? last.page + 1 : undefined),
   })
+
+/** Todas as entradas entre duas datas (AAAA-MM-DD, inclusive), sem paginar. Para o calendário. */
+export const useEntriesBetween = (from: string, to: string) =>
+  useQuery({ queryKey: keys.entriesBetween(from, to), queryFn: () => entriesApi.listAll({ from, to }) })
 
 export const useEntry = (id: string) => useQuery({ queryKey: keys.entry(id), queryFn: () => entriesApi.get(id) })
 
@@ -111,6 +117,19 @@ export const useSabbats = (year: number, hemisphere: Hemisphere) =>
   useQuery({
     queryKey: keys.sabbats(year, hemisphere),
     queryFn: () => calendarApi.sabbats(year, hemisphere),
+    staleTime: Infinity,
+  })
+
+/**
+ * Um sabbat pelo slug (`litha`), com a data no ano, o significado e as correspondências.
+ * Data e texto não mudam durante o ano, então fica em cache enquanto o app estiver aberto.
+ * Com `slug` vazio a consulta não roda (útil enquanto a rota ainda não tem o parâmetro).
+ */
+export const useSabbat = (slug: string | undefined, year: number, hemisphere: Hemisphere) =>
+  useQuery({
+    queryKey: keys.sabbat(slug ?? '', year, hemisphere),
+    queryFn: () => calendarApi.sabbat(slug!, year, hemisphere),
+    enabled: Boolean(slug),
     staleTime: Infinity,
   })
 

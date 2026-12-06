@@ -68,7 +68,11 @@ for (const tema of TEMAS) {
 
     test('destaca o próximo sabbat com a contagem de dias', async () => {
       const hoje = await hojeDaTela(pagina)
-      const lista = await pagina.getByTestId('lista-sabbats').getByRole('listitem').evaluateAll((lis) =>
+      // Na página real a lista chega da API depois que a página aparece: sem esperar, ela viria vazia
+      // e o teste seria pulado com o motivo errado.
+      const itens = pagina.getByTestId('lista-sabbats').locator(':scope > li')
+      await expect(itens).toHaveCount(8)
+      const lista = await itens.evaluateAll((lis) =>
         lis.map((li) => ({ texto: li.textContent, data: li.querySelector('time').getAttribute('datetime') })))
       const proximo = lista.find((s) => Date.parse(`${s.data}T00:00:00Z`) >= hoje)
       test.skip(!proximo, 'o próximo sabbat é do ano seguinte, fora da lista')
@@ -249,6 +253,23 @@ for (const tema of TEMAS) {
       await nota.getByRole('button', { name: 'Sim, apagar' }).click()
       await expect(nota.getByTestId('sabbat-nota-texto')).toHaveCount(0)
       await expect(nota.getByTestId('sabbat-nota-editar')).toHaveText('Adicionar nota')
+    })
+
+    test('tem atalhos para o diário, o grimório e a nota do próximo sabbat', async ({ formato, page }) => {
+      test.skip(formato !== 'web', 'as telas de referência ainda não têm os atalhos')
+      const atalhos = pagina.getByTestId('atalhos')
+      await expect(atalhos.getByTestId('atalho-entrada')).toHaveAttribute('href', '/nova-entrada')
+      await expect(atalhos.getByTestId('atalho-ficha')).toHaveAttribute('href', '/grimorio/nova')
+      await expect(atalhos.getByTestId('atalho-ritual')).toHaveAttribute('href', '/grimorio/nova?tipo=rituais')
+
+      // "Anotar sobre…" abre, na lista, o próximo sabbat com o campo de nota.
+      const proximo = (await pagina.getByTestId('proximo-sabbat-nome').textContent()).trim()
+      await atalhos.getByTestId('atalho-nota-sabbat').click()
+      const linha = pagina.getByTestId('lista-sabbats').locator(`:scope > li[data-sabbat="${proximo}"]`)
+      await expect(linha.getByTestId('sabbat-nota')).toBeVisible()
+
+      await atalhos.getByTestId('atalho-entrada').click()
+      await expect(page).toHaveURL(/\/nova-entrada$/)
     })
   })
 }

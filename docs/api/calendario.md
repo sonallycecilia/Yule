@@ -54,13 +54,37 @@ Rota pública. **200**:
 Rota pública. Parâmetros: `year` (padrão: ano atual) e `hemisphere`. **200** com os 8 sabbats em ordem de data:
 ```json
 [
-  { "name": "Lughnasadh", "description": "Primeira colheita", "date": "2026-02-01", "kind": "FIXO" },
-  { "name": "Mabon", "description": "Equinócio de outono", "date": "2026-03-20", "kind": "SOLAR" },
+  { "slug": "lughnasadh", "name": "Lughnasadh", "description": "Primeira colheita", "date": "2026-02-01", "kind": "FIXO" },
+  { "slug": "mabon", "name": "Mabon", "description": "Equinócio de outono", "date": "2026-03-20", "kind": "SOLAR" },
   …
-  { "name": "Litha", "description": "Solstício de verão", "date": "2026-12-21", "kind": "SOLAR" }
+  { "slug": "litha", "name": "Litha", "description": "Solstício de verão", "date": "2026-12-21", "kind": "SOLAR" }
 ]
 ```
-`kind` diz como a data foi obtida. `FIXO` é sempre o mesmo dia; `SOLAR` é calculado pela posição do Sol em cada ano.
+`kind` diz como a data foi obtida. `FIXO` é sempre o mesmo dia; `SOLAR` é calculado pela posição do Sol em cada ano. `slug` é o nome em minúsculas, o mesmo nos dois hemisférios, e serve para `GET /sabbats/{slug}`. Os sabbats de `GET /calendar` trazem o mesmo `slug`.
+
+## `GET /sabbats/{slug}`: um sabbat com data, significado e correspondências
+Rota pública. `{slug}` é o slug de `GET /sabbats` (`litha`; a caixa não importa). Parâmetros: `year` (padrão: ano atual) e `hemisphere` (padrão `SUL`). **200**:
+```json
+{
+  "slug": "litha",
+  "name": "Litha",
+  "description": "Solstício de verão",
+  "hemisphere": "SUL",
+  "kind": "SOLAR",
+  "date": "2026-12-21",
+  "meaning": ["Litha é o dia mais longo do ano. O Sol está no auge da força…", "…"],
+  "correspondences": {
+    "colors": [{ "name": "Dourado", "note": null }, …],
+    "herbs": [{ "name": "Erva-de-são-joão", "note": "hipérico" }, …],
+    "crystals": [{ "name": "Citrino", "note": null }, …],
+    "symbols": [{ "name": "Sol", "note": null }, …],
+    "practices": [{ "name": "Ver o Sol nascer no dia mais longo e saudar a luz", "note": null }, …]
+  }
+}
+```
+`meaning` traz os parágrafos em ordem. `correspondences` agrupa os itens por categoria, sempre na ordem `colors`, `herbs`, `crystals`, `symbols`, `practices`, e cada lista na ordem do texto. Em cada item, `note` é a observação que vinha entre parênteses, ou `null`.
+
+**404** se o slug não existir (`GET /sabbats/natal`). **400** se `hemisphere` não for `SUL` nem `NORTE`.
 
 ## `GET /sabbats/content`: significado e correspondências
 Rota pública, sem parâmetros. **200** com os 8 sabbats na ordem da Roda (Samhain, Yule, Imbolc, Ostara, Beltane, Litha, Lughnasadh, Mabon). O texto é o mesmo nos dois hemisférios; junte com `GET /sabbats` pelo `name` para ter a data.
@@ -110,11 +134,11 @@ Precisa de login. Parâmetros: `month` (**obrigatório**, `AAAA-MM`) e `hemisphe
     { "phase": "NOVA", "phaseName": "Lua Nova", "at": "2026-12-09T00:52:05Z", "sign": "SAGITARIO", "signName": "Sagitário" },
     …
   ],
-  "sabbats": [ { "name": "Litha", "description": "Solstício de verão", "date": "2026-12-21", "kind": "SOLAR" } ],
+  "sabbats": [ { "slug": "litha", "name": "Litha", "description": "Solstício de verão", "date": "2026-12-21", "kind": "SOLAR" } ],
   "rituals": [ { …RitualResponse… } ]
 }
 ```
-As entradas do diário do mês não vêm aqui, porque são do diary-service. Para tê-las, use `GET /entries?from=2026-12-01&to=2026-12-31`.
+As entradas do diário do mês não vêm aqui, porque são do diary-service. A aba Calendário as busca em `GET /entries` com um dia de folga em cada ponta (`from=2026-11-30&to=2027-01-01`, `size=100`, todas as páginas) e põe cada entrada no dia pela hora local dela, para que nenhuma mude de dia por causa do fuso. Veja [diario.md](diario.md#get-entries-listar).
 Erros: **400** se o mês for inválido (`"Mês inválido: 'dezembro'. Use AAAA-MM, ex.: 2026-12."`).
 
 ---

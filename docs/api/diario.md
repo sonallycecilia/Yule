@@ -47,7 +47,7 @@ Base: `http://localhost:8080/api`. Todas as rotas precisam de login. Código: `b
 | `grimoireItem` | `2aa0a385-…` | só entradas que citam a ficha (é o "Citado no diário") |
 | `page`, `size` | `0`, `20` | paginação (`size` de 1 a 100) |
 
-Os parâmetros podem ser combinados. Os dias de `from` e `to` usam o fuso `YULE_TIMEZONE` (padrão `America/Sao_Paulo`).
+Os parâmetros podem ser combinados. Os dias de `from` e `to` usam o fuso `YULE_TIMEZONE` (padrão `America/Sao_Paulo`). Quem precisa de um período inteiro (a aba Calendário pede o mês) busca todas as páginas com `size=100`; o front faz isso em `entriesApi.listAll`.
 
 ```http
 GET /api/entries?tag=cristais&phase=MINGUANTE&from=2026-12-01&to=2026-12-31

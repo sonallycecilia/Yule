@@ -25,7 +25,15 @@ class SabbatContent(
 interface SabbatContentRepository : JpaRepository<SabbatContent, String>
 
 /** Um item de correspondência, com a observação opcional que vinha entre parênteses. */
-data class Correspondence(val name: String, val note: String?)
+data class Correspondence(val name: String, val note: String?) {
+    companion object {
+        private val NOTE = Regex("""^(.*?)\s*\(([^()]*)\)$""")
+
+        /** "Artemísia (sonhos e intuição)" → name "Artemísia", note "sonhos e intuição". */
+        fun parse(line: String): Correspondence =
+            NOTE.matchEntire(line.trim())?.let { Correspondence(it.groupValues[1], it.groupValues[2]) } ?: Correspondence(line.trim(), null)
+    }
+}
 
 data class SabbatContentResponse(
     val name: String,
@@ -41,13 +49,9 @@ data class SabbatContentResponse(
     val journalPrompt: String,
 ) {
     companion object {
-        private val NOTE = Regex("""^(.*?)\s*\(([^()]*)\)$""")
-
         private fun commaList(s: String) = s.split(',').map { it.trim() }.filter { it.isNotEmpty() }
 
-        private fun items(s: String) = s.lines().map { it.trim() }.filter { it.isNotEmpty() }.map { line ->
-            NOTE.matchEntire(line)?.let { Correspondence(it.groupValues[1], it.groupValues[2]) } ?: Correspondence(line, null)
-        }
+        private fun items(s: String) = s.lines().map { it.trim() }.filter { it.isNotEmpty() }.map(Correspondence::parse)
 
         fun of(c: SabbatContent) = SabbatContentResponse(
             name = c.name,

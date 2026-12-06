@@ -146,6 +146,7 @@ erDiagram
 erDiagram
     sabbats {
         smallint id PK
+        varchar slug "nome em minúsculas; único por hemisfério"
         varchar name
         varchar hemisphere "SUL | NORTE"
         varchar kind "FIXO | SOLAR"
@@ -153,6 +154,13 @@ erDiagram
         smallint day "se FIXO"
         float solar_longitude "se SOLAR: 0, 90, 180, 270"
         varchar description
+        text meaning "cópia de sabbat_content.meaning"
+    }
+    sabbat_correspondences {
+        varchar slug PK "mesmo slug de sabbats.slug"
+        varchar category PK "colors | herbs | crystals | symbols | practices"
+        smallint position PK "1, 2, 3… na categoria"
+        text value "um item; observação opcional entre parênteses"
     }
     sabbat_content {
         varchar name PK "mesmo nome de sabbats.name"
@@ -212,6 +220,8 @@ erDiagram
 O hemisfério norte tem os mesmos 8 sabbats com as datas trocadas. Para usá-lo, passe `?hemisphere=NORTE` nas rotas de calendário.
 
 `sabbat_content` guarda o **texto** de cada sabbat (significado e correspondências). É igual nos dois hemisférios, por isso a chave é o nome, sem FK para `sabbats`. Um item de lista pode terminar com uma observação entre parênteses, como "Artemísia (sonhos e intuição)", que a API devolve separada em `note`. A fonte é `docs/conteudo/sabbats.md`: depois de editar o arquivo, rode `npm run sabbats:seed`, que gera uma migration nova com `INSERT … ON CONFLICT DO UPDATE`. Não escreva esses INSERTs à mão.
+
+`sabbats.slug` é o nome em minúsculas (`litha`), igual nos dois hemisférios (`UNIQUE (slug, hemisphere)`), e é o que vai na URL de `GET /sabbats/{slug}`. Essa rota lê o significado de `sabbats.meaning` e as correspondências de `sabbat_correspondences`, uma linha por item, com `position` guardando a ordem do texto. As duas são **cópias derivadas** de `sabbat_content`: a V6 as preencheu a partir dela, e cada migration gerada pelo `npm run sabbats:seed` termina com o mesmo bloco SQL que as ressincroniza. Por isso elas nunca são editadas à parte; mude o `.md` e gere a migration.
 
 `sabbat_notes` guarda a nota pessoal de cada conta sobre um sabbat ("Minhas percepções"), no máximo uma por conta e sabbat (`UNIQUE (user_id, sabbat_name)`). O texto base em `sabbat_content` nunca muda por causa da nota.
 

@@ -6,6 +6,8 @@
 // Fluxo para mudar o texto: edite o .md, rode este script e suba o calendar-service
 // (`docker compose up -d --build calendar-service`). A migration usa INSERT … ON CONFLICT DO UPDATE,
 // então cada nova versão substitui o conteúdo anterior. Migrations já aplicadas nunca são editadas.
+// Depois do upsert, a migration ressincroniza sabbats.meaning e sabbat_correspondences (derivados de
+// sabbat_content, usados por GET /sabbats/{slug}) com o mesmo bloco SQL da V6.
 // Se o .md não mudou desde a última migration gerada, nada é escrito.
 
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
@@ -70,10 +72,24 @@ const values = rows.map((r) => `    (${columns.map((c) => sql(r[c])).join(',\n  
 const body = `INSERT INTO sabbat_content (${columns.join(', ')}) VALUES\n${values}\nON CONFLICT (name) DO UPDATE SET\n${columns
   .slice(1).map((c) => `    ${c} = EXCLUDED.${c}`).join(',\n')};\n`
 
+// Mesmo bloco da V6__sabbat_slug_and_correspondences.sql: mantém os derivados iguais a sabbat_content.
+const sync = String.raw`
+-- sincroniza sabbats.meaning e sabbat_correspondences a partir de sabbat_content
+UPDATE sabbats s SET meaning = c.meaning FROM sabbat_content c WHERE c.name = s.name;
+DELETE FROM sabbat_correspondences;
+INSERT INTO sabbat_correspondences (slug, category, value, position)
+SELECT lower(c.name), x.category, trim(t.value), t.ord::SMALLINT
+FROM sabbat_content c
+CROSS JOIN LATERAL (VALUES ('colors', c.colors), ('herbs', c.herbs), ('crystals', c.crystals),
+                           ('symbols', c.symbols), ('practices', c.practices)) AS x(category, list)
+CROSS JOIN LATERAL unnest(string_to_array(x.list, E'\n')) WITH ORDINALITY AS t(value, ord)
+WHERE trim(t.value) <> '';
+`
+
 const files = readdirSync(MIGRATIONS).filter((f) => /^V\d+__.*\.sql$/.test(f))
 const version = (f) => Number(f.match(/^V(\d+)__/)[1])
 const lastContent = files.filter((f) => f.includes('sabbat_content_seed')).sort((a, b) => version(a) - version(b)).at(-1)
-if (lastContent && readFileSync(join(MIGRATIONS, lastContent), 'utf8').replace(/\r\n/g, '\n').endsWith(body)) {
+if (lastContent && readFileSync(join(MIGRATIONS, lastContent), 'utf8').replace(/\r\n/g, '\n').includes(body)) {
   console.log(`= O conteúdo não mudou desde ${lastContent}; nenhuma migration nova.`)
   process.exit(0)
 }
@@ -81,5 +97,5 @@ if (lastContent && readFileSync(join(MIGRATIONS, lastContent), 'utf8').replace(/
 const next = Math.max(0, ...files.map(version)) + 1
 const file = `V${next}__sabbat_content_seed.sql`
 const header = `-- calendar-service · schema "calendar"\n-- GERADO por scripts/sabbats-seed.mjs a partir de docs/conteudo/sabbats.md. Não edite à mão.\n\n`
-writeFileSync(join(MIGRATIONS, file), header + body)
+writeFileSync(join(MIGRATIONS, file), header + body + sync)
 console.log(`✔ Criada ${file}`)

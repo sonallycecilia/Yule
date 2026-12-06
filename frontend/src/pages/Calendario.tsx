@@ -1,5 +1,6 @@
-import { useId, useMemo, useState } from 'react'
-import { ChevronDown, ChevronLeft, ChevronRight, PenLine } from 'lucide-react'
+import { useEffect, useId, useMemo, useState } from 'react'
+import { BookOpen, ChevronDown, ChevronLeft, ChevronRight, Flame, Gem, NotebookPen, PenLine } from 'lucide-react'
+import { Link } from 'react-router'
 import Button from '../components/Button.tsx'
 import Textarea from '../components/Textarea.tsx'
 import Card from '../components/Card.tsx'
@@ -40,6 +41,25 @@ export function Calendario() {
   const isCurrentYear = year === currentYear
   const nextInView = next && next.date.startsWith(String(year)) ? next.name : undefined
 
+  // Qual sabbat está aberto na lista (um por vez). Fica aqui para o atalho "Anotar sobre…" poder abrir um.
+  const [open, setOpen] = useState<string | null>(null)
+  const [scrollTo, setScrollTo] = useState<string | null>(null)
+  useEffect(() => {
+    if (!scrollTo || !shown.isSuccess) return
+    const row = document.querySelector<HTMLElement>(`[data-testid="lista-sabbats"] [data-sabbat="${scrollTo}"]`)
+    if (!row) return
+    row.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    row.querySelector<HTMLElement>('[data-testid="sabbat-abrir"]')?.focus({ preventScroll: true })
+    setScrollTo(null)
+  }, [scrollTo, shown.isSuccess, year])
+
+  const noteAboutNext = () => {
+    if (!next) return
+    setYear(Number(next.date.slice(0, 4)))
+    setOpen(next.name)
+    setScrollTo(next.name)
+  }
+
   return (
     <main
       data-testid="pagina-roda-do-ano"
@@ -54,15 +74,18 @@ export function Calendario() {
         </div>
       </div>
 
-      {/* Celular: próximo sabbat, roda, lista, céu do mês. Site: lista à esquerda; próximo sabbat e roda à direita.
-          A segunda linha (1fr) absorve a altura da lista aberta, para a roda ficar colada no próximo sabbat. */}
-      <section className="grid gap-4 md:grid-cols-2 md:grid-rows-[auto_1fr] md:items-start md:gap-8">
-        <div className="md:col-start-2 md:row-start-1">
+      {/* Celular: próximo sabbat, roda, lista, atalhos, céu do mês. Site: lista e atalhos à esquerda; próximo sabbat
+          e roda à direita. Com a lista fechada, a coluna da direita estica até o fim dos atalhos (o card da roda
+          absorve a sobra); com um sabbat aberto, ela volta ao tamanho natural, para a roda não boiar num card enorme. */}
+      <section className="grid gap-4 md:grid-cols-2 md:items-start md:gap-8">
+        <div
+          className={cx(
+            'flex flex-col gap-4 md:col-start-2 md:row-start-1 md:gap-8',
+            open === null && 'md:self-stretch',
+          )}
+        >
           <NextSabbat sabbat={next} today={today} loading={thisYear.isPending || nextYear.isPending} error={thisYear.error ?? nextYear.error} />
-        </div>
-
-        <div className="md:col-start-2 md:row-start-2">
-          <Card className="flex justify-center">
+          <Card className="flex flex-1 flex-col items-center justify-center md:p-8">
             {shown.isPending && <Carregando className="py-8">Calculando a roda…</Carregando>}
             <ErroApi error={shown.error} className="py-8" />
             {shown.isSuccess && (
@@ -77,12 +100,21 @@ export function Calendario() {
           </Card>
         </div>
 
-        {shown.isSuccess && (
-          <Card className="flex flex-col gap-2 md:col-start-1 md:row-span-2 md:row-start-1">
-            <h2 className="ml-4 font-serif text-subtitulo">Sabbats de {year}</h2>
-            <SabbatList sabbats={sabbats} nextInView={nextInView} pastBefore={isCurrentYear ? todayIso : undefined} />
-          </Card>
-        )}
+        <div className="flex flex-col gap-4 md:col-start-1 md:row-start-1 md:gap-8">
+          {shown.isSuccess && (
+            <Card className="flex flex-col gap-2">
+              <h2 className="ml-4 font-serif text-subtitulo">Sabbats de {year}</h2>
+              <SabbatList
+                sabbats={sabbats}
+                nextInView={nextInView}
+                pastBefore={isCurrentYear ? todayIso : undefined}
+                open={open}
+                onToggle={(name) => setOpen(open === name ? null : name)}
+              />
+            </Card>
+          )}
+          <QuickActions next={next?.name} onNoteAboutNext={noteAboutNext} />
+        </div>
 
         {!desktop && <SkyMonth />}
       </section>
@@ -91,8 +123,19 @@ export function Calendario() {
 }
 
 /** Lista do ano. Cada linha abre (uma por vez) o significado e as correspondências do sabbat. */
-function SabbatList({ sabbats, nextInView, pastBefore }: { sabbats: Sabbat[]; nextInView?: string; pastBefore?: string }) {
-  const [open, setOpen] = useState<string | null>(null)
+function SabbatList({
+  sabbats,
+  nextInView,
+  pastBefore,
+  open,
+  onToggle,
+}: {
+  sabbats: Sabbat[]
+  nextInView?: string
+  pastBefore?: string
+  open: string | null
+  onToggle: (name: string) => void
+}) {
   const baseId = useId()
   return (
     <ol data-testid="lista-sabbats" className="flex flex-col">
@@ -104,6 +147,7 @@ function SabbatList({ sabbats, nextInView, pastBefore }: { sabbats: Sabbat[]; ne
         return (
           <li
             key={s.name}
+            data-sabbat={s.name}
             data-proximo={isNext || undefined}
             data-aberto={expanded || undefined}
             className={cx('rounded-sm', isNext && 'bg-ametista-suave')}
@@ -113,7 +157,7 @@ function SabbatList({ sabbats, nextInView, pastBefore }: { sabbats: Sabbat[]; ne
               data-testid="sabbat-abrir"
               aria-expanded={expanded}
               aria-controls={expanded ? panelId : undefined}
-              onClick={() => setOpen(expanded ? null : s.name)}
+              onClick={() => onToggle(s.name)}
               className={cx(
                 'flex min-h-11 w-full items-center justify-between gap-4 rounded-sm px-4 py-2 text-left',
                 !isNext && 'hover:bg-ametista-suave',
@@ -148,6 +192,49 @@ function SabbatList({ sabbats, nextInView, pastBefore }: { sabbats: Sabbat[]; ne
         )
       })}
     </ol>
+  )
+}
+
+/**
+ * Atalhos para registrar algo sem sair da roda. Todos secundários: a ação em ouro da tela
+ * continua sendo a "Nova entrada" do cabeçalho.
+ */
+function QuickActions({ next, onNoteAboutNext }: { next?: string; onNoteAboutNext: () => void }) {
+  const tile =
+    'flex min-h-11 items-center gap-2 rounded-sm border border-contorno px-4 py-2 text-left text-corpo-pequeno font-semibold text-luar hover:bg-ametista-suave'
+  const icon = { size: 20, strokeWidth: 1.75, 'aria-hidden': true, className: 'shrink-0 text-ametista' } as const
+  return (
+    <Card data-testid="atalhos" className="flex flex-col gap-4">
+      <h2 className="font-serif text-subtitulo">Atalhos</h2>
+      <ul className="grid gap-2 sm:grid-cols-2">
+        <li>
+          <Link to="/nova-entrada" data-testid="atalho-entrada" className={tile}>
+            <BookOpen {...icon} />
+            Escrever no diário
+          </Link>
+        </li>
+        <li>
+          <Link to="/grimorio/nova" data-testid="atalho-ficha" className={tile}>
+            <Gem {...icon} />
+            Nova ficha no grimório
+          </Link>
+        </li>
+        <li>
+          <Link to="/grimorio/nova?tipo=rituais" data-testid="atalho-ritual" className={tile}>
+            <Flame {...icon} />
+            Registrar um ritual
+          </Link>
+        </li>
+        {next && (
+          <li>
+            <button type="button" data-testid="atalho-nota-sabbat" onClick={onNoteAboutNext} className={cx(tile, 'w-full')}>
+              <NotebookPen {...icon} />
+              Anotar sobre {next}
+            </button>
+          </li>
+        )}
+      </ul>
+    </Card>
   )
 }
 

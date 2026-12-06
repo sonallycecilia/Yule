@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendário — app Yule</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<!-- Tela de referência da aba Calendário (dezembro de 2026, hoje = 5). Para ver no tema Dia, abra com ?tema=dia.
+     Registra o que já existe na página real (grade do mês, painel do dia, fichas do grimório) e acrescenta
+     as entradas do diário, que ainda faltam no código.
+     Os data-testid são os mesmos que a página real deve usar: os testes em tests/telas rodam contra os dois. -->
+<script>if (new URLSearchParams(location.search).get('tema') === 'dia') document.documentElement.dataset.tema = 'dia'</script>
+<style>
+:root{--noite:#12101f;--noite-elevada:#1c1930;--ametista-suave:#2e2552;--linha:#2f2a4a;--contorno:#6a6390;--luar:#ece6d8;--nevoa:#a29cb8;--ametista:#8b6fd6;--ouro:#d9b26a;--lua:#ece6d8}
+:root[data-tema="dia"]{--noite:#f6f1e6;--noite-elevada:#ebe3d2;--ametista-suave:#e3d9f0;--linha:#dbd1bd;--contorno:#857a68;--luar:#231e33;--nevoa:#5c5670;--ametista:#5b3fa8;--ouro:#86601c;--lua:#9c701c}
+body{margin:0}
+a{color:var(--nevoa);text-decoration:none}a:hover{color:var(--luar)}
+*:focus-visible{outline:2px solid var(--ametista);outline-offset:2px}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+.display{font-family:'Cormorant Garamond',Georgia,serif;font-size:48px;line-height:52px;font-weight:500}
+.titulo{font-family:'Cormorant Garamond',Georgia,serif;font-size:32px;line-height:38px;font-weight:500}
+.subtitulo{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;line-height:28px;font-weight:600}
+.corpo-pequeno{font-size:14px;line-height:20px}
+.cartao{background:var(--noite-elevada);border-radius:12px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.controle{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--contorno);border-radius:6px;background:transparent;color:var(--luar);font:600 14px/20px Inter,sans-serif;cursor:pointer;box-sizing:border-box}
+.controle:disabled{opacity:.5;cursor:not-allowed}
+.icone{width:44px;height:44px;flex:none;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:6px;background:transparent;color:var(--nevoa);cursor:pointer}
+.icone:hover{background:var(--noite-elevada);color:var(--luar)}
+/* grade */
+.grade{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.quadrado{aspect-ratio:1;min-height:44px;min-width:0;display:flex;flex-direction:column;gap:4px;overflow:hidden;box-sizing:border-box;border:0;border-radius:6px;background:var(--noite);color:var(--luar);font:14px/20px Inter,sans-serif;text-align:left;cursor:pointer}
+.quadrado:hover{background:var(--ametista-suave)}
+.quadrado[data-hoje]{border:1px solid var(--ametista)}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.marcas{height:12px;display:flex;align-items:center;gap:2px}
+.marca-lua{display:inline-flex}
+.ponto{width:6px;height:6px;border-radius:9999px}
+.anel{width:6px;height:6px;border-radius:9999px;border:1.5px solid var(--luar);box-sizing:border-box}
+.nomes{min-width:0;display:flex;flex-direction:column;gap:4px}
+.nome{font-size:12px;line-height:16px;color:var(--nevoa);overflow-wrap:break-word}
+.nome.sabbat{font-weight:600;color:var(--ouro)}
+.nome.ritual{color:var(--luar)}
+.ficha{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-radius:6px;background:var(--noite-elevada);padding:0 4px;font-size:12px;line-height:20px;color:var(--luar)}
+.entrada{display:flex;align-items:center;gap:4px;min-width:0;font-size:12px;line-height:16px;color:var(--luar)}
+.entrada svg{flex:none}
+.entrada span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* painel do dia */
+.bloco{display:flex;flex-direction:column;gap:8px;border:1px solid var(--ametista);border-radius:6px;padding:16px;margin:0;min-width:0}
+.bloco-titulo{margin:0;font-size:16px;line-height:26px;font-weight:600}
+.lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.item{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;border-radius:6px;background:var(--noite);padding:8px}
+.item-link{min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--luar)}
+.item-link:hover{text-decoration:underline}
+.campo{min-height:44px;width:100%;box-sizing:border-box;padding:0 12px;border:1px solid var(--contorno);border-radius:6px;background:var(--noite-elevada);color:var(--luar);font:14px/20px Inter,sans-serif}
+.campo::placeholder{color:var(--nevoa)}
+.opcao{min-height:44px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 8px;border:0;border-radius:6px;background:transparent;color:var(--luar);font:14px/20px Inter,sans-serif;text-align:left;cursor:pointer}
+.opcao:hover{background:var(--noite)}
+.nomes,.lua-site{display:none}
+.quadrado{padding:4px;align-items:center}
+.blocos{display:flex;flex-direction:column;gap:16px}
+.aba-app{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;justify-content:center;font-size:12px;line-height:16px}
+</style>
+</head>
+<body>
+<div style="display:flex;justify-content:center;padding:24px;background:var(--linha);min-height:100vh;box-sizing:border-box">
+<div data-testid="pagina-calendario" data-hoje="2026-12-05" style="width:390px;height:844px;box-sizing:border-box;background:var(--noite);color:var(--luar);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:26px;display:flex;flex-direction:column;position:relative;overflow:hidden">
+
+<div style="flex:1 1 auto;overflow-y:auto;padding:16px 16px 96px;display:flex;flex-direction:column;gap:16px">
+<h1 class="titulo" style="margin:8px 0 0">Calendário</h1>
+<div style="display:flex;align-items:center;gap:8px;width:100%">
+<button type="button" class="controle" aria-label="Mês anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+<span data-testid="calendario-mes-nome" aria-live="polite" class="subtitulo" style="flex:1 1 auto;min-width:0;text-align:center">dezembro de 2026</span>
+<button type="button" class="controle" aria-label="Próximo mês"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+<!-- desabilitado: já é o mês de hoje, com hoje escolhido -->
+<button type="button" class="controle" style="padding:0 20px" disabled>Hoje</button>
+</div>
+
+<div data-testid="calendario-dia-painel" class="cartao" style="padding:16px;display:flex;flex-direction:column;gap:16px">
+<!-- A semana do ano é o título do painel inteiro. -->
+<h2 data-testid="dia-semana-do-ano" class="subtitulo" style="margin:0">Semana #49</h2>
+<div class="blocos">
+
+<div data-testid="calendario-dia-detalhe" class="bloco" style="grid-area:dia">
+<h3 class="bloco-titulo">Sábado, 5 de dezembro</h3>
+<p class="corpo-pequeno" style="margin:0;display:flex;align-items:center;gap:8px"><svg width="20" height="20" viewBox="0 0 100 100" aria-hidden="true" style="flex:none"><clipPath id="lua-8"><circle cx="50" cy="50" r="46"/></clipPath><circle cx="50" cy="50" r="46" style="fill:var(--lua)"/><circle cx="57.96" cy="50" r="46.5" style="fill:var(--noite-elevada)" clip-path="url(#lua-8)"/></svg>Lua Minguante em Escorpião · 11% iluminada</p>
+<p class="corpo-pequeno" style="margin:0">A Lua entra em Escorpião às 01h35.</p>
+</div>
+
+<!-- Novo: as entradas do diário daquele dia (GET /entries?from=&to=), com link para cada uma. -->
+<div class="bloco" style="grid-area:diario">
+<h3 class="bloco-titulo">Do diário</h3>
+<ul data-testid="calendario-dia-entradas" class="lista">
+<li class="item"><span style="display:flex;flex-direction:column;min-width:0">
+<a href="#" class="item-link">Carta do dia: A Estrela</a>
+<span class="corpo-pequeno" style="color:var(--nevoa)">07h40 · Intuitiva</span></span></li>
+<li class="item"><span style="display:flex;flex-direction:column;min-width:0">
+<a href="#" class="item-link">Alecrim no altar</a>
+<span class="corpo-pequeno" style="color:var(--nevoa)">12h10 · Calma</span></span></li>
+</ul>
+<a href="#" class="controle" style="align-self:flex-start;padding:0 20px;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>Escrever sobre este dia</a>
+</div>
+
+<div class="bloco" style="grid-area:grimorio">
+<h3 class="bloco-titulo">Do grimório</h3>
+<ul data-testid="calendario-dia-fichas" class="lista">
+<li class="item"><span style="display:flex;flex-direction:column;min-width:0">
+<a href="#" class="item-link">Quartzo rosa</a>
+<span class="corpo-pequeno" style="color:var(--nevoa)">Cristal</span>
+<span class="corpo-pequeno">Na janela, sob a lua</span></span>
+<button type="button" class="icone" aria-label="Tirar Quartzo rosa deste dia" title="Tirar deste dia"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></li>
+</ul>
+</div>
+
+<form data-testid="calendario-adicionar" class="bloco" style="grid-area:form" onsubmit="return false">
+<h3 class="bloco-titulo">Colocar uma ficha neste dia</h3>
+<label for="busca" class="sr-only">Buscar no grimório</label>
+<input id="busca" data-testid="calendario-busca" type="search" placeholder="Buscar no grimório…" class="campo">
+<!-- A busca olha o nome e o tipo; a ficha que já está no dia (Quartzo rosa) não aparece. -->
+<ul class="lista" style="gap:0">
+<li><button type="button" data-testid="calendario-opcao" class="opcao"><span>Arruda</span><span style="color:var(--nevoa)">Erva</span></button></li>
+<li><button type="button" data-testid="calendario-opcao" class="opcao"><span>Girassol</span><span style="color:var(--nevoa)">Erva</span></button></li>
+<li><button type="button" data-testid="calendario-opcao" class="opcao"><span>Selenita</span><span style="color:var(--nevoa)">Cristal</span></button></li>
+</ul>
+</form>
+
+</div>
+</div>
+
+<!-- No app, a grade vai de borda a borda e cada dia mostra só marcas: lua, ponto ouro (sabbat),
+     ponto ametista (ritual ou ficha) e anel em luar (entrada do diário). -->
+<div style="margin:0 -16px;background:var(--noite-elevada);padding:8px">
+<div role="grid" aria-label="dezembro de 2026" data-testid="calendario-grade" class="grade">
+<span role="columnheader" class="corpo-pequeno" style="padding-bottom:4px;text-align:center;color:var(--nevoa)">Dom</span><span role="columnheader" class="corpo-pequeno" style="padding-bottom:4px;text-align:center;color:var(--nevoa)">Seg</span><span role="columnheader" class="corpo-pequeno" style="padding-bottom:4px;text-align:center;color:var(--nevoa)">Ter</span><span role="columnheader" class="corpo-pequeno" style="padding-bottom:4px;text-align:center;color:var(--nevoa)">Qua</span><span role="columnheader" class="corpo-pequeno" style="padding-bottom:4px;text-align:center;color:var(--nevoa)">Qui</span><span role="columnheader" class="corpo-pequeno" style="padding-bottom:4px;text-align:center;color:var(--nevoa)">Sex</span><span role="columnheader" class="corpo-pequeno" style="padding-bottom:4px;text-align:center;color:var(--nevoa)">Sáb</span>
+<span aria-hidden="true"></span><span aria-hidden="true"></span>
+<button type="button" role="gridcell" class="quadrado" data-testid="calendario-quadrado" data-dia="2026-12-01" aria-selected="false" aria-label="Terça-feira, 1 de dezembro, Quarto Minguante em Virgem, Entrada do diário: Faxina energética"><span class="topo"><span>1</span><span class="lua-site"><svg width="16" height="16" viewBox="0 0 100 100" aria-hidden="true" style="flex:none"><clipPath id="lua-10"><circle cx="50" cy="50" r="46"/></clipPath><circle cx="50" cy="50" r="46" style="fill:var(--lua)"/><circle cx="87.17" cy="50" r="46.5" style="fill:var(--noite)" clip-path="url(#lua-10)"/></svg></span></span><span data-testid="calendario-marcas" class="marcas" aria-hidden="true"><span data-testid="marca-lua" class="marca-lua"><svg width="10" height="10" viewBox="0 0 100 100" aria-hidden="true" style="flex:none"><clipPath id="lua-9"><circle cx="50" cy="50" r="46"/></clipPath><circle cx="50" cy="50" r="46" style="fill:var(--lua)"/><circle cx="87.17" cy="50" r="46.5" style="fill:var(--noite)" clip-path="url(#lua-9)"/></svg></span><span data-testid="marca-entrada" class="anel"></span></span><span data-testid="calendario-nomes" class="nomes" aria-hidden="true"><span data-tipo="fase" class="nome fase">Quarto Minguante</span><span data-testid="calendario-entrada" class="entrada"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>Faxina energética</span></span></span></button>
+<button type="button" role="gridcell" class="quadrado" data-testid="calendario-quadrado" data-dia="2026-12-02" aria-selected="false" aria-label="Quarta-feira, 2 de dezembro"><span class="topo"><span>2</span></span><span data-testid="calendario-marcas" class="marcas" aria-hidden="true"></span><span data-testid="calendario-nomes" class="nomes" aria-hidden="true"></span></button>
+<button type="button" role="gridcell" class="quadrado" data-testid="calendario-quadrado" data-dia="2026-12-03" aria-selected="false" aria-label="Quinta-feira, 3 de dezembro, Entrada do diário: Sonhei com o mar"><span class="topo"><span>3</span></span><span data-testid="calendario-marcas" class="marcas" aria-hidden="true"><span data-testid="marca-entrada" class="anel"></span></span><span data-testid="calendario-nomes" class="nomes" aria-hidden="true"><span data-testid="calendario-entrada" class="entrada"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>Sonhei com o mar</span></span></span></button>
+<button type="button" role="gridcell" class="quadrado" data-testid="calendario-quadrado" data-dia="2026-12-04" aria-selected="false" aria-label="Sexta-feira, 4 de dezembro"><span class="topo"><span>4</span></span><span data-testid="calendario-marcas" class="marcas" aria-hidden="true"></span><span data-testid="calendario-nomes" class="nomes" aria-hidden="true"></span></button>
+<button type="button" role="gridcell" class="quadrado" data-testid="calendario-quadrado" data-dia="2026-12-05" data-hoje aria-selected="true" aria-label="Sábado, 5 de dezembro, Cristal: Quartzo rosa, Entrada do diário: Carta do dia: A Estrela, Entrada do diário: Alecrim no altar" style="background:var(--ametista-suave)"><span class="topo"><span style="font-weight:600">5</span></span><span data-testid="calendario-marcas" class="marcas" aria-hidden="true"><span data-testid="marca-ametista" class="ponto" style="background:var(--ametista)"></span><span data-testid="marca-entrada" class="anel"></span></span><span data-testid="calendario-nomes" class="nomes" aria-hidden="true"><span data-testid="calendario-ficha" class="ficha">Quartzo rosa</span><span data-testid="calendario-entrada" class="entrada"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>Carta do dia: A Estrela</span></span><span data-testid="calendario-entrada" class="entrada"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>Alecrim no altar</span></span></span></button>
+<button type="button" role="gridcell" class="quadrado" data-testid="calendario-quadrado" data-dia="2026-12-06" aria-selected="false" aria-label="Domingo, 6 de dezembro"><span class="topo"><span>6</span></span><span data-testid="calendario-marcas" class="marcas" aria-hidden="true"></span><span data-testid="calendario-nomes" class="nomes" aria-hidden="true"></span></button>
+<button type="button" role="gridcell" class="quadrado" data-testid="calendario-quadrado" data-dia="2026-12-07" aria-selected="false" aria-label="Segunda-feira, 7 de dezembro"><span class="topo"><span>7</span></span><span data-testid="calendario-marcas" class="marcas" aria-hidden="true"></span><span data-testid="calendario-nomes" class="nomes" aria-hidden="true"></span></button>
+<button type="button" role="gridcell" class="quadrado" data-testid="calendario-quadrado" data-dia="2026-12-08" aria-selected="false" aria-label="Terça-feira, 8 de dezembro, Lua Nova em Sagitário, Ritual de lua nova, Erva: Arruda"><span class="topo"><span>8</span><span class="lua-site"><svg width="16" height="16" viewBox="0 0 100 100" aria-hidden="true" style="flex:none"><circle cx="50" cy="50" r="46" style="fill:var(--ametista-suave);stroke:var(--contorno);stroke-width:3"/></svg></span></span><span data-testid="calendario-marcas" class="marcas" aria-hidden="true"><span data-testid="marca-lua" class="marca-lua"><svg width="10" height="10" viewBox="0 0 100 100" aria-hidden="true" style="flex:none"><circle cx="50" cy="50" r="46" style="fill:var(--ametista-suave);stroke:var(--contorno);stroke-width:3"/></svg></span><span data-testid="marca-ametista" class="ponto" style="background:var(--ametista)"></span></span><span data-testid="calendario-nomes" class="nomes" aria-hidden="true"><span data-tipo="fase" class="nome fase">Lua Nova</span><span data-tipo="ritual" class="nome ritual">Ritual de lua nova</span><span data-testid="calendario-ficha" class="ficha">Arruda</span></span></button>
+<button type="button" role="gridcell" class="quadrado" data-testid="calendario-quadrado" data-dia="2026-12-09" aria-selected="false" aria-label="Quarta-feira, 9 de dezembro"><span class="topo"><span>9</span></span><span data-testid="calendario-marcas" class="marcas" aria-hidden="true"></span><span data-testid="calendario-nomes" class="nomes" aria-hidden="true"></span></button>
+<button type="button" role="gridcell" class="quadrado" data-testid="calendario-quadrado" data-dia="2026-12-10" aria-selected="false" aria-label="Quinta-feira, 10 de dezembro"><span class="topo"><span>10</span></span><span data-testid="calendario-marcas" class="marcas" aria-hidden="true"></span><span data-testid="calendario-nomes" class="nomes" aria-hidden="true"></span></button>
+<button type="button" role="gridcell" class="quadrado" data-testid="calendario-quadrado" data-dia="2026-12-11" aria-selected="false" aria-label="Sexta-feira, 11 de dezembro"><span class="topo"><span>11</span></span><span data-testid="calendario-marcas" class="marcas" aria-hidden="true"></span><span data-testid="calendario-nomes" class="nomes" aria-hidden="true"></span></button>
+<button type="button" role="gridcell" class="quadrado" data-testid="calendario-quadrado" data-dia="2026-12-12" aria-selected="false" aria-label="Sábado, 12 de dezembro"><span class="topo"><span>12</span></span><span data-testid="calendario-marcas" class="marcas" aria-hidden="true"></span><span data-testid="calendario-nomes" class="nomes" aria-hidden="true"></span></button>
+<button type="button" role="gridcell" class="quadrado" data-testid="calendario-quadrado" data-dia="2026-12-13" aria-selected="false" aria-label="Domingo, 13 de dezembro"><span class="topo"><span>13</span></span><span data-testid="calendario-marcas" class="marcas" aria-hidden="true"></span><span data-testid="calendario-nomes" class="nomes" aria-hidden="true"></span></button>
+<button type="button" role="gridcell" class="quadrado" data-testid="calendario-quadrado" data-dia="2026-12-14" aria-selected="false" aria-label="Segunda-feira, 14 de dezembro"><span class="topo"><span>14</span></span><span data-testid="calendario-marcas" class="marcas" aria-hidden="true"></span><span data-testid="calendario-nomes" class="nomes" aria-hidden="true"></span></button>
+<button type="button" role="gridcell" class="quadrado" data-testid="calendario-quadrado" data-dia="2026-12-15" aria-selected="false" aria-label="Terça-feira, 15 de dezembro"><span class="topo"><span>15</span></span><span data-testid="calendario-marcas" class="marcas" aria-hidden="true"></span><span data-testid="calendario-nomes" class="nomes" aria-hidden="true"></span></button>
+<button type="button" role="gridcell" class="quadrado" data-testid="calendario-quadrado" data-dia="2026-12-16" aria-selected="false" aria-label="Quarta-feira, 16 de dezembro"><span class="topo"><span>16</span></span><span data-testid="calendario-marcas" class="marcas" aria-hidden="true"></span><span data-testid="calendario-nomes" class="nomes" aria-hidden="true"></span></button>
+<button type="button" role="gridcell" class="quadrado" data-testid="calendario-quadrado" data-dia="2026-12-17" aria-selected="false" aria-label="Quinta-feira, 17 de dezembro, Quarto Crescente em Peixes"><span class="topo"><span>17</span><span class="lua-site"><svg width="16" height="16" viewBox="0 0 100 100" aria-hidden="true" style="flex:none"><clipPath id="lua-12"><circle cx="50" cy="50" r="46"/></clipPath><circle cx="50" cy="50" r="46" style="fill:var(--lua)"/><circle cx="12.83" cy="50" r="46.5" style="fill:var(--noite)" clip-path="url(#lua-12)"/></svg></span></span><span data-testid="calendario-marcas" class="marcas" aria-hidden="true"><span data-testid="marca-lua" class="marca-lua"><svg width="10" height="10" viewBox="0 0 100 100" aria-hidden="true" style="flex:none"><clipPath id="lua-11"><circle cx="50" cy="50" r="46"/></clipPath><circle cx="50" cy="50" r="46" style="fill:var(--lua)"/><circle cx="12.83" cy="50" r="46.5" style="fill:var(--noite)" clip-path="url(#lua-11)"/></svg></span></span><span data-testid="calendario-nomes" class="nomes" aria-hidden="true"><span data-tipo="fase" class="nome fase">Quarto Crescente</span></span></button>
+<button type="button" role="gridcell" class="quadrado" data-testid="calendario-quadrado" data-dia="2026-12-18" aria-selected="false" aria-label="Sexta-feira, 18 de dezembro"><span class="topo"><span>18</span></span><span data-testid="calendario-marcas" class="marcas" aria-hidden="true"></span><span data-testid="calendario-nomes" class="nomes" aria-hidden="true"></span></button>
+<button type="button" role="gridcell" class="quadrado" data-testid="calendario-quadrado" data-dia="2026-12-19" aria-selected="false" aria-label="Sábado, 19 de dezembro"><span class="topo"><span>19</span></span><span data-testid="calendario-marcas" class="marcas" aria-hidden="true"></span><span data-testid="calendario-nomes" class="nomes" aria-hidden="true"></span></button>
+<button type="button" role="gridcell" class="quadrado" data-testid="calendario-quadrado" data-dia="2026-12-20" aria-selected="false" aria-label="Domingo, 20 de dezembro"><span class="topo"><span>20</span></span><span data-testid="calendario-marcas" class="marcas" aria-hidden="true"></span><span data-testid="calendario-nomes" class="nomes" aria-hidden="true"></span></button>
+<button type="button" role="gridcell" class="quadrado" data-testid="calendario-quadrado" data-dia="2026-12-21" aria-selected="false" aria-label="Segunda-feira, 21 de dezembro, Litha, Sol entra em Capricórnio, Erva: Girassol"><span class="topo"><span>21</span></span><span data-testid="calendario-marcas" class="marcas" aria-hidden="true"><span data-testid="marca-sabbat" class="ponto" style="background:var(--ouro)"></span><span data-testid="marca-ametista" class="ponto" style="background:var(--ametista)"></span></span><span data-testid="calendario-nomes" class="nomes" aria-hidden="true"><span data-tipo="sabbat" class="nome sabbat">Litha</span><span data-tipo="sol" class="nome sol">Sol entra em Capricórnio</span><span data-testid="calendario-ficha" class="ficha">Girassol</span></span></button>
+<button type="button" role="gridcell" class="quadrado" data-testid="calendario-quadrado" data-dia="2026-12-22" aria-selected="false" aria-label="Terça-feira, 22 de dezembro"><span class="topo"><span>22</span></span><span data-testid="calendario-marcas" class="marcas" aria-hidden="true"></span><span data-testid="calendario-nomes" class="nomes" aria-hidden="true"></span></button>
+<button type="button" role="gridcell" class="quadrado" data-testid="calendario-quadrado" data-dia="2026-12-23" aria-selected="false" aria-label="Quarta-feira, 23 de dezembro, Lua Cheia em Câncer"><span class="topo"><span>23</span><span class="lua-site"><svg width="16" height="16" viewBox="0 0 100 100" aria-hidden="true" style="flex:none"><circle cx="50" cy="50" r="46" style="fill:var(--lua)"/></svg></span></span><span data-testid="calendario-marcas" class="marcas" aria-hidden="true"><span data-testid="marca-lua" class="marca-lua"><svg width="10" height="10" viewBox="0 0 100 100" aria-hidden="true" style="flex:none"><circle cx="50" cy="50" r="46" style="fill:var(--lua)"/></svg></span></span><span data-testid="calendario-nomes" class="nomes" aria-hidden="true"><span data-tipo="fase" class="nome fase">Lua Cheia</span></span></button>
+<button type="button" role="gridcell" class="quadrado" data-testid="calendario-quadrado" data-dia="2026-12-24" aria-selected="false" aria-label="Quinta-feira, 24 de dezembro"><span class="topo"><span>24</span></span><span data-testid="calendario-marcas" class="marcas" aria-hidden="true"></span><span data-testid="calendario-nomes" class="nomes" aria-hidden="true"></span></button>
+<button type="button" role="gridcell" class="quadrado" data-testid="calendario-quadrado" data-dia="2026-12-25" aria-selected="false" aria-label="Sexta-feira, 25 de dezembro"><span class="topo"><span>25</span></span><span data-testid="calendario-marcas" class="marcas" aria-hidden="true"></span><span data-testid="calendario-nomes" class="nomes" aria-hidden="true"></span></button>
+<button type="button" role="gridcell" class="quadrado" data-testid="calendario-quadrado" data-dia="2026-12-26" aria-selected="false" aria-label="Sábado, 26 de dezembro"><span class="topo"><span>26</span></span><span data-testid="calendario-marcas" class="marcas" aria-hidden="true"></span><span data-testid="calendario-nomes" class="nomes" aria-hidden="true"></span></button>
+<button type="button" role="gridcell" class="quadrado" data-testid="calendario-quadrado" data-dia="2026-12-27" aria-selected="false" aria-label="Domingo, 27 de dezembro"><span class="topo"><span>27</span></span><span data-testid="calendario-marcas" class="marcas" aria-hidden="true"></span><span data-testid="calendario-nomes" class="nomes" aria-hidden="true"></span></button>
+<button type="button" role="gridcell" class="quadrado" data-testid="calendario-quadrado" data-dia="2026-12-28" aria-selected="false" aria-label="Segunda-feira, 28 de dezembro"><span class="topo"><span>28</span></span><span data-testid="calendario-marcas" class="marcas" aria-hidden="true"></span><span data-testid="calendario-nomes" class="nomes" aria-hidden="true"></span></button>
+<button type="button" role="gridcell" class="quadrado" data-testid="calendario-quadrado" data-dia="2026-12-29" aria-selected="false" aria-label="Terça-feira, 29 de dezembro"><span class="topo"><span>29</span></span><span data-testid="calendario-marcas" class="marcas" aria-hidden="true"></span><span data-testid="calendario-nomes" class="nomes" aria-hidden="true"></span></button>
+<button type="button" role="gridcell" class="quadrado" data-testid="calendario-quadrado" data-dia="2026-12-30" aria-selected="false" aria-label="Quarta-feira, 30 de dezembro, Quarto Minguante em Libra"><span class="topo"><span>30</span><span class="lua-site"><svg width="16" height="16" viewBox="0 0 100 100" aria-hidden="true" style="flex:none"><clipPath id="lua-14"><circle cx="50" cy="50" r="46"/></clipPath><circle cx="50" cy="50" r="46" style="fill:var(--lua)"/><circle cx="87.17" cy="50" r="46.5" style="fill:var(--noite)" clip-path="url(#lua-14)"/></svg></span></span><span data-testid="calendario-marcas" class="marcas" aria-hidden="true"><span data-testid="marca-lua" class="marca-lua"><svg width="10" height="10" viewBox="0 0 100 100" aria-hidden="true" style="flex:none"><clipPath id="lua-13"><circle cx="50" cy="50" r="46"/></clipPath><circle cx="50" cy="50" r="46" style="fill:var(--lua)"/><circle cx="87.17" cy="50" r="46.5" style="fill:var(--noite)" clip-path="url(#lua-13)"/></svg></span></span><span data-testid="calendario-nomes" class="nomes" aria-hidden="true"><span data-tipo="fase" class="nome fase">Quarto Minguante</span></span></button>
+<button type="button" role="gridcell" class="quadrado" data-testid="calendario-quadrado" data-dia="2026-12-31" aria-selected="false" aria-label="Quinta-feira, 31 de dezembro"><span class="topo"><span>31</span></span><span data-testid="calendario-marcas" class="marcas" aria-hidden="true"></span><span data-testid="calendario-nomes" class="nomes" aria-hidden="true"></span></button>
+</div>
+</div>
+</div>
+
+<a href="nova-entrada-app.html" data-acao-principal aria-label="Nova entrada" style="position:absolute;right:16px;bottom:96px;width:56px;height:56px;border-radius:9999px;background:var(--ouro);color:var(--noite);display:flex;align-items:center;justify-content:center">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+
+<nav aria-label="Principal" style="position:absolute;left:0;right:0;bottom:0;background:var(--noite-elevada);border-top:1px solid var(--linha);padding:8px 8px 16px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))">
+<a href="hoje-app.html" class="aba-app"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Hoje</a>
+<a href="#" class="aba-app"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>Diário</a>
+<a href="#" class="aba-app"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 9l8 12 8-12z"/><path d="M4 9h16M9 9l3 12 3-12"/></svg>Grimório</a>
+<a href="#" class="aba-app"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="m12 8 1.5 3 3 .5-2.2 2 .6 3-2.9-1.5-2.9 1.5.6-3-2.2-2 3-.5z"/></svg>Tarô</a>
+<a href="roda-do-ano-app.html" class="aba-app"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0L14.06 8.5A2 2 0 0 0 15.5 9.94l6.14 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/><path d="M20 3v4M22 5h-4"/></svg>Sabbaths</a>
+<a href="#" aria-current="page" class="aba-app" style="color:var(--luar);font-weight:600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--ametista)"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg>Calendário</a>
+</nav>
+</div>
+</div>
+</body>
+</html>
