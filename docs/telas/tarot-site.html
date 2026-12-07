@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarô — Yule</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<!-- Tela de referência. Para ver no tema Dia, abra com ?tema=dia.
+     Os data-testid são os mesmos que a página real deve usar: os testes em tests/telas rodam contra os dois.
+     As imagens vêm de frontend/public/img/tarot (abra o arquivo direto do repositório). -->
+<script>if (new URLSearchParams(location.search).get('tema') === 'dia') document.documentElement.dataset.tema = 'dia'</script>
+<style>
+:root{--noite:#12101f;--noite-elevada:#1c1930;--ametista-suave:#2e2552;--linha:#2f2a4a;--contorno:#6a6390;--luar:#ece6d8;--nevoa:#a29cb8;--ametista:#8b6fd6;--ouro:#d9b26a;--lua:#ece6d8}
+:root[data-tema="dia"]{--noite:#f6f1e6;--noite-elevada:#ebe3d2;--ametista-suave:#e3d9f0;--linha:#dbd1bd;--contorno:#857a68;--luar:#231e33;--nevoa:#5c5670;--ametista:#5b3fa8;--ouro:#86601c;--lua:#9c701c}
+body{margin:0;background:var(--noite)}
+a{color:var(--nevoa);text-decoration:none}a:hover{color:var(--luar)}
+*:focus-visible{outline:2px solid var(--ametista);outline-offset:2px}
+ul{list-style:none;margin:0;padding:0}
+[hidden]{display:none!important}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+.display{font-family:'Cormorant Garamond',Georgia,serif;font-size:48px;line-height:52px;font-weight:500}
+.titulo{font-family:'Cormorant Garamond',Georgia,serif;font-size:32px;line-height:38px;font-weight:500}
+.subtitulo{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;line-height:28px;font-weight:600}
+.corpo-pequeno{font-size:14px;line-height:20px}
+.rotulo{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--nevoa)}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.controle{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--contorno);border-radius:6px;background:transparent;color:var(--luar);font:600 14px Inter,sans-serif;cursor:pointer}
+.busca{min-height:44px;box-sizing:border-box;background:var(--noite-elevada);border:1px solid var(--contorno);border-radius:6px;color:var(--luar);font:14px Inter,sans-serif;padding:0 12px}
+.busca::placeholder{color:var(--nevoa)}
+.cabeca-secao{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:16px}
+.carta{display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:20px;color:var(--luar)}
+.carta:hover{color:var(--ametista)}
+.carta img{display:block;width:100%;height:auto;aspect-ratio:4/7;object-fit:cover;border-radius:6px;background:var(--noite-elevada)}
+.chevron{transition:transform .15s}
+[aria-expanded="true"] .chevron{transform:rotate(180deg)}
+.grupo{min-height:44px;width:100%;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:0 12px;border:0;border-radius:6px;background:transparent;color:var(--nevoa);font:14px/20px Inter,sans-serif;cursor:pointer;text-align:left}
+.grupo:hover{color:var(--luar)}
+.grupo[aria-current="page"]{background:var(--ametista-suave);color:var(--luar);font-weight:600}
+.naipe{min-height:44px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:6px;font-size:14px;line-height:20px}
+.naipe[aria-current="page"]{background:var(--ametista-suave);color:var(--luar);font-weight:600}
+</style>
+</head>
+<body>
+<div data-testid="pagina-tarot" style="min-height:100vh;background:var(--noite);color:var(--luar);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:26px">
+<header style="border-bottom:1px solid var(--linha)">
+<nav aria-label="Principal" style="max-width:1120px;margin:0 auto;padding:16px 32px;display:flex;flex-wrap:wrap;align-items:center;gap:32px">
+<a href="hoje-site.html" class="serif" style="font-size:28px;font-weight:600;color:var(--luar);min-height:44px;display:inline-flex;align-items:center">Yule</a>
+<div style="display:flex;flex-wrap:wrap;gap:16px;flex:1 1 auto;font-size:14px">
+<a href="hoje-site.html" style="min-height:44px;min-width:44px;justify-content:center;display:inline-flex;align-items:center">Hoje</a>
+<a href="#" style="min-height:44px;min-width:44px;justify-content:center;display:inline-flex;align-items:center">Diário</a>
+<a href="grimorio-site.html" style="min-height:44px;min-width:44px;justify-content:center;display:inline-flex;align-items:center">Grimório</a>
+<a href="#" aria-current="page" style="min-height:44px;min-width:44px;justify-content:center;display:inline-flex;align-items:center;color:var(--luar);font-weight:600">Tarô</a>
+<a href="roda-do-ano-site.html" style="min-height:44px;min-width:44px;justify-content:center;display:inline-flex;align-items:center">Sabbaths</a>
+<a href="calendario-site.html" style="min-height:44px;min-width:44px;justify-content:center;display:inline-flex;align-items:center">Calendário</a>
+</div>
+<a href="#" data-acao-principal style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:6px;background:var(--ouro);color:var(--noite);font-size:14px;font-weight:600">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nova entrada</a>
+<button type="button" class="controle" aria-label="Alternar tema claro e escuro" onclick="const r=document.documentElement;r.dataset.tema=r.dataset.tema==='dia'?'noite':'dia'" style="margin-left:-16px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</nav>
+</header>
+
+<!-- Na página real, o "Céu do mês" fica numa barra lateral à esquerda (SkySidebar); aqui aparece só o conteúdo da aba. -->
+<div style="max-width:1120px;margin:0 auto;padding:32px 32px 64px;display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+
+<aside style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<label for="busca-tarot" class="so-leitor">Buscar carta</label>
+<input id="busca-tarot" type="search" class="busca" placeholder="Buscar por nome ou palavra-chave">
+<p class="rotulo" style="margin:8px 0 0">Cartas</p>
+<nav data-testid="tarot-grupos" aria-label="Grupos de cartas">
+<ul style="display:flex;flex-direction:column;gap:2px">
+<li><a href="#" class="grupo" aria-current="page"><span style="flex:1 1 auto">Todas</span><span class="corpo-pequeno">78</span></a></li>
+<li><a href="#" class="grupo"><span style="flex:1 1 auto">Arcanos Maiores</span><span class="corpo-pequeno">22</span></a></li>
+<li>
+<button type="button" class="grupo" data-testid="tarot-naipes-botao" aria-expanded="true" aria-controls="tarot-naipes"><span style="flex:1 1 auto">Naipes</span><span class="corpo-pequeno">56</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="chevron"><path d="m6 9 6 6 6-6"/></svg></button>
+<ul id="tarot-naipes" data-testid="tarot-naipes" aria-label="Naipes" style="display:flex;flex-direction:column;gap:2px;margin:2px 0 0 12px;padding-left:8px;border-left:1px solid var(--linha)">
+<li><a href="#" class="naipe"><span style="color:var(--ametista);display:inline-flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 20 13-13"/><path d="M15 4c2.5-.5 4.5.5 5 3-2.5.5-4.5-.5-5-3z"/><path d="M10 10c-1.5-1.5-1.5-4 0-6 1.5 2 1.5 4.5 0 6z"/></svg></span><span style="flex:1 1 auto">Paus</span><span style="font-size:12px;line-height:16px">Fogo</span></a></li>
+<li><a href="#" class="naipe"><span style="color:var(--ametista);display:inline-flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v4a6 6 0 0 1-12 0z"/><path d="M12 13v5M8 21h8"/></svg></span><span style="flex:1 1 auto">Copas</span><span style="font-size:12px;line-height:16px">Água</span></a></li>
+<li><a href="#" class="naipe"><span style="color:var(--ametista);display:inline-flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 10 5v11h4V5z"/><path d="M7 16h10M12 16v6"/></svg></span><span style="flex:1 1 auto">Espadas</span><span style="font-size:12px;line-height:16px">Ar</span></a></li>
+<li><a href="#" class="naipe"><span style="color:var(--ametista);display:inline-flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 5 16.1 17.7 5.3 9.8h13.4L7.9 17.7z"/></svg></span><span style="flex:1 1 auto">Ouros</span><span style="font-size:12px;line-height:16px">Terra</span></a></li>
+</ul>
+</li>
+</ul>
+</nav>
+</aside>
+
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<p class="rotulo" style="margin:0">Tarô</p>
+<h1 class="display" style="margin:0">As 78 cartas</h1>
+<p style="margin:0;max-width:60ch;color:var(--nevoa)">O baralho Rider-Waite-Smith, carta por carta: o que se vê na imagem, o significado e o que muda quando ela sai invertida.</p>
+</div>
+<p class="corpo-pequeno" aria-live="polite" style="margin:0;color:var(--nevoa)">78 cartas</p>
+<div data-testid="tarot-cartas" style="display:flex;flex-direction:column;gap:32px">
+<section data-testid="tarot-secao" data-grupo="maiores" aria-labelledby="secao-maiores" style="display:flex;flex-direction:column;gap:16px">
+<div class="cabeca-secao"><h2 id="secao-maiores" class="titulo" style="margin:0">Arcanos Maiores</h2><span class="corpo-pequeno" style="color:var(--nevoa)">22 cartas</span></div>
+<p class="corpo-pequeno" style="margin:-8px 0 0;color:var(--nevoa)">Do Louco ao Mundo: os grandes temas e passagens da vida.</p>
+<ul class="grade">
+<li><a href="#o-louco" class="carta"><img src="../../frontend/public/img/tarot/ar00.webp" alt="" width="400" height="690" loading="lazy"><span>O Louco</span></a></li>
+<li><a href="#o-mago" class="carta"><img src="../../frontend/public/img/tarot/ar01.webp" alt="" width="400" height="690" loading="lazy"><span>O Mago</span></a></li>
+<li><a href="#a-sacerdotisa" class="carta"><img src="../../frontend/public/img/tarot/ar02.webp" alt="" width="400" height="690" loading="lazy"><span>A Sacerdotisa</span></a></li>
+<li><a href="#a-imperatriz" class="carta"><img src="../../frontend/public/img/tarot/ar03.webp" alt="" width="400" height="690" loading="lazy"><span>A Imperatriz</span></a></li>
+<li><a href="#o-imperador" class="carta"><img src="../../frontend/public/img/tarot/ar04.webp" alt="" width="400" height="690" loading="lazy"><span>O Imperador</span></a></li>
+<li><a href="#o-hierofante" class="carta"><img src="../../frontend/public/img/tarot/ar05.webp" alt="" width="400" height="690" loading="lazy"><span>O Hierofante</span></a></li>
+<li><a href="#os-enamorados" class="carta"><img src="../../frontend/public/img/tarot/ar06.webp" alt="" width="400" height="690" loading="lazy"><span>Os Enamorados</span></a></li>
+<li><a href="#o-carro" class="carta"><img src="../../frontend/public/img/tarot/ar07.webp" alt="" width="400" height="690" loading="lazy"><span>O Carro</span></a></li>
+<li><a href="#a-forca" class="carta"><img src="../../frontend/public/img/tarot/ar08.webp" alt="" width="400" height="690" loading="lazy"><span>A Força</span></a></li>
+<li><a href="#o-eremita" class="carta"><img src="../../frontend/public/img/tarot/ar09.webp" alt="" width="400" height="690" loading="lazy"><span>O Eremita</span></a></li>
+<li><a href="#a-roda-da-fortuna" class="carta"><img src="../../frontend/public/img/tarot/ar10.webp" alt="" width="400" height="690" loading="lazy"><span>A Roda da Fortuna</span></a></li>
+<li><a href="#a-justica" class="carta"><img src="../../frontend/public/img/tarot/ar11.webp" alt="" width="400" height="690" loading="lazy"><span>A Justiça</span></a></li>
+<li><a href="#o-enforcado" class="carta"><img src="../../frontend/public/img/tarot/ar12.webp" alt="" width="400" height="690" loading="lazy"><span>O Enforcado</span></a></li>
+<li><a href="#a-morte" class="carta"><img src="../../frontend/public/img/tarot/ar13.webp" alt="" width="400" height="690" loading="lazy"><span>A Morte</span></a></li>
+<li><a href="#a-temperanca" class="carta"><img src="../../frontend/public/img/tarot/ar14.webp" alt="" width="400" height="690" loading="lazy"><span>A Temperança</span></a></li>
+<li><a href="#o-diabo" class="carta"><img src="../../frontend/public/img/tarot/ar15.webp" alt="" width="400" height="690" loading="lazy"><span>O Diabo</span></a></li>
+<li><a href="#a-torre" class="carta"><img src="../../frontend/public/img/tarot/ar16.webp" alt="" width="400" height="690" loading="lazy"><span>A Torre</span></a></li>
+<li><a href="#a-estrela" class="carta"><img src="../../frontend/public/img/tarot/ar17.webp" alt="" width="400" height="690" loading="lazy"><span>A Estrela</span></a></li>
+<li><a href="#a-lua" class="carta"><img src="../../frontend/public/img/tarot/ar18.webp" alt="" width="400" height="690" loading="lazy"><span>A Lua</span></a></li>
+<li><a href="#o-sol" class="carta"><img src="../../frontend/public/img/tarot/ar19.webp" alt="" width="400" height="690" loading="lazy"><span>O Sol</span></a></li>
+<li><a href="#o-julgamento" class="carta"><img src="../../frontend/public/img/tarot/ar20.webp" alt="" width="400" height="690" loading="lazy"><span>O Julgamento</span></a></li>
+<li><a href="#o-mundo" class="carta"><img src="../../frontend/public/img/tarot/ar21.webp" alt="" width="400" height="690" loading="lazy"><span>O Mundo</span></a></li>
+</ul>
+</section>
+<section aria-labelledby="secao-menores" style="display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<div class="cabeca-secao"><h2 id="secao-menores" class="titulo" style="margin:0">Arcanos Menores</h2><span class="corpo-pequeno" style="color:var(--nevoa)">56 cartas</span></div>
+<p class="corpo-pequeno" style="margin:0;color:var(--nevoa)">Quatro naipes de 14 cartas, do Ás ao Rei. Cada naipe é um elemento e fala de uma parte do dia a dia.</p>
+</div>
+<section data-testid="tarot-secao" data-grupo="paus" aria-labelledby="secao-paus" style="display:flex;flex-direction:column;gap:16px">
+<div class="cabeca-secao"><h3 id="secao-paus" class="subtitulo" style="margin:0;display:flex;align-items:center;gap:8px"><span style="color:var(--ametista);display:inline-flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 20 13-13"/><path d="M15 4c2.5-.5 4.5.5 5 3-2.5.5-4.5-.5-5-3z"/><path d="M10 10c-1.5-1.5-1.5-4 0-6 1.5 2 1.5 4.5 0 6z"/></svg></span>Paus</h3><span class="corpo-pequeno" style="color:var(--nevoa)">Fogo · ação, criatividade e vontade</span></div>
+<ul class="grade">
+<li><a href="#as-de-paus" class="carta"><img src="../../frontend/public/img/tarot/wa01.webp" alt="" width="400" height="690" loading="lazy"><span>Ás de Paus</span></a></li>
+<li><a href="#dois-de-paus" class="carta"><img src="../../frontend/public/img/tarot/wa02.webp" alt="" width="400" height="690" loading="lazy"><span>Dois de Paus</span></a></li>
+<li><a href="#tres-de-paus" class="carta"><img src="../../frontend/public/img/tarot/wa03.webp" alt="" width="400" height="690" loading="lazy"><span>Três de Paus</span></a></li>
+<li><a href="#quatro-de-paus" class="carta"><img src="../../frontend/public/img/tarot/wa04.webp" alt="" width="400" height="690" loading="lazy"><span>Quatro de Paus</span></a></li>
+<li><a href="#cinco-de-paus" class="carta"><img src="../../frontend/public/img/tarot/wa05.webp" alt="" width="400" height="690" loading="lazy"><span>Cinco de Paus</span></a></li>
+<li><a href="#seis-de-paus" class="carta"><img src="../../frontend/public/img/tarot/wa06.webp" alt="" width="400" height="690" loading="lazy"><span>Seis de Paus</span></a></li>
+<li><a href="#sete-de-paus" class="carta"><img src="../../frontend/public/img/tarot/wa07.webp" alt="" width="400" height="690" loading="lazy"><span>Sete de Paus</span></a></li>
+<li><a href="#oito-de-paus" class="carta"><img src="../../frontend/public/img/tarot/wa08.webp" alt="" width="400" height="690" loading="lazy"><span>Oito de Paus</span></a></li>
+<li><a href="#nove-de-paus" class="carta"><img src="../../frontend/public/img/tarot/wa09.webp" alt="" width="400" height="690" loading="lazy"><span>Nove de Paus</span></a></li>
+<li><a href="#dez-de-paus" class="carta"><img src="../../frontend/public/img/tarot/wa10.webp" alt="" width="400" height="690" loading="lazy"><span>Dez de Paus</span></a></li>
+<li><a href="#valete-de-paus" class="carta"><img src="../../frontend/public/img/tarot/wa11.webp" alt="" width="400" height="690" loading="lazy"><span>Valete de Paus</span></a></li>
+<li><a href="#cavaleiro-de-paus" class="carta"><img src="../../frontend/public/img/tarot/wa12.webp" alt="" width="400" height="690" loading="lazy"><span>Cavaleiro de Paus</span></a></li>
+<li><a href="#rainha-de-paus" class="carta"><img src="../../frontend/public/img/tarot/wa13.webp" alt="" width="400" height="690" loading="lazy"><span>Rainha de Paus</span></a></li>
+<li><a href="#rei-de-paus" class="carta"><img src="../../frontend/public/img/tarot/wa14.webp" alt="" width="400" height="690" loading="lazy"><span>Rei de Paus</span></a></li>
+</ul>
+</section>
+<section data-testid="tarot-secao" data-grupo="copas" aria-labelledby="secao-copas" style="display:flex;flex-direction:column;gap:16px">
+<div class="cabeca-secao"><h3 id="secao-copas" class="subtitulo" style="margin:0;display:flex;align-items:center;gap:8px"><span style="color:var(--ametista);display:inline-flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v4a6 6 0 0 1-12 0z"/><path d="M12 13v5M8 21h8"/></svg></span>Copas</h3><span class="corpo-pequeno" style="color:var(--nevoa)">Água · emoções, afeto e intuição</span></div>
+<ul class="grade">
+<li><a href="#as-de-copas" class="carta"><img src="../../frontend/public/img/tarot/cu01.webp" alt="" width="400" height="690" loading="lazy"><span>Ás de Copas</span></a></li>
+<li><a href="#dois-de-copas" class="carta"><img src="../../frontend/public/img/tarot/cu02.webp" alt="" width="400" height="690" loading="lazy"><span>Dois de Copas</span></a></li>
+<li><a href="#tres-de-copas" class="carta"><img src="../../frontend/public/img/tarot/cu03.webp" alt="" width="400" height="690" loading="lazy"><span>Três de Copas</span></a></li>
+<li><a href="#quatro-de-copas" class="carta"><img src="../../frontend/public/img/tarot/cu04.webp" alt="" width="400" height="690" loading="lazy"><span>Quatro de Copas</span></a></li>
+<li><a href="#cinco-de-copas" class="carta"><img src="../../frontend/public/img/tarot/cu05.webp" alt="" width="400" height="690" loading="lazy"><span>Cinco de Copas</span></a></li>
+<li><a href="#seis-de-copas" class="carta"><img src="../../frontend/public/img/tarot/cu06.webp" alt="" width="400" height="690" loading="lazy"><span>Seis de Copas</span></a></li>
+<li><a href="#sete-de-copas" class="carta"><img src="../../frontend/public/img/tarot/cu07.webp" alt="" width="400" height="690" loading="lazy"><span>Sete de Copas</span></a></li>
+<li><a href="#oito-de-copas" class="carta"><img src="../../frontend/public/img/tarot/cu08.webp" alt="" width="400" height="690" loading="lazy"><span>Oito de Copas</span></a></li>
+<li><a href="#nove-de-copas" class="carta"><img src="../../frontend/public/img/tarot/cu09.webp" alt="" width="400" height="690" loading="lazy"><span>Nove de Copas</span></a></li>
+<li><a href="#dez-de-copas" class="carta"><img src="../../frontend/public/img/tarot/cu10.webp" alt="" width="400" height="690" loading="lazy"><span>Dez de Copas</span></a></li>
+<li><a href="#valete-de-copas" class="carta"><img src="../../frontend/public/img/tarot/cu11.webp" alt="" width="400" height="690" loading="lazy"><span>Valete de Copas</span></a></li>
+<li><a href="#cavaleiro-de-copas" class="carta"><img src="../../frontend/public/img/tarot/cu12.webp" alt="" width="400" height="690" loading="lazy"><span>Cavaleiro de Copas</span></a></li>
+<li><a href="#rainha-de-copas" class="carta"><img src="../../frontend/public/img/tarot/cu13.webp" alt="" width="400" height="690" loading="lazy"><span>Rainha de Copas</span></a></li>
+<li><a href="#rei-de-copas" class="carta"><img src="../../frontend/public/img/tarot/cu14.webp" alt="" width="400" height="690" loading="lazy"><span>Rei de Copas</span></a></li>
+</ul>
+</section>
+<section data-testid="tarot-secao" data-grupo="espadas" aria-labelledby="secao-espadas" style="display:flex;flex-direction:column;gap:16px">
+<div class="cabeca-secao"><h3 id="secao-espadas" class="subtitulo" style="margin:0;display:flex;align-items:center;gap:8px"><span style="color:var(--ametista);display:inline-flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 10 5v11h4V5z"/><path d="M7 16h10M12 16v6"/></svg></span>Espadas</h3><span class="corpo-pequeno" style="color:var(--nevoa)">Ar · pensamento, palavra e conflito</span></div>
+<ul class="grade">
+<li><a href="#as-de-espadas" class="carta"><img src="../../frontend/public/img/tarot/sw01.webp" alt="" width="400" height="690" loading="lazy"><span>Ás de Espadas</span></a></li>
+<li><a href="#dois-de-espadas" class="carta"><img src="../../frontend/public/img/tarot/sw02.webp" alt="" width="400" height="690" loading="lazy"><span>Dois de Espadas</span></a></li>
+<li><a href="#tres-de-espadas" class="carta"><img src="../../frontend/public/img/tarot/sw03.webp" alt="" width="400" height="690" loading="lazy"><span>Três de Espadas</span></a></li>
+<li><a href="#quatro-de-espadas" class="carta"><img src="../../frontend/public/img/tarot/sw04.webp" alt="" width="400" height="690" loading="lazy"><span>Quatro de Espadas</span></a></li>
+<li><a href="#cinco-de-espadas" class="carta"><img src="../../frontend/public/img/tarot/sw05.webp" alt="" width="400" height="690" loading="lazy"><span>Cinco de Espadas</span></a></li>
+<li><a href="#seis-de-espadas" class="carta"><img src="../../frontend/public/img/tarot/sw06.webp" alt="" width="400" height="690" loading="lazy"><span>Seis de Espadas</span></a></li>
+<li><a href="#sete-de-espadas" class="carta"><img src="../../frontend/public/img/tarot/sw07.webp" alt="" width="400" height="690" loading="lazy"><span>Sete de Espadas</span></a></li>
+<li><a href="#oito-de-espadas" class="carta"><img src="../../frontend/public/img/tarot/sw08.webp" alt="" width="400" height="690" loading="lazy"><span>Oito de Espadas</span></a></li>
+<li><a href="#nove-de-espadas" class="carta"><img src="../../frontend/public/img/tarot/sw09.webp" alt="" width="400" height="690" loading="lazy"><span>Nove de Espadas</span></a></li>
+<li><a href="#dez-de-espadas" class="carta"><img src="../../frontend/public/img/tarot/sw10.webp" alt="" width="400" height="690" loading="lazy"><span>Dez de Espadas</span></a></li>
+<li><a href="#valete-de-espadas" class="carta"><img src="../../frontend/public/img/tarot/sw11.webp" alt="" width="400" height="690" loading="lazy"><span>Valete de Espadas</span></a></li>
+<li><a href="#cavaleiro-de-espadas" class="carta"><img src="../../frontend/public/img/tarot/sw12.webp" alt="" width="400" height="690" loading="lazy"><span>Cavaleiro de Espadas</span></a></li>
+<li><a href="#rainha-de-espadas" class="carta"><img src="../../frontend/public/img/tarot/sw13.webp" alt="" width="400" height="690" loading="lazy"><span>Rainha de Espadas</span></a></li>
+<li><a href="#rei-de-espadas" class="carta"><img src="../../frontend/public/img/tarot/sw14.webp" alt="" width="400" height="690" loading="lazy"><span>Rei de Espadas</span></a></li>
+</ul>
+</section>
+<section data-testid="tarot-secao" data-grupo="ouros" aria-labelledby="secao-ouros" style="display:flex;flex-direction:column;gap:16px">
+<div class="cabeca-secao"><h3 id="secao-ouros" class="subtitulo" style="margin:0;display:flex;align-items:center;gap:8px"><span style="color:var(--ametista);display:inline-flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 5 16.1 17.7 5.3 9.8h13.4L7.9 17.7z"/></svg></span>Ouros</h3><span class="corpo-pequeno" style="color:var(--nevoa)">Terra · corpo, trabalho e dinheiro</span></div>
+<ul class="grade">
+<li><a href="#as-de-ouros" class="carta"><img src="../../frontend/public/img/tarot/pe01.webp" alt="" width="400" height="690" loading="lazy"><span>Ás de Ouros</span></a></li>
+<li><a href="#dois-de-ouros" class="carta"><img src="../../frontend/public/img/tarot/pe02.webp" alt="" width="400" height="690" loading="lazy"><span>Dois de Ouros</span></a></li>
+<li><a href="#tres-de-ouros" class="carta"><img src="../../frontend/public/img/tarot/pe03.webp" alt="" width="400" height="690" loading="lazy"><span>Três de Ouros</span></a></li>
+<li><a href="#quatro-de-ouros" class="carta"><img src="../../frontend/public/img/tarot/pe04.webp" alt="" width="400" height="690" loading="lazy"><span>Quatro de Ouros</span></a></li>
+<li><a href="#cinco-de-ouros" class="carta"><img src="../../frontend/public/img/tarot/pe05.webp" alt="" width="400" height="690" loading="lazy"><span>Cinco de Ouros</span></a></li>
+<li><a href="#seis-de-ouros" class="carta"><img src="../../frontend/public/img/tarot/pe06.webp" alt="" width="400" height="690" loading="lazy"><span>Seis de Ouros</span></a></li>
+<li><a href="#sete-de-ouros" class="carta"><img src="../../frontend/public/img/tarot/pe07.webp" alt="" width="400" height="690" loading="lazy"><span>Sete de Ouros</span></a></li>
+<li><a href="#oito-de-ouros" class="carta"><img src="../../frontend/public/img/tarot/pe08.webp" alt="" width="400" height="690" loading="lazy"><span>Oito de Ouros</span></a></li>
+<li><a href="#nove-de-ouros" class="carta"><img src="../../frontend/public/img/tarot/pe09.webp" alt="" width="400" height="690" loading="lazy"><span>Nove de Ouros</span></a></li>
+<li><a href="#dez-de-ouros" class="carta"><img src="../../frontend/public/img/tarot/pe10.webp" alt="" width="400" height="690" loading="lazy"><span>Dez de Ouros</span></a></li>
+<li><a href="#valete-de-ouros" class="carta"><img src="../../frontend/public/img/tarot/pe11.webp" alt="" width="400" height="690" loading="lazy"><span>Valete de Ouros</span></a></li>
+<li><a href="#cavaleiro-de-ouros" class="carta"><img src="../../frontend/public/img/tarot/pe12.webp" alt="" width="400" height="690" loading="lazy"><span>Cavaleiro de Ouros</span></a></li>
+<li><a href="#rainha-de-ouros" class="carta"><img src="../../frontend/public/img/tarot/pe13.webp" alt="" width="400" height="690" loading="lazy"><span>Rainha de Ouros</span></a></li>
+<li><a href="#rei-de-ouros" class="carta"><img src="../../frontend/public/img/tarot/pe14.webp" alt="" width="400" height="690" loading="lazy"><span>Rei de Ouros</span></a></li>
+</ul>
+</section>
+</section>
+</div>
+<p class="corpo-pequeno" style="margin:0;max-width:68ch;color:var(--nevoa)">Imagens do tarô Rider-Waite-Smith (1909), com arte de Pamela Colman Smith. Textos adaptados de <cite>The Pictorial Key to the Tarot</cite> (1910), de A. E. Waite. Os dois estão em domínio público.</p>
+</main>
+</div>
+</div>
+<script>
+document.querySelectorAll('[data-testid="tarot-naipes-botao"]').forEach((b) => b.addEventListener('click', () => {
+  const aberto = b.getAttribute('aria-expanded') === 'true'
+  b.setAttribute('aria-expanded', String(!aberto))
+  document.getElementById(b.getAttribute('aria-controls')).hidden = aberto
+}))
+</script>
+</body>
+</html>

@@ -1,0 +1,1264 @@
+[
+  {
+    "code": "ar00",
+    "name": "O Louco",
+    "arcana": "maior",
+    "number": 0,
+    "suit": null,
+    "keywords": [
+      "começo",
+      "salto",
+      "liberdade",
+      "inocência",
+      "impulso"
+    ],
+    "scene": "Um jovem em roupas vistosas para à beira de um precipício, no alto das montanhas. Olha para o céu, não para o abismo, com uma rosa branca numa mão e, na outra, um bastão com uma trouxa bordada pendurada no ombro. Um cachorrinho pula ao lado dele e o sol brilha atrás. Para Waite, é o espírito em busca de experiência, como se anjos esperassem para ampará-lo caso saltasse.",
+    "upright": "Loucura, mania, extravagância, embriaguez, delírio, frenesi. Na leitura de hoje, é também o salto no desconhecido: o começo de um caminho feito com confiança, ainda sem saber aonde ele leva.",
+    "reversed": "Negligência, ausência, distração, descuido, apatia, vazio, vaidade."
+  },
+  {
+    "code": "ar01",
+    "name": "O Mago",
+    "arcana": "maior",
+    "number": 1,
+    "suit": null,
+    "keywords": [
+      "habilidade",
+      "vontade",
+      "diplomacia",
+      "autoconfiança"
+    ],
+    "scene": "Um jovem com manto de mago ergue um bastão para o céu com a mão direita e aponta para a terra com a esquerda: o que vem do alto desce para o mundo. Sobre a cabeça dele flutua o oito deitado, o sinal da vida infinita, e na cintura uma serpente morde a própria cauda. Na mesa à frente estão os símbolos dos quatro naipes (bastão, taça, espada e pentáculo), prontos para que ele os use como quiser. Embaixo crescem rosas e lírios.",
+    "upright": "Habilidade, diplomacia, sutileza, jeito para lidar com as coisas; autoconfiança e vontade. Waite também lista doença, dor, perda e as armadilhas de inimigos.",
+    "reversed": "Médico, mago, perturbação da mente, desonra, inquietação."
+  },
+  {
+    "code": "ar02",
+    "name": "A Sacerdotisa",
+    "arcana": "maior",
+    "number": 2,
+    "suit": null,
+    "keywords": [
+      "mistério",
+      "segredo",
+      "silêncio",
+      "sabedoria",
+      "intuição"
+    ],
+    "scene": "Ela está sentada entre duas colunas, uma branca e uma preta, com um véu bordado de palmas e romãs atrás de si. Tem a lua crescente aos pés, uma coroa com chifres e um globo na cabeça e uma cruz no peito. No colo segura um pergaminho com a palavra Tora, meio coberto pelo manto, para mostrar que algumas coisas são ditas e outras só sugeridas.",
+    "upright": "Segredos, mistério, o futuro que ainda não se revelou; silêncio, tenacidade; sabedoria e conhecimento.",
+    "reversed": "Paixão, ardor do corpo ou da moral, presunção, conhecimento superficial."
+  },
+  {
+    "code": "ar03",
+    "name": "A Imperatriz",
+    "arcana": "maior",
+    "number": 3,
+    "suit": null,
+    "keywords": [
+      "fertilidade",
+      "abundância",
+      "ação",
+      "iniciativa"
+    ],
+    "scene": "Uma figura majestosa, sentada entre almofadas, com roupas ricas e uma coroa de doze estrelas. Perto dela há um escudo com o símbolo de Vênus. À frente, um campo de trigo amadurece; ao fundo, uma cachoeira desce entre as árvores. O cetro dela termina num globo, o deste mundo. Waite a chama de mãe fecunda, o paraíso terreno.",
+    "upright": "Fertilidade, ação, iniciativa, vida longa; o desconhecido, o que está oculto. Também dificuldade, dúvida e ignorância.",
+    "reversed": "Luz, verdade, o desenrolar de assuntos complicados, alegrias públicas. Segundo outra leitura, hesitação."
+  },
+  {
+    "code": "ar04",
+    "name": "O Imperador",
+    "arcana": "maior",
+    "number": 4,
+    "suit": null,
+    "keywords": [
+      "estabilidade",
+      "poder",
+      "proteção",
+      "autoridade",
+      "razão"
+    ],
+    "scene": "Um rei coroado, imponente, sentado num trono de pedra com cabeças de carneiro nos braços. Segura um cetro em forma de cruz ansata e um globo na mão esquerda. É o poder deste mundo, a realização, a ordem que a Imperatriz faz florescer.",
+    "upright": "Estabilidade, poder, proteção, realização; uma pessoa importante; ajuda, razão, convicção. Também autoridade e vontade.",
+    "reversed": "Benevolência, compaixão, crédito. Também confusão para os inimigos, obstáculo, imaturidade."
+  },
+  {
+    "code": "ar05",
+    "name": "O Hierofante",
+    "arcana": "maior",
+    "number": 5,
+    "suit": null,
+    "keywords": [
+      "tradição",
+      "aliança",
+      "compromisso",
+      "ensinamento"
+    ],
+    "scene": "Ele usa a coroa tripla e está sentado entre duas colunas. Na mão esquerda segura um cetro com a cruz tripla; com a direita faz o sinal de bênção. A seus pés estão duas chaves cruzadas e dois sacerdotes ajoelhados. Waite o descreve como o poder da religião externa, assim como a Sacerdotisa é o do saber oculto.",
+    "upright": "Casamento, aliança, cativeiro, servidão. Por outra leitura, misericórdia e bondade; inspiração; a pessoa a quem você recorre em busca de conselho.",
+    "reversed": "Sociedade, bom entendimento, concórdia, bondade em excesso, fraqueza."
+  },
+  {
+    "code": "ar06",
+    "name": "Os Enamorados",
+    "arcana": "maior",
+    "number": 6,
+    "suit": null,
+    "keywords": [
+      "amor",
+      "atração",
+      "beleza",
+      "escolha",
+      "provas superadas"
+    ],
+    "scene": "O sol brilha no alto e, embaixo dele, um grande anjo de asas abertas derrama suas influências sobre um homem e uma mulher, nus um diante do outro, como Adão e Eva no paraíso. Atrás do homem está a Árvore da Vida, com doze frutos; atrás da mulher, a Árvore do Conhecimento, com a serpente enrolada. Para Waite, é a carta do amor humano, ainda inocente.",
+    "upright": "Atração, amor, beleza, provas superadas.",
+    "reversed": "Fracasso, planos insensatos. Outra leitura fala de casamento frustrado e de contrariedades de todo tipo."
+  },
+  {
+    "code": "ar07",
+    "name": "O Carro",
+    "arcana": "maior",
+    "number": 7,
+    "suit": null,
+    "keywords": [
+      "vitória",
+      "conquista",
+      "avanço",
+      "força de vontade"
+    ],
+    "scene": "Uma figura de porte real, com armadura e uma espada erguida, conduz um carro coberto por um dossel de estrelas. Duas esfinges, uma branca e uma preta, puxam o carro. Atrás dele fica uma cidade murada. É o herói vitorioso: a conquista em todos os planos, sobretudo a da mente.",
+    "upright": "Socorro, providência; também guerra, triunfo, presunção, vingança, problemas.",
+    "reversed": "Tumulto, briga, disputa, processo na justiça, derrota."
+  },
+  {
+    "code": "ar08",
+    "name": "A Força",
+    "arcana": "maior",
+    "number": 8,
+    "suit": null,
+    "keywords": [
+      "coragem",
+      "energia",
+      "força",
+      "generosidade",
+      "domínio de si"
+    ],
+    "scene": "Uma mulher vestida de branco, com uma coroa de flores, fecha com calma a boca de um leão. Sobre a cabeça dela paira o oito deitado, o mesmo sinal da vida que aparece no Mago. O leão já está domado e é conduzido por uma corrente de flores. Waite trocou esta carta de lugar com a Justiça: no baralho dele, a Força é a 8 e a Justiça a 11.",
+    "upright": "Poder, energia, ação, coragem, grandeza de alma. Também sucesso completo e honras.",
+    "reversed": "Despotismo, abuso de poder, fraqueza, discórdia, às vezes até desonra."
+  },
+  {
+    "code": "ar09",
+    "name": "O Eremita",
+    "arcana": "maior",
+    "number": 9,
+    "suit": null,
+    "keywords": [
+      "prudência",
+      "recolhimento",
+      "busca interior",
+      "cautela"
+    ],
+    "scene": "Um velho de manto e capuz está no alto de um monte, sozinho. Apoia-se num cajado e ergue uma lanterna, dentro da qual brilha uma estrela de seis pontas. Para Waite, não é alguém escondido do mundo, mas quem já chegou e ilumina o caminho: \"onde eu estou, você também pode estar\".",
+    "upright": "Prudência, cautela. Também, e sobretudo, traição, fingimento, trapaça, corrupção.",
+    "reversed": "Ocultação, disfarce, política, medo, cautela sem razão."
+  },
+  {
+    "code": "ar10",
+    "name": "A Roda da Fortuna",
+    "arcana": "maior",
+    "number": 10,
+    "suit": null,
+    "keywords": [
+      "destino",
+      "sorte",
+      "ciclos",
+      "mudança",
+      "sucesso"
+    ],
+    "scene": "Uma grande roda gira no céu, com letras inscritas que formam as palavras Taro e Rota. Uma esfinge com espada está sentada no alto; a serpente Tífon desce por um lado e uma figura com cabeça de chacal sobe pelo outro. Nos quatro cantos, entre nuvens, estão os quatro seres viventes da visão de Ezequiel (o anjo, a águia, o leão e o touro), lendo livros. É o movimento perpétuo do universo e o fluxo da vida humana.",
+    "upright": "Destino, fortuna, sucesso, ascensão, sorte, felicidade.",
+    "reversed": "Aumento, abundância, excesso."
+  },
+  {
+    "code": "ar11",
+    "name": "A Justiça",
+    "arcana": "maior",
+    "number": 11,
+    "suit": null,
+    "keywords": [
+      "equilíbrio",
+      "retidão",
+      "justiça",
+      "decisão"
+    ],
+    "scene": "Uma figura coroada está sentada entre duas colunas, como a Sacerdotisa. Segura uma espada erguida na mão direita e uma balança na esquerda. É o princípio moral que dá a cada um conforme as suas obras.",
+    "upright": "Equidade, retidão, honestidade, capacidade de executar; a vitória de quem tem razão na justiça.",
+    "reversed": "A lei em todos os seus ramos, complicações legais, intolerância, parcialidade, severidade excessiva."
+  },
+  {
+    "code": "ar12",
+    "name": "O Enforcado",
+    "arcana": "maior",
+    "number": 12,
+    "suit": null,
+    "keywords": [
+      "sacrifício",
+      "suspensão",
+      "sabedoria",
+      "intuição",
+      "novo olhar"
+    ],
+    "scene": "Um homem está pendurado de cabeça para baixo por um pé, numa forca em forma de T feita de madeira viva, com folhas. A outra perna se dobra atrás do joelho, formando uma cruz. Há um halo em volta da cabeça dele, e o rosto mostra um transe profundo, não sofrimento. Para Waite, a figura sugere a vida em suspenso, mas vida, e não morte.",
+    "upright": "Sabedoria, cautela, discernimento, provações, sacrifício, intuição, divinação, profecia.",
+    "reversed": "Egoísmo, a multidão, o corpo político."
+  },
+  {
+    "code": "ar13",
+    "name": "A Morte",
+    "arcana": "maior",
+    "number": 13,
+    "suit": null,
+    "keywords": [
+      "fim",
+      "transformação",
+      "encerramento",
+      "passagem"
+    ],
+    "scene": "Um cavaleiro de armadura, com o rosto de caveira, avança devagar num cavalo branco. Leva uma bandeira preta com uma rosa branca, que significa vida. Diante dele caem um rei, uma donzela e uma criança, enquanto um bispo espera de mãos juntas. No horizonte, entre duas torres, nasce o sol da imortalidade. Waite a lê como mudança, transformação e passagem de um estado a outro.",
+    "upright": "Fim, mortalidade, destruição, decomposição. Para quem planeja casar, fracasso desses planos; em geral, muitas contrariedades.",
+    "reversed": "Inércia, sono, letargia, paralisia, sonambulismo; esperança destruída."
+  },
+  {
+    "code": "ar14",
+    "name": "A Temperança",
+    "arcana": "maior",
+    "number": 14,
+    "suit": null,
+    "keywords": [
+      "moderação",
+      "equilíbrio",
+      "paciência",
+      "cuidado"
+    ],
+    "scene": "Um anjo de asas abertas, com o sinal do sol na testa, derrama a água da vida de uma taça para outra. Tem um pé na terra e outro na água. Ao lado crescem íris, e um caminho sobe até montanhas no horizonte, onde uma grande luz deixa ver uma coroa.",
+    "upright": "Economia, moderação, comedimento, boa administração, adaptação.",
+    "reversed": "Assuntos ligados a igrejas, religiões, seitas e ao sacerdócio. Também desunião, combinações infelizes, interesses em conflito."
+  },
+  {
+    "code": "ar15",
+    "name": "O Diabo",
+    "arcana": "maior",
+    "number": 15,
+    "suit": null,
+    "keywords": [
+      "força bruta",
+      "apego",
+      "fatalidade",
+      "prisão",
+      "intensidade"
+    ],
+    "scene": "Um bode chifrudo, com asas de morcego, está de pé sobre um altar. Tem um pentagrama invertido na testa, ergue a mão direita e segura uma tocha virada para baixo na esquerda. Presos ao altar por correntes no pescoço estão um homem e uma mulher, com chifres e caudas. As correntes são frouxas: para Waite, é a prisão da vida material, e quem está acima deles não será seu senhor para sempre.",
+    "upright": "Devastação, violência, veemência, esforços extraordinários, força, fatalidade; aquilo que está predestinado, mas que nem por isso é mau.",
+    "reversed": "Fatalidade ruim, fraqueza, mesquinhez, cegueira."
+  },
+  {
+    "code": "ar16",
+    "name": "A Torre",
+    "arcana": "maior",
+    "number": 16,
+    "suit": null,
+    "keywords": [
+      "ruptura",
+      "queda",
+      "imprevisto",
+      "revelação"
+    ],
+    "scene": "Um raio atinge o alto de uma torre e derruba a coroa que a fecha. Saem chamas pelas janelas e duas pessoas caem de cabeça. Gotas de fogo, em forma de letra iod, caem do céu. Waite a lê como a ruína de uma casa construída sobre a falsidade.",
+    "upright": "Miséria, aflição, pobreza, adversidade, calamidade, desonra, engano, ruína. É sobretudo a carta da catástrofe imprevista.",
+    "reversed": "Segundo uma leitura, o mesmo em grau menor. Também opressão, prisão, tirania."
+  },
+  {
+    "code": "ar17",
+    "name": "A Estrela",
+    "arcana": "maior",
+    "number": 17,
+    "suit": null,
+    "keywords": [
+      "esperança",
+      "renovação",
+      "inspiração",
+      "generosidade"
+    ],
+    "scene": "Uma grande estrela de oito pontas brilha, rodeada de sete estrelas menores. Embaixo, uma mulher nua ajoelha-se com um joelho na terra e o pé na água, despejando a água da vida de dois jarros, um no lago e outro no chão. Atrás dela, num arbusto, pousa um pássaro. Waite fala de juventude e beleza eternas, e dos dons do espírito dados de graça.",
+    "upright": "Perda, roubo, privação, abandono. Outra leitura, hoje a mais conhecida, diz esperança e boas perspectivas.",
+    "reversed": "Arrogância, altivez, impotência."
+  },
+  {
+    "code": "ar18",
+    "name": "A Lua",
+    "arcana": "maior",
+    "number": 18,
+    "suit": null,
+    "keywords": [
+      "ilusão",
+      "medo",
+      "imaginação",
+      "o oculto",
+      "incerteza"
+    ],
+    "scene": "A lua, com um rosto de perfil, brilha entre duas torres e deixa cair gotas de orvalho. Um cachorro e um lobo uivam para ela, e de uma poça d'água um lagostim sai rastejando para a terra. Um caminho passa entre as torres e some ao longe. Para Waite, é a vida da imaginação separada da vida do espírito: só há luz refletida para guiar, e os animais são os medos da mente diante do desconhecido.",
+    "upright": "Inimigos ocultos, perigo, calúnia, escuridão, terror, engano, forças ocultas, erro.",
+    "reversed": "Instabilidade, inconstância, silêncio; enganos e erros menores."
+  },
+  {
+    "code": "ar19",
+    "name": "O Sol",
+    "arcana": "maior",
+    "number": 19,
+    "suit": null,
+    "keywords": [
+      "alegria",
+      "sucesso",
+      "vitalidade",
+      "contentamento"
+    ],
+    "scene": "Um sol grande, de rosto humano, brilha sobre um muro com girassóis. À frente, uma criança nua monta um cavalo branco e carrega um estandarte vermelho. Waite a lê como a passagem da luz deste mundo para a luz do espírito, com a criança como símbolo de simplicidade e de sabedoria.",
+    "upright": "Felicidade material, casamento feliz, contentamento.",
+    "reversed": "O mesmo, em grau menor."
+  },
+  {
+    "code": "ar20",
+    "name": "O Julgamento",
+    "arcana": "maior",
+    "number": 20,
+    "suit": null,
+    "keywords": [
+      "renovação",
+      "chamado",
+      "despertar",
+      "mudança de posição"
+    ],
+    "scene": "Um grande anjo entre nuvens toca uma trombeta com uma bandeira que tem uma cruz. Embaixo, os mortos se levantam dos túmulos (uma mulher, um homem e uma criança, e outros ao fundo) com os braços abertos, em espanto e adoração. Para Waite, é a transformação que acontece em resposta a um chamado, ouvido e respondido por dentro.",
+    "upright": "Mudança de posição, renovação, desfecho. Outra leitura fala de perda total num processo.",
+    "reversed": "Fraqueza, covardia, ingenuidade. Também deliberação, decisão, sentença."
+  },
+  {
+    "code": "ar21",
+    "name": "O Mundo",
+    "arcana": "maior",
+    "number": 21,
+    "suit": null,
+    "keywords": [
+      "realização",
+      "conclusão",
+      "viagem",
+      "recompensa"
+    ],
+    "scene": "Uma figura dança envolta num lenço, dentro de uma grande guirlanda oval, com um bastão em cada mão. Nos quatro cantos estão os mesmos seres viventes da Roda da Fortuna: o anjo, a águia, o touro e o leão. É a última mensagem dos Arcanos Maiores, a perfeição e o fim do ciclo.",
+    "upright": "Sucesso garantido, recompensa, viagem, caminho, mudança de terra, partida, mudança de lugar.",
+    "reversed": "Inércia, fixidez, estagnação, permanência."
+  },
+  {
+    "code": "wa01",
+    "name": "Ás de Paus",
+    "arcana": "menor",
+    "number": 1,
+    "suit": "paus",
+    "keywords": [
+      "criação",
+      "começo",
+      "energia",
+      "iniciativa",
+      "origem"
+    ],
+    "scene": "Uma mão sai de uma nuvem e segura um bastão robusto, com folhas brotando. Ao fundo, um castelo no alto de um monte, um rio e árvores.",
+    "upright": "Criação, invenção, empreendimento e as forças que levam a eles; princípio, começo, fonte; nascimento, família, origem. É o ponto de partida dos empreendimentos. Segundo outra leitura, dinheiro, fortuna, herança.",
+    "reversed": "Queda, decadência, ruína, perdição. Também uma alegria encoberta."
+  },
+  {
+    "code": "wa02",
+    "name": "Dois de Paus",
+    "arcana": "menor",
+    "number": 2,
+    "suit": "paus",
+    "keywords": [
+      "domínio",
+      "planos",
+      "riqueza",
+      "insatisfação"
+    ],
+    "scene": "Um homem alto olha do alto de uma muralha para o mar e a costa. Segura um globo na mão direita e, com a esquerda, um bastão apoiado na muralha; outro bastão está preso numa argola. Do lado esquerdo há uma rosa, uma cruz e um lírio.",
+    "upright": "As duas leituras não se conciliam: de um lado, riqueza, fortuna, magnificência; do outro, sofrimento físico, doença, desgosto, tristeza, mortificação. A imagem sugere um senhor que contempla os seus domínios e o globo, com a tristeza de Alexandre diante de toda a grandeza deste mundo.",
+    "reversed": "Surpresa, espanto, encantamento, emoção, perturbação, medo."
+  },
+  {
+    "code": "wa03",
+    "name": "Três de Paus",
+    "arcana": "menor",
+    "number": 3,
+    "suit": "paus",
+    "keywords": [
+      "expansão",
+      "empreendimento",
+      "comércio",
+      "cooperação"
+    ],
+    "scene": "Uma figura calma e imponente, de costas, olha da beira de um penhasco para os navios que passam no mar. Três bastões estão fincados no chão, e ela se apoia de leve num deles.",
+    "upright": "Força estabelecida, empreendimento, esforço, comércio, descoberta: os navios são dele e levam as suas mercadorias. A carta também fala de uma boa cooperação nos negócios, como se o comerciante bem-sucedido olhasse para o seu lado disposto a ajudar.",
+    "reversed": "O fim dos problemas, a pausa ou o fim da adversidade, do trabalho pesado e da decepção."
+  },
+  {
+    "code": "wa04",
+    "name": "Quatro de Paus",
+    "arcana": "menor",
+    "number": 4,
+    "suit": "paus",
+    "keywords": [
+      "celebração",
+      "lar",
+      "harmonia",
+      "paz",
+      "prosperidade"
+    ],
+    "scene": "Uma grande guirlanda está pendurada entre quatro bastões fincados à frente. Duas mulheres erguem buquês de flores. Ao lado, uma ponte sobre um fosso leva a uma velha casa senhorial.",
+    "upright": "Aqui os significados estão quase na superfície: vida no campo, refúgio, uma espécie de festa da colheita em casa, descanso, concórdia, harmonia, prosperidade, paz e a obra perfeita de tudo isso.",
+    "reversed": "O significado não muda: prosperidade, crescimento, felicidade, beleza, enfeite."
+  },
+  {
+    "code": "wa05",
+    "name": "Cinco de Paus",
+    "arcana": "menor",
+    "number": 5,
+    "suit": "paus",
+    "keywords": [
+      "competição",
+      "disputa",
+      "luta",
+      "conflito"
+    ],
+    "scene": "Um grupo de jovens brande bastões, como se brincasse ou brigasse. É uma guerra de mentira.",
+    "upright": "Imitação, como numa luta de brincadeira, mas também a competição e a luta árduas na busca por riqueza e fortuna. Neste sentido, liga-se à batalha da vida. Por isso algumas leituras dizem que é uma carta de ouro, ganho e opulência.",
+    "reversed": "Processos, disputas, trapaça, contradição."
+  },
+  {
+    "code": "wa06",
+    "name": "Seis de Paus",
+    "arcana": "menor",
+    "number": 6,
+    "suit": "paus",
+    "keywords": [
+      "vitória",
+      "reconhecimento",
+      "boas notícias",
+      "triunfo"
+    ],
+    "scene": "Um cavaleiro coroado de louros leva um bastão enfeitado com uma coroa de louros. Ao lado dele vão homens a pé, também com bastões.",
+    "upright": "A carta foi desenhada para cobrir vários sentidos. Na superfície, é um vencedor em triunfo, mas também uma grande notícia, como a que o mensageiro do rei traria com pompa. É a expectativa coroada pelo próprio desejo, a coroa da esperança.",
+    "reversed": "Apreensão, medo, como o de um inimigo vitorioso à porta; traição, deslealdade, como portões abertos ao inimigo. Também um atraso sem prazo."
+  },
+  {
+    "code": "wa07",
+    "name": "Sete de Paus",
+    "arcana": "menor",
+    "number": 7,
+    "suit": "paus",
+    "keywords": [
+      "coragem",
+      "defesa",
+      "resistência",
+      "vantagem"
+    ],
+    "scene": "Um jovem no alto de um rochedo brande um bastão. Seis outros bastões se erguem contra ele, vindos de baixo.",
+    "upright": "É uma carta de valentia: seis atacam um, mas ele está na posição de vantagem. No plano das ideias, discussão, briga de palavras; nos negócios, negociação, guerra comercial, troca, concorrência. É também uma carta de sucesso, porque quem luta está no alto e os inimigos talvez não consigam alcançá-lo.",
+    "reversed": "Perplexidade, embaraço, ansiedade. Também um aviso contra a indecisão."
+  },
+  {
+    "code": "wa08",
+    "name": "Oito de Paus",
+    "arcana": "menor",
+    "number": 8,
+    "suit": "paus",
+    "keywords": [
+      "rapidez",
+      "movimento",
+      "notícias",
+      "pressa"
+    ],
+    "scene": "Oito bastões voam juntos sobre uma paisagem aberta, já chegando ao fim do percurso. O que eles anunciam está perto, talvez já na porta.",
+    "upright": "Atividade nos empreendimentos e o caminho dessa atividade; rapidez, como a de um mensageiro expresso; muita pressa, muita esperança, velocidade rumo a um fim que promete felicidade. Em geral, tudo o que está em movimento. Também as flechas do amor.",
+    "reversed": "Flechas do ciúme, discussão interna, peso na consciência, brigas; para quem é casado, brigas em casa."
+  },
+  {
+    "code": "wa09",
+    "name": "Nove de Paus",
+    "arcana": "menor",
+    "number": 9,
+    "suit": "paus",
+    "keywords": [
+      "resistência",
+      "defesa",
+      "vigilância",
+      "persistência"
+    ],
+    "scene": "Uma figura com a cabeça enfaixada apoia-se no seu bastão e olha com expectativa, como quem espera um inimigo. Atrás dela, oito outros bastões estão em pé, em fila, como uma paliçada.",
+    "upright": "Força diante da oposição. Se atacada, a pessoa vai enfrentar o ataque com ousadia, e o seu porte mostra que pode ser uma adversária temível. Junto com isso vêm atraso, suspensão, adiamento.",
+    "reversed": "Obstáculos, adversidade, calamidade."
+  },
+  {
+    "code": "wa10",
+    "name": "Dez de Paus",
+    "arcana": "menor",
+    "number": 10,
+    "suit": "paus",
+    "keywords": [
+      "fardo",
+      "opressão",
+      "sobrecarga",
+      "responsabilidade"
+    ],
+    "scene": "Um homem caminha curvado pelo peso dos dez bastões que carrega abraçados, a caminho de uma cidade.",
+    "upright": "Uma carta de muitos sentidos, e nem todos se conciliam. O principal é a opressão, simplesmente; mas também fortuna, ganho, qualquer tipo de sucesso, e então a opressão dessas coisas. É ainda uma carta de falsas aparências, disfarce, perfídia. Se o Nove de Espadas vier em seguida, o sucesso se frustra; numa questão de justiça, haverá perda.",
+    "reversed": "Contrariedades, dificuldades, intrigas e o que se parece com elas."
+  },
+  {
+    "code": "wa11",
+    "name": "Valete de Paus",
+    "arcana": "menor",
+    "number": 11,
+    "suit": "paus",
+    "keywords": [
+      "mensagem",
+      "novidade",
+      "entusiasmo",
+      "fidelidade"
+    ],
+    "scene": "Numa paisagem parecida com a do Cavaleiro, um jovem está de pé, como quem faz uma proclamação. É desconhecido, mas fiel, e as notícias que traz são estranhas.",
+    "upright": "Um jovem fiel, um enamorado, um enviado, um carteiro. Ao lado de outra pessoa, dará um bom testemunho sobre ela. Se vier seguido do Valete de Copas, um rival perigoso. Tem as qualidades principais do seu naipe. Pode significar notícias da família.",
+    "reversed": "Histórias, anúncios, más notícias. Também indecisão e a instabilidade que vem com ela."
+  },
+  {
+    "code": "wa12",
+    "name": "Cavaleiro de Paus",
+    "arcana": "menor",
+    "number": 12,
+    "suit": "paus",
+    "keywords": [
+      "partida",
+      "viagem",
+      "mudança",
+      "ímpeto"
+    ],
+    "scene": "Ele aparece como se estivesse em viagem, armado com um bastão curto, e, embora de armadura, não vai para a guerra. Passa por montes ou pirâmides. O movimento do cavalo, empinado, mostra o caráter do cavaleiro: o humor precipitado.",
+    "upright": "Partida, ausência, fuga, emigração. Um jovem amigável. Mudança de casa.",
+    "reversed": "Rompimento, divisão, interrupção, discórdia."
+  },
+  {
+    "code": "wa13",
+    "name": "Rainha de Paus",
+    "arcana": "menor",
+    "number": 13,
+    "suit": "paus",
+    "keywords": [
+      "calor",
+      "generosidade",
+      "honra",
+      "sucesso nos negócios"
+    ],
+    "scene": "Ela está sentada num trono enfeitado com leões e segura um bastão florido e um girassol. Aos pés dela há um gato preto. Os bastões deste naipe têm sempre folhas, porque é o naipe da vida e da animação. A personalidade da Rainha corresponde à do Rei, mas é mais magnética.",
+    "upright": "Uma mulher do campo, amigável, casta, amorosa, honrada. Se a carta ao lado dela representa um homem, ela gosta dele; se representa uma mulher, ela se interessa por quem consulta. Também amor ao dinheiro, ou um certo sucesso nos negócios.",
+    "reversed": "Boa, econômica, prestativa, útil. Em certas posições e perto de cartas que puxem nessa direção, também oposição, ciúme e até engano e infidelidade."
+  },
+  {
+    "code": "wa14",
+    "name": "Rei de Paus",
+    "arcana": "menor",
+    "number": 14,
+    "suit": "paus",
+    "keywords": [
+      "honestidade",
+      "liderança",
+      "ardor",
+      "nobreza"
+    ],
+    "scene": "O Rei ergue um bastão florido e usa, como os outros três reis, um gorro sob a coroa. No encosto do trono há leões e salamandras. A natureza que a carta representa é ardente, ágil, animada, apaixonada, nobre.",
+    "upright": "Um homem do campo, amigável, em geral casado, honesto e consciencioso. A carta sempre significa honestidade e pode trazer a notícia de uma herança inesperada, para logo.",
+    "reversed": "Bom, mas severo; austero, mas tolerante."
+  },
+  {
+    "code": "cu01",
+    "name": "Ás de Copas",
+    "arcana": "menor",
+    "number": 1,
+    "suit": "copas",
+    "keywords": [
+      "amor",
+      "alegria",
+      "abundância",
+      "coração aberto"
+    ],
+    "scene": "Uma mão sai de uma nuvem e segura na palma uma taça, da qual correm quatro fios d'água. Uma pomba desce com uma hóstia marcada por uma cruz no bico, para pô-la na taça. Embaixo há águas com nenúfares, e gotas de orvalho caem por todos os lados.",
+    "upright": "Casa do coração verdadeiro, alegria, contentamento, morada, alimento, abundância, fertilidade; a mesa sagrada e a felicidade que vem dela.",
+    "reversed": "Casa do coração falso, mudança, instabilidade, revolução."
+  },
+  {
+    "code": "cu02",
+    "name": "Dois de Copas",
+    "arcana": "menor",
+    "number": 2,
+    "suit": "copas",
+    "keywords": [
+      "união",
+      "amor",
+      "amizade",
+      "afinidade",
+      "parceria"
+    ],
+    "scene": "Um rapaz e uma moça brindam um ao outro. Sobre as taças sobe o caduceu de Hermes, e entre as grandes asas dele aparece uma cabeça de leão.",
+    "upright": "Amor, paixão, amizade, afinidade, união, concórdia, simpatia, a relação entre duas pessoas. E, além de qualquer adivinhação, aquele desejo que não está na Natureza, mas pelo qual a Natureza se santifica.",
+    "reversed": "Luxúria, cobiça, ciúme, vontade, desejo."
+  },
+  {
+    "code": "cu03",
+    "name": "Três de Copas",
+    "arcana": "menor",
+    "number": 3,
+    "suit": "copas",
+    "keywords": [
+      "celebração",
+      "amizade",
+      "alegria",
+      "cura",
+      "plenitude"
+    ],
+    "scene": "Três moças num jardim erguem as taças, como se brindassem umas às outras.",
+    "upright": "A conclusão de qualquer assunto com fartura, perfeição e alegria; desfecho feliz, vitória, realização, consolo, cura.",
+    "reversed": "Rapidez, despacho, realização, fim. Também o lado do excesso nos prazeres do corpo e dos sentidos."
+  },
+  {
+    "code": "cu04",
+    "name": "Quatro de Copas",
+    "arcana": "menor",
+    "number": 4,
+    "suit": "copas",
+    "keywords": [
+      "tédio",
+      "insatisfação",
+      "apatia",
+      "oferta ignorada"
+    ],
+    "scene": "Um jovem está sentado sob uma árvore e olha para três taças na grama à sua frente. Um braço sai de uma nuvem e lhe oferece outra taça. Mesmo assim, a expressão dele é de descontentamento com tudo em volta.",
+    "upright": "Cansaço, desgosto, aversão, aborrecimentos imaginários, como se o vinho deste mundo só tivesse trazido saciedade. Outro vinho, como um presente das fadas, é oferecido, mas ele não vê consolo nisso. É também uma carta de prazer misturado.",
+    "reversed": "Novidade, presságio, novo ensinamento, novas relações."
+  },
+  {
+    "code": "cu05",
+    "name": "Cinco de Copas",
+    "arcana": "menor",
+    "number": 5,
+    "suit": "copas",
+    "keywords": [
+      "perda",
+      "luto",
+      "arrependimento",
+      "o que ainda resta"
+    ],
+    "scene": "Uma figura escura, de capa, olha de lado para três taças caídas; duas outras continuam em pé atrás dela. Ao fundo, uma ponte leva a uma pequena torre.",
+    "upright": "É uma carta de perda, mas algo sobra: três foram levadas, duas ficaram. É uma carta de herança, patrimônio, transmissão, mas que não corresponde ao esperado. Para alguns, é uma carta de casamento, mas não sem amargura ou frustração.",
+    "reversed": "Notícias, alianças, afinidade, parentesco, ancestralidade, retorno, planos falsos."
+  },
+  {
+    "code": "cu06",
+    "name": "Seis de Copas",
+    "arcana": "menor",
+    "number": 6,
+    "suit": "copas",
+    "keywords": [
+      "memória",
+      "infância",
+      "nostalgia",
+      "passado"
+    ],
+    "scene": "Crianças num jardim antigo, com as taças cheias de flores. Um menino oferece uma taça a uma menina.",
+    "upright": "Uma carta do passado e das lembranças, de olhar para trás, por exemplo para a infância; felicidade, prazer, mas vindos do passado; coisas que já se foram. Outra leitura inverte isso: novas relações, novo conhecimento, novo ambiente, e então as crianças brincam num lugar desconhecido.",
+    "reversed": "O futuro, a renovação, o que vai acontecer em breve."
+  },
+  {
+    "code": "cu07",
+    "name": "Sete de Copas",
+    "arcana": "menor",
+    "number": 7,
+    "suit": "copas",
+    "keywords": [
+      "fantasia",
+      "ilusão",
+      "imaginação",
+      "escolhas"
+    ],
+    "scene": "Uma figura de costas olha para sete taças estranhas que flutuam nas nuvens, cheias de visões: uma cabeça, uma figura velada, uma serpente, um castelo, joias, uma coroa de louros, um dragão. São imagens do espírito fantasioso.",
+    "upright": "Favores das fadas, imagens de reflexão, sentimento, imaginação, coisas vistas no espelho da contemplação. Algum avanço nesses campos, mas nada permanente ou concreto.",
+    "reversed": "Desejo, vontade, determinação, projeto."
+  },
+  {
+    "code": "cu08",
+    "name": "Oito de Copas",
+    "arcana": "menor",
+    "number": 8,
+    "suit": "copas",
+    "keywords": [
+      "partida",
+      "desapego",
+      "busca",
+      "declínio"
+    ],
+    "scene": "Sob a lua, um homem de aparência abatida vai embora, de costas, deixando oito taças empilhadas: a felicidade, o empreendimento ou a preocupação de antes.",
+    "upright": "A carta fala por si na superfície, mas outras leituras são o oposto: alegria, brandura, timidez, honra, modéstia. Na prática, ela costuma mostrar o declínio de um assunto, ou que algo que parecia importante tem pouca importância, para o bem ou para o mal.",
+    "reversed": "Grande alegria, felicidade, festa."
+  },
+  {
+    "code": "cu09",
+    "name": "Nove de Copas",
+    "arcana": "menor",
+    "number": 9,
+    "suit": "copas",
+    "keywords": [
+      "satisfação",
+      "desejo realizado",
+      "contentamento",
+      "bem-estar"
+    ],
+    "scene": "Um homem robusto, sentado e de braços cruzados, festejou até se fartar. Atrás dele, num balcão em arco, há vinho em abundância, sinal de que o futuro também está garantido. A imagem mostra só o lado material, mas há outros.",
+    "upright": "Concórdia, contentamento, bem-estar do corpo. Também vitória, sucesso, vantagem; satisfação para quem consulta ou para quem a consulta é feita.",
+    "reversed": "Verdade, lealdade, liberdade. As leituras variam e incluem erros e imperfeições."
+  },
+  {
+    "code": "cu10",
+    "name": "Dez de Copas",
+    "arcana": "menor",
+    "number": 10,
+    "suit": "copas",
+    "keywords": [
+      "felicidade em família",
+      "paz",
+      "harmonia",
+      "amor pleno"
+    ],
+    "scene": "As taças aparecem num arco-íris, e um casal embaixo as contempla com espanto e êxtase: ele a abraça com um braço e ergue o outro; ela também ergue o braço. Duas crianças dançam perto deles sem notar o prodígio, felizes do seu jeito. Ao fundo há uma casa.",
+    "upright": "Contentamento, descanso do coração inteiro; a perfeição desse estado; também a perfeição do amor humano e da amizade. Ao lado de várias cartas com figuras, uma pessoa que cuida dos interesses de quem consulta. Também a cidade, a vila ou o lugar onde quem consulta mora.",
+    "reversed": "Descanso do coração falso, indignação, violência."
+  },
+  {
+    "code": "cu11",
+    "name": "Valete de Copas",
+    "arcana": "menor",
+    "number": 11,
+    "suit": "copas",
+    "keywords": [
+      "mensagem",
+      "sensibilidade",
+      "estudo",
+      "imaginação"
+    ],
+    "scene": "Um pajem gracioso, de ar estudioso e atento, contempla um peixe que sai de uma taça para olhar para ele. São as imagens da mente tomando forma.",
+    "upright": "Um jovem disposto a servir, com quem quem consulta vai se ligar; um jovem estudioso; notícias, mensagem; aplicação, reflexão, meditação. Também essas coisas voltadas para os negócios.",
+    "reversed": "Gosto, inclinação, apego, sedução, engano, artifício."
+  },
+  {
+    "code": "cu12",
+    "name": "Cavaleiro de Copas",
+    "arcana": "menor",
+    "number": 12,
+    "suit": "copas",
+    "keywords": [
+      "chegada",
+      "convite",
+      "proposta",
+      "romantismo"
+    ],
+    "scene": "Gracioso, mas não guerreiro, ele cavalga tranquilo, com um elmo de asas, que remete aos dons mais altos da imaginação. Leva uma taça estendida à frente. Também é um sonhador, mas as imagens dos sentidos o assombram nas visões.",
+    "upright": "Chegada, aproximação, às vezes a de um mensageiro; avanços, proposta, conduta, convite, estímulo.",
+    "reversed": "Trapaça, artifício, astúcia, fraude, falsidade."
+  },
+  {
+    "code": "cu13",
+    "name": "Rainha de Copas",
+    "arcana": "menor",
+    "number": 13,
+    "suit": "copas",
+    "keywords": [
+      "intuição",
+      "cuidado",
+      "visão",
+      "amor",
+      "sabedoria"
+    ],
+    "scene": "Bela e sonhadora, ela está sentada à beira do mar e olha para uma taça fechada e enfeitada, como quem vê visões nela. Mas este é só um dos seus lados: ela vê e também age, e a sua ação alimenta o seu sonho.",
+    "upright": "Uma mulher boa, honesta e dedicada, que vai prestar algum serviço a quem consulta; inteligência amorosa e, por isso, o dom da visão; sucesso, felicidade, prazer. Também sabedoria e virtude.",
+    "reversed": "As leituras variam: uma mulher boa; ou uma mulher distinta, mas em quem não se pode confiar; perversidade, vício, desonra."
+  },
+  {
+    "code": "cu14",
+    "name": "Rei de Copas",
+    "arcana": "menor",
+    "number": 14,
+    "suit": "copas",
+    "keywords": [
+      "equilíbrio emocional",
+      "responsabilidade",
+      "arte",
+      "generosidade"
+    ],
+    "scene": "Ele segura um cetro curto na mão esquerda e uma grande taça na direita. O trono está sobre o mar: de um lado passa um navio, do outro salta um golfinho. A água, própria do naipe de Copas, aparece em todas as cartas da corte.",
+    "upright": "Um homem de negócios, da lei ou da religião; responsável, disposto a ajudar quem consulta. Também equidade, arte e ciência, e quem trabalha com elas; inteligência criativa.",
+    "reversed": "Um homem desonesto, de jogo duplo; trapaça, extorsão, injustiça, vício, escândalo, pilhagem, perda considerável."
+  },
+  {
+    "code": "sw01",
+    "name": "Ás de Espadas",
+    "arcana": "menor",
+    "number": 1,
+    "suit": "espadas",
+    "keywords": [
+      "força",
+      "clareza",
+      "conquista",
+      "triunfo"
+    ],
+    "scene": "Uma mão sai de uma nuvem e segura uma espada erguida, com a ponta cercada por uma coroa da qual pendem ramos de oliveira e de palmeira. Embaixo, montanhas.",
+    "upright": "Triunfo, o grau excessivo de tudo, conquista, triunfo da força. É uma carta de grande força, no amor e no ódio. A coroa pode ter um sentido muito mais alto do que o que costuma caber na adivinhação.",
+    "reversed": "O mesmo, mas com resultados desastrosos. Outra leitura diz concepção, parto, aumento, multiplicidade."
+  },
+  {
+    "code": "sw02",
+    "name": "Dois de Espadas",
+    "arcana": "menor",
+    "number": 2,
+    "suit": "espadas",
+    "keywords": [
+      "impasse",
+      "equilíbrio",
+      "trégua",
+      "decisão adiada"
+    ],
+    "scene": "Uma mulher de olhos vendados, sentada à beira da água, equilibra duas espadas cruzadas sobre os ombros. Uma lua crescente brilha no céu.",
+    "upright": "Conformidade e o equilíbrio que ela sugere, coragem, amizade, concórdia em tempo de armas. Outra leitura dá ternura, afeto, intimidade. A harmonia e as outras leituras boas devem ser vistas com reserva, porque as Espadas em geral não simbolizam forças benfazejas.",
+    "reversed": "Impostura, falsidade, jogo duplo, deslealdade."
+  },
+  {
+    "code": "sw03",
+    "name": "Três de Espadas",
+    "arcana": "menor",
+    "number": 3,
+    "suit": "espadas",
+    "keywords": [
+      "dor",
+      "separação",
+      "tristeza",
+      "rompimento"
+    ],
+    "scene": "Três espadas atravessam um coração. Atrás, nuvens e chuva.",
+    "upright": "Afastamento, ausência, atraso, divisão, rompimento, dispersão, e tudo o que a imagem quer dizer, simples e óbvio demais para precisar ser listado.",
+    "reversed": "Alienação da mente, erro, perda, distração, desordem, confusão."
+  },
+  {
+    "code": "sw04",
+    "name": "Quatro de Espadas",
+    "arcana": "menor",
+    "number": 4,
+    "suit": "espadas",
+    "keywords": [
+      "descanso",
+      "recolhimento",
+      "pausa",
+      "recuperação"
+    ],
+    "scene": "A efígie de um cavaleiro em posição de oração, deitada sobre o seu túmulo. Três espadas estão penduradas acima dele e uma está deitada ao longo do túmulo. Um vitral se vê ao fundo.",
+    "upright": "Vigilância, retiro, solidão, o repouso do eremita, exílio, túmulo e caixão. Foram estes últimos que sugeriram a imagem.",
+    "reversed": "Boa administração, cautela, economia, avareza, precaução, testamento."
+  },
+  {
+    "code": "sw05",
+    "name": "Cinco de Espadas",
+    "arcana": "menor",
+    "number": 5,
+    "suit": "espadas",
+    "keywords": [
+      "derrota",
+      "perda",
+      "desonra",
+      "vitória vazia"
+    ],
+    "scene": "Um homem com ar de desdém olha para duas figuras abatidas que vão embora. As espadas delas estão no chão. Ele leva duas no ombro esquerdo e uma terceira na mão direita, com a ponta para baixo. É o senhor do campo de batalha.",
+    "upright": "Degradação, destruição, revogação, infâmia, desonra, perda, e tudo o que se parece com isso.",
+    "reversed": "O mesmo; enterro e funerais."
+  },
+  {
+    "code": "sw06",
+    "name": "Seis de Espadas",
+    "arcana": "menor",
+    "number": 6,
+    "suit": "espadas",
+    "keywords": [
+      "travessia",
+      "viagem",
+      "transição",
+      "caminho"
+    ],
+    "scene": "Um barqueiro leva passageiros no seu barco até a outra margem: uma mulher encapuzada e uma criança, com seis espadas fincadas na proa. A água está calma e, como a carga é leve, o trabalho não está acima das forças dele.",
+    "upright": "Viagem pela água, rota, caminho, enviado, encarregado, expediente.",
+    "reversed": "Declaração, confissão, publicidade. Uma leitura diz que é uma proposta de amor."
+  },
+  {
+    "code": "sw07",
+    "name": "Sete de Espadas",
+    "arcana": "menor",
+    "number": 7,
+    "suit": "espadas",
+    "keywords": [
+      "plano",
+      "astúcia",
+      "tentativa",
+      "esperteza"
+    ],
+    "scene": "Um homem leva cinco espadas às pressas, olhando para trás; as outras duas ficam fincadas no chão. Há um acampamento bem perto.",
+    "upright": "Plano, tentativa, desejo, esperança, confiança. Também briga, um plano que pode falhar, aborrecimento. O sentido da imagem é incerto, porque as leituras discordam muito entre si.",
+    "reversed": "Bom conselho, orientação, instrução, calúnia, falatório."
+  },
+  {
+    "code": "sw08",
+    "name": "Oito de Espadas",
+    "arcana": "menor",
+    "number": 8,
+    "suit": "espadas",
+    "keywords": [
+      "restrição",
+      "bloqueio",
+      "crise",
+      "prisão temporária"
+    ],
+    "scene": "Uma mulher amarrada e de olhos vendados, cercada pelas oito espadas da carta, de pé num chão encharcado. Ao longe, um castelo no alto de um rochedo. Mesmo assim, é uma carta de prisão passageira, não de cativeiro sem volta.",
+    "upright": "Más notícias, desgosto violento, crise, censura, poder amarrado, conflito, calúnia. Também doença.",
+    "reversed": "Inquietação, dificuldade, oposição, acidente, traição; o imprevisto; fatalidade."
+  },
+  {
+    "code": "sw09",
+    "name": "Nove de Espadas",
+    "arcana": "menor",
+    "number": 9,
+    "suit": "espadas",
+    "keywords": [
+      "angústia",
+      "aflição",
+      "insônia",
+      "desespero"
+    ],
+    "scene": "Uma pessoa sentada na cama, em lamento, com as nove espadas acima dela. Está como quem não conhece dor igual à sua. É uma carta de desolação completa.",
+    "upright": "Morte, fracasso, aborto, atraso, engano, decepção, desespero.",
+    "reversed": "Prisão, suspeita, dúvida, medo razoável, vergonha."
+  },
+  {
+    "code": "sw10",
+    "name": "Dez de Espadas",
+    "arcana": "menor",
+    "number": 10,
+    "suit": "espadas",
+    "keywords": [
+      "fim doloroso",
+      "colapso",
+      "fundo do poço",
+      "amanhecer"
+    ],
+    "scene": "Uma figura caída de bruços, atravessada por todas as dez espadas da carta. O céu é escuro, mas no horizonte, sobre a água, clareia.",
+    "upright": "Tudo o que a imagem sugere; também dor, aflição, lágrimas, tristeza, desolação. Não é especialmente uma carta de morte violenta.",
+    "reversed": "Vantagem, lucro, sucesso, favor, mas nada disso é permanente. Também poder e autoridade."
+  },
+  {
+    "code": "sw11",
+    "name": "Valete de Espadas",
+    "arcana": "menor",
+    "number": 11,
+    "suit": "espadas",
+    "keywords": [
+      "vigilância",
+      "alerta",
+      "observação",
+      "curiosidade"
+    ],
+    "scene": "Uma figura ágil e ativa segura uma espada erguida com as duas mãos enquanto caminha depressa. Passa por terreno acidentado, e as nuvens se amontoam em volta de forma selvagem. Está atenta, olhando para um lado e para outro, como se um inimigo pudesse aparecer a qualquer momento.",
+    "upright": "Autoridade, supervisão, serviço secreto, vigilância, espionagem, exame, e as qualidades que vêm com isso.",
+    "reversed": "O lado pior dessas qualidades; o imprevisto, estar despreparado. Também sugere doença."
+  },
+  {
+    "code": "sw12",
+    "name": "Cavaleiro de Espadas",
+    "arcana": "menor",
+    "number": 12,
+    "suit": "espadas",
+    "keywords": [
+      "ação rápida",
+      "coragem",
+      "ataque",
+      "impetuosidade"
+    ],
+    "scene": "Ele cavalga a galope, de espada erguida, como se dispersasse os inimigos. Na imagem, é o herói da cavalaria romântica: poderia ser Galahad, cuja espada é rápida e certeira porque o coração dele é puro.",
+    "upright": "Habilidade, bravura, capacidade, defesa, jeito; inimizade, ira, guerra, destruição, oposição, resistência, ruína. Num certo sentido a carta significa morte, mas só quando está perto de outras cartas de fatalidade.",
+    "reversed": "Imprudência, incapacidade, extravagância."
+  },
+  {
+    "code": "sw13",
+    "name": "Rainha de Espadas",
+    "arcana": "menor",
+    "number": 13,
+    "suit": "espadas",
+    "keywords": [
+      "perda",
+      "solidão",
+      "lucidez",
+      "separação"
+    ],
+    "scene": "A mão direita dela ergue a espada na vertical, com o punho apoiado no braço do trono; a esquerda está estendida, com o braço erguido. O rosto é severo, mas sereno, e sugere intimidade com a dor. Não representa misericórdia e, apesar da espada, mal chega a ser um símbolo de poder.",
+    "upright": "Viuvez, tristeza e embaraço, ausência, esterilidade, luto, privação, separação.",
+    "reversed": "Malícia, intolerância, artifício, puritanismo, desgraça, engano."
+  },
+  {
+    "code": "sw14",
+    "name": "Rei de Espadas",
+    "arcana": "menor",
+    "number": 14,
+    "suit": "espadas",
+    "keywords": [
+      "julgamento",
+      "autoridade",
+      "intelecto",
+      "lei"
+    ],
+    "scene": "Ele está sentado para julgar, com a espada desembainhada. Lembra, é claro, o símbolo da Justiça nos Arcanos Maiores, e pode representar essa virtude, mas é mais o poder de vida e de morte que vem do seu cargo.",
+    "upright": "Tudo o que nasce da ideia de julgamento e o que se liga a ela: poder, comando, autoridade, inteligência combativa, lei, cargos do Estado.",
+    "reversed": "Crueldade, perversidade, barbárie, perfídia, má intenção."
+  },
+  {
+    "code": "pe01",
+    "name": "Ás de Ouros",
+    "arcana": "menor",
+    "number": 1,
+    "suit": "ouros",
+    "keywords": [
+      "prosperidade",
+      "riqueza",
+      "contentamento",
+      "começo material"
+    ],
+    "scene": "Uma mão sai, como sempre, de uma nuvem e segura um pentáculo. Embaixo, um jardim florido com um arco de rosas que dá para as montanhas.",
+    "upright": "Contentamento perfeito, felicidade, êxtase. Também inteligência rápida; ouro.",
+    "reversed": "O lado ruim da riqueza, má inteligência; também grande riqueza. De todo modo, a carta mostra prosperidade e boas condições materiais, mas se elas fazem bem a quem as tem depende de a carta estar invertida ou não."
+  },
+  {
+    "code": "pe02",
+    "name": "Dois de Ouros",
+    "arcana": "menor",
+    "number": 2,
+    "suit": "ouros",
+    "keywords": [
+      "equilíbrio",
+      "malabarismo",
+      "adaptação",
+      "alegria"
+    ],
+    "scene": "Um jovem dança com um pentáculo em cada mão, e os dois estão ligados pelo cordão sem fim em forma de oito. Atrás dele, navios sobem e descem nas ondas altas.",
+    "upright": "De um lado, é uma carta de alegria, diversão e o que vem com elas, que é o tema da imagem. Mas também é lida como notícias e mensagens por escrito, obstáculos, agitação, problemas, confusão.",
+    "reversed": "Alegria forçada, prazer fingido, sentido literal, caligrafia, redação, letras de câmbio."
+  },
+  {
+    "code": "pe03",
+    "name": "Três de Ouros",
+    "arcana": "menor",
+    "number": 3,
+    "suit": "ouros",
+    "keywords": [
+      "trabalho",
+      "ofício",
+      "habilidade",
+      "reconhecimento"
+    ],
+    "scene": "Um escultor trabalha num mosteiro, de pé num banco, enquanto um monge e uma figura de capa olham os planos. Compare com o Oito de Ouros: o aprendiz de lá recebeu a sua recompensa e agora trabalha de verdade.",
+    "upright": "Ofício, comércio, trabalho especializado. Em geral, porém, é vista como carta de nobreza, aristocracia, renome, glória.",
+    "reversed": "Mediocridade, no trabalho e em outras coisas; infantilidade, mesquinhez, fraqueza."
+  },
+  {
+    "code": "pe04",
+    "name": "Quatro de Ouros",
+    "arcana": "menor",
+    "number": 4,
+    "suit": "ouros",
+    "keywords": [
+      "segurança",
+      "posse",
+      "apego",
+      "controle"
+    ],
+    "scene": "Uma figura coroada, com um pentáculo sobre a coroa, aperta outro com as mãos e os braços; dois pentáculos estão sob os pés dela. Segura firme o que tem. Atrás, uma cidade.",
+    "upright": "A segurança das posses, agarrar-se ao que se tem; presente, legado, herança.",
+    "reversed": "Suspense, atraso, oposição."
+  },
+  {
+    "code": "pe05",
+    "name": "Cinco de Ouros",
+    "arcana": "menor",
+    "number": 5,
+    "suit": "ouros",
+    "keywords": [
+      "dificuldade material",
+      "privação",
+      "exclusão",
+      "ajuda por perto"
+    ],
+    "scene": "Dois mendigos passam sob uma tempestade de neve diante de uma janela iluminada, um deles de muletas.",
+    "upright": "A carta prevê, acima de tudo, problemas materiais, seja na forma da imagem, a miséria, seja de outra forma. Para alguns cartomantes, é uma carta de amor e de amantes: esposa, marido, amigo, amante; também concordância, afinidades. As duas leituras não se conciliam.",
+    "reversed": "Desordem, caos, ruína, discórdia, libertinagem."
+  },
+  {
+    "code": "pe06",
+    "name": "Seis de Ouros",
+    "arcana": "menor",
+    "number": 6,
+    "suit": "ouros",
+    "keywords": [
+      "generosidade",
+      "dar e receber",
+      "partilha",
+      "bondade"
+    ],
+    "scene": "Uma pessoa vestida de comerciante pesa moedas numa balança e as distribui aos necessitados. É uma prova do sucesso dela na vida e também da bondade do seu coração.",
+    "upright": "Presentes, dádivas, satisfação. Outra leitura diz atenção, vigilância: agora é a hora certa, a prosperidade presente.",
+    "reversed": "Desejo, cobiça, inveja, ciúme, ilusão."
+  },
+  {
+    "code": "pe07",
+    "name": "Sete de Ouros",
+    "arcana": "menor",
+    "number": 7,
+    "suit": "ouros",
+    "keywords": [
+      "paciência",
+      "colheita",
+      "avaliação",
+      "investimento"
+    ],
+    "scene": "Um jovem, apoiado na enxada, olha com atenção para sete pentáculos presos a uma moita verde à sua direita. Dir-se-ia que são os seus tesouros e que o coração dele está ali.",
+    "upright": "As leituras se contradizem muito. Em geral, é uma carta de dinheiro, negócios, trocas. Mas uma leitura dá discussão e brigas, e outra inocência, engenhosidade, purificação.",
+    "reversed": "Motivo de preocupação com dinheiro que se pense em emprestar."
+  },
+  {
+    "code": "pe08",
+    "name": "Oito de Ouros",
+    "arcana": "menor",
+    "number": 8,
+    "suit": "ouros",
+    "keywords": [
+      "dedicação",
+      "aprendizado",
+      "ofício",
+      "trabalho bem feito"
+    ],
+    "scene": "Um artesão trabalha a pedra num banco e expõe as peças prontas como troféus. Ao longe, uma cidade.",
+    "upright": "Trabalho, emprego, encomenda, habilidade no ofício e nos negócios, talvez ainda na fase de preparação.",
+    "reversed": "Ambição frustrada, vaidade, cobiça, extorsão, usura. Também pode significar ter habilidade, no sentido da mente engenhosa voltada para a astúcia e a intriga."
+  },
+  {
+    "code": "pe09",
+    "name": "Nove de Ouros",
+    "arcana": "menor",
+    "number": 9,
+    "suit": "ouros",
+    "keywords": [
+      "independência",
+      "conforto",
+      "segurança",
+      "realização"
+    ],
+    "scene": "Uma mulher, com um pássaro pousado no pulso, está no meio de muitas parreiras no jardim de uma casa senhorial. É um grande domínio, que sugere fartura em tudo. Talvez seja dela, e mostra bem-estar material.",
+    "upright": "Prudência, segurança, sucesso, realização, certeza, discernimento.",
+    "reversed": "Trapaça, engano, projeto frustrado, má-fé."
+  },
+  {
+    "code": "pe10",
+    "name": "Dez de Ouros",
+    "arcana": "menor",
+    "number": 10,
+    "suit": "ouros",
+    "keywords": [
+      "família",
+      "herança",
+      "tradição",
+      "riqueza duradoura"
+    ],
+    "scene": "Um homem e uma mulher estão sob um arco que dá entrada a uma casa e a um domínio. Uma criança os acompanha e olha curiosa para dois cães que se aproximam de um velho sentado em primeiro plano. A mão da criança está sobre um dos cães.",
+    "upright": "Ganho, riqueza; assuntos de família, arquivos, linhagem, a casa de uma família.",
+    "reversed": "Acaso, fatalidade, perda, roubo, jogos de azar. Às vezes presente, dote, pensão."
+  },
+  {
+    "code": "pe11",
+    "name": "Valete de Ouros",
+    "arcana": "menor",
+    "number": 11,
+    "suit": "ouros",
+    "keywords": [
+      "estudo",
+      "aplicação",
+      "reflexão",
+      "notícias"
+    ],
+    "scene": "Uma figura jovem olha atenta para o pentáculo que paira sobre as suas mãos erguidas. Anda devagar, sem perceber o que está em volta, num campo florido.",
+    "upright": "Aplicação, estudo, erudição, reflexão. Outra leitura diz notícias, mensagens e quem as traz. Também regra, administração.",
+    "reversed": "Esbanjamento, dissipação, liberalidade, luxo; notícias desfavoráveis."
+  },
+  {
+    "code": "pe12",
+    "name": "Cavaleiro de Ouros",
+    "arcana": "menor",
+    "number": 12,
+    "suit": "ouros",
+    "keywords": [
+      "responsabilidade",
+      "constância",
+      "trabalho",
+      "utilidade"
+    ],
+    "scene": "Ele monta um cavalo lento, resistente e pesado, e o seu próprio aspecto combina com o cavalo. Mostra o seu símbolo, o pentáculo, mas não olha para ele. Atrás, um campo arado.",
+    "upright": "Utilidade, prestatividade, interesse, responsabilidade, retidão, tudo no plano normal e exterior.",
+    "reversed": "Inércia, preguiça, um descanso desse tipo, estagnação. Também placidez, desânimo, descuido."
+  },
+  {
+    "code": "pe13",
+    "name": "Rainha de Ouros",
+    "arcana": "menor",
+    "number": 13,
+    "suit": "ouros",
+    "keywords": [
+      "generosidade",
+      "segurança",
+      "cuidado",
+      "abundância"
+    ],
+    "scene": "Ela está sentada num trono, num jardim florido, e olha para o pentáculo no colo. O rosto sugere grandeza de alma e também uma inteligência séria. Contempla o seu símbolo e talvez veja mundos nele. Um coelho aparece no canto.",
+    "upright": "Opulência, generosidade, magnificência, segurança, liberdade.",
+    "reversed": "Mal, suspeita, suspense, medo, desconfiança."
+  },
+  {
+    "code": "pe14",
+    "name": "Rei de Ouros",
+    "arcana": "menor",
+    "number": 14,
+    "suit": "ouros",
+    "keywords": [
+      "prosperidade",
+      "competência",
+      "solidez",
+      "sucesso nos negócios"
+    ],
+    "scene": "O Rei está sentado num trono enfeitado com cabeças de touro, cercado de cachos de uva, com o pentáculo no joelho. O rosto sugere coragem, mas com certa tendência à letargia. Em todo o naipe, o símbolo é um disco com o pentagrama, que representa os quatro elementos na natureza humana. Em muitos baralhos antigos, este naipe era o das moedas, o dinheiro.",
+    "upright": "Valor, inteligência que realiza, talento para os negócios e para o intelecto comum, às vezes dom para a matemática; sucesso nesses caminhos.",
+    "reversed": "Vício, fraqueza, feiura, perversidade, corrupção, perigo."
+  }
+]

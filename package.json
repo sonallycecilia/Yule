@@ -9,6 +9,7 @@
     "logs": "node scripts/yule.mjs logs",
     "test:api": "node scripts/smoke-test.mjs",
     "sabbats:seed": "node scripts/sabbats-seed.mjs",
+    "tarot:gerar": "node scripts/tarot-gerar.mjs",
     "test:telas": "npm --prefix tests run test:telas",
     "test:web": "npm --prefix tests run test:web"
   },

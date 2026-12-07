@@ -120,10 +120,8 @@ export async function alvosPequenos(raiz) {
   return raiz.evaluate((root) => {
     const seletor = 'a[href], button, input:not([type=hidden]), select, textarea, [role=button], [role=tab], [role=radio], [role=link], [role=checkbox]'
     return [...root.querySelectorAll(seletor)]
-      .filter((el) => {
-        const cs = getComputedStyle(el)
-        return cs.display !== 'none' && cs.visibility !== 'hidden'
-      })
+      // checkVisibility também descarta o que está dentro de um pai escondido (ex.: um menu fechado com hidden).
+      .filter((el) => el.checkVisibility({ visibilityProperty: true }))
       .map((el) => ({ el, r: el.getBoundingClientRect() }))
       .filter(({ r }) => r.width < 44 || r.height < 44)
       .map(({ el, r }) =>

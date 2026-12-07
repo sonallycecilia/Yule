@@ -11,6 +11,7 @@ import { useDeleteItem, useEntries, useGrimoire, useGrimoireItem, useImage, useL
 import type { ItemDetail } from '../api/types.ts'
 import { shortDate } from '../lib/format.ts'
 import { typeInfo } from '../lib/codes.ts'
+import { cardByName, cardImage, cardSlug } from '../lib/tarot.ts'
 
 /** /grimorio/:id */
 export default function Ficha() {
@@ -54,6 +55,8 @@ function FichaConteudo({ item }: { item: ItemDetail }) {
   const navigate = useNavigate()
   const info = typeInfo(item.type)
   const image = useImage(item.imageFileId)
+  // Uma ficha de Tarô com o nome de uma das 78 cartas mostra a imagem da carta quando não tem foto própria.
+  const card = item.type === 'TAROT' ? cardByName(item.name) : undefined
   const cited = useEntries({ grimoireItem: item.id, size: 20 })
   const remove = useDeleteItem()
   const [linking, setLinking] = useState(false)
@@ -70,6 +73,14 @@ function FichaConteudo({ item }: { item: ItemDetail }) {
       <div className="flex flex-wrap items-start gap-6">
         {image ? (
           <img src={image} alt={item.name} className="h-[200px] flex-[0_0_200px] rounded-md object-cover max-md:w-full max-md:flex-auto" />
+        ) : card && !item.imageFileId ? (
+          <img
+            src={cardImage(card)}
+            alt={`${card.name}, no tarô Rider-Waite-Smith`}
+            width={400}
+            height={690}
+            className="aspect-[4/7] w-[160px] flex-[0_0_160px] rounded-md object-cover max-md:mx-auto"
+          />
         ) : (
           <div
             aria-hidden="true"
@@ -87,6 +98,7 @@ function FichaConteudo({ item }: { item: ItemDetail }) {
             <Button aria-expanded={linking} onClick={() => setLinking((l) => !l)}>
               Ligar a outra ficha
             </Button>
+            {card && <Button to={`/tarot/${cardSlug(card)}`}>Ver a carta no tarô</Button>}
           </div>
         </div>
       </div>

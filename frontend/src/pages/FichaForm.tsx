@@ -9,13 +9,27 @@ import { cx } from '../components/cx.ts'
 import { useGrimoireItem, useImage, useSaveItem, useUploadFile } from '../api/queries.ts'
 import type { ItemDetail, ItemType, Property } from '../api/types.ts'
 import { GRIMOIRE_TYPES, PROPERTY_HINTS } from '../lib/codes.ts'
+import { cardBySlug, cardProperties } from '../lib/tarot.ts'
 
 const MAX_PROPERTIES = 12
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024
 
-/** /grimorio/nova (aceita ?tipo=cristais para já vir com o tipo escolhido) */
+/**
+ * /grimorio/nova (aceita ?tipo=cristais para já vir com o tipo escolhido).
+ * Com ?carta=o-louco (vindo de /tarot/:carta), a ficha já vem como Tarô, com o nome, as palavras-chave e as propriedades da carta.
+ */
 export function NovaFicha() {
   const [params] = useSearchParams()
+  const card = cardBySlug(params.get('carta') ?? '')
+  if (card) {
+    return (
+      <FichaForm
+        initialType="TAROT"
+        draft={{ name: card.name, summary: card.keywords.join(', '), properties: cardProperties(card) }}
+        cancelTo={`/tarot/${params.get('carta')}`}
+      />
+    )
+  }
   const type = GRIMOIRE_TYPES.find((t) => t.slug === params.get('tipo'))?.type ?? 'CRISTAL'
   return <FichaForm initialType={type} />
 }
@@ -29,23 +43,32 @@ export function EditarFicha() {
   return <FichaForm key={item.data.id} item={item.data} initialType={item.data.type} />
 }
 
-function FichaForm({ item, initialType }: { item?: ItemDetail; initialType: ItemType }) {
+interface FormProps {
+  item?: ItemDetail
+  initialType: ItemType
+  /** Valores iniciais de uma ficha nova (ex.: a partir de uma carta do tarô). */
+  draft?: { name: string; summary: string; properties: Property[] }
+  /** Para onde “Cancelar” leva numa ficha nova. Padrão: /grimorio. */
+  cancelTo?: string
+}
+
+function FichaForm({ item, initialType, draft, cancelTo = '/grimorio' }: FormProps) {
   const navigate = useNavigate()
   const save = useSaveItem()
   const upload = useUploadFile()
 
   const [type, setType] = useState<ItemType>(initialType)
-  const [name, setName] = useState(item?.name ?? '')
-  const [summary, setSummary] = useState(item?.summary ?? '')
+  const [name, setName] = useState(item?.name ?? draft?.name ?? '')
+  const [summary, setSummary] = useState(item?.summary ?? draft?.summary ?? '')
   const [notes, setNotes] = useState(item?.notes ?? '')
   const [properties, setProperties] = useState<Property[]>(
-    item?.properties ?? PROPERTY_HINTS[initialType].map((label) => ({ label, value: '' })),
+    item?.properties ?? draft?.properties ?? PROPERTY_HINTS[initialType].map((label) => ({ label, value: '' })),
   )
   const [imageFileId, setImageFileId] = useState<string | null>(item?.imageFileId ?? null)
   const [imageError, setImageError] = useState<string | null>(null)
   const preview = useImage(imageFileId)
 
-  const back = item ? `/grimorio/${item.id}` : '/grimorio'
+  const back = item ? `/grimorio/${item.id}` : cancelTo
   const canSave = name.trim() !== '' && !save.isPending && !upload.isPending
 
   function changeType(t: ItemType) {

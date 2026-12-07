@@ -94,6 +94,16 @@ O backend calcula a Lua com `backend/libs/lunar`, usando as fórmulas de Jean Me
 - **Ao salvar uma entrada**, o diary-service grava `moon_phase`, `moon_sign` e `moon_illumination` calculados a partir de `entry_date`. O cliente nunca envia esses campos.
 - **A Roda do Ano segue o hemisfério sul por padrão.** Os sabbats solares (solstícios e equinócios) são calculados ano a ano pela posição do Sol. Os outros têm data fixa. As regras ficam na tabela `calendar.sabbats`. No front, a escolha de hemisfério fica no `localStorage` (chave `yule.hemisferio`, hook `useHemisphere` em `src/lib/hemisphere.ts`), vale para a Roda do Ano, o Céu do mês e a aba Calendário, e é sincronizada entre abas pelo evento `storage`.
 
+## Tarô
+
+As 78 cartas são conteúdo fixo, igual para todo mundo, então ficam no front e não no banco: o app mostra tudo sem rede e não há rota nova na API.
+
+- **Texto:** `docs/conteudo/tarot.md` é a fonte. `npm run tarot:gerar` (`scripts/tarot-gerar.mjs`) confere o formato e as imagens e reescreve `frontend/src/data/tarot.json`. `--check` só valida e falha se o JSON estiver desatualizado. Nunca edite o JSON à mão.
+- **Imagens:** `frontend/public/img/tarot/<código>.webp` (400px, cerca de 70 KB cada). Não ficam em `public/tarot/` porque o nginx do `web` redirecionaria a rota `/tarot` para a pasta.
+- **Código:** `src/lib/tarot.ts` (tipos, naipes com elemento e temas, filtros, endereço da carta, propriedades para a ficha), `src/pages/Tarot.tsx` (`TarotLista` e `TarotCarta`) e `NaipeIcon` em `components/icons.tsx`. A lista segue `docs/telas/tarot-{site,app}.html`: seções por Arcanos Maiores e por naipe, e o menu "Naipes" (aberto de saída quando a página abre num naipe, `?grupo=copas`).
+- **Ligação com o grimório:** pelo nome. A ficha do tipo `TAROT` com o nome de uma carta (sem diferença de acento ou maiúscula) é "a ficha da carta": a página da carta mostra "Abrir minha ficha", e a ficha sem foto mostra a imagem da carta.
+- **Origem e licença:** imagens do baralho Rider-Waite-Smith de 1909 (arte de Pamela Colman Smith), das digitalizações em domínio público do Wikimedia Commons; textos traduzidos e adaptados de *The Pictorial Key to the Tarot* (1910), de A. E. Waite, também em domínio público. O crédito aparece no pé das duas páginas.
+
 ## Docker
 
 | Container | Imagem | Observação |

@@ -183,6 +183,9 @@ POST   /files                         GET /files/{id}
 - [x] Upload de imagens (`/files`)
 - [x] Front: lista com filtro e busca, ficha
 - [x] Front: criar/editar/apagar ficha, enviar foto, ligar e desligar fichas
+- [x] Tarô: as 78 cartas do Rider-Waite-Smith (imagens de 1909 e textos de Waite, de 1910, em domínio público) em `/tarot` (filtro por Arcanos Maiores e naipe, busca por nome e palavra-chave) e `/tarot/:carta` (imagem, palavras-chave, "Na imagem", "Significado", "Invertida", cartas vizinhas). Fonte do texto em `docs/conteudo/tarot.md`, gerada para `frontend/src/data/tarot.json` por `npm run tarot:gerar`; imagens em `frontend/public/img/tarot/`. "Criar ficha da carta" abre `/grimorio/nova?tipo=taro&carta=` já preenchida, e a ficha de Tarô sem foto mostra a imagem da carta. Testes em `tests/telas/tarot.spec.mjs`
+- [x] Tarô: tela de referência (`docs/telas/tarot-site.html` e `tarot-app.html`, temas Noite e Dia): lista dividida em Arcanos Maiores e Arcanos Menores (um bloco por naipe, com o elemento), e o menu expansível "Naipes" com os quatro naipes (no site, aninhado na lateral; no app, um chip que abre os naipes em 2×2). A página real segue a tela; os testes de lista em `tests/telas/tarot.spec.mjs` rodam contra as duas
+- [ ] Tarô: registrar tiragens (cartas tiradas, posição, invertida ou não) ligadas ao diário
 
 ### Fase 3 — Calendário e rituais
 - [x] Tabelas `sabbats` (seed da Roda do Ano, sul e norte) e `rituals`
@@ -226,12 +229,12 @@ Ver o [README](../README.md) da raiz. Resumo: `docker compose up -d --build` e a
   - `hoje-site.html`, `grimorio-site.html` (site, menu de cima com aba Tarô e botão de tema após "Nova entrada")
   - `hoje-app.html`, `nova-entrada-app.html` (app, menu de baixo com 5 abas: Hoje, Diário, Grimório, Tarô, Sabbaths)
   - `calendario-site.html`, `calendario-app.html` (aba Calendário em dezembro de 2026, hoje = 5; app já com as 6 abas, incluindo Calendário): grade do mês com fases, sabbats, transições do céu, rituais, fichas e **entradas do diário** (no app, anel em `luar`; no site, o título com o ícone de livro; no `aria-label`, "Entrada do diário: título"), e o painel do dia com o céu, "Do diário" (entradas com hora e humor, link "Escrever sobre este dia"), "Do grimório" e o formulário de colocar ficha. No site, o painel tem duas colunas: o dia (céu e diário) e o grimório (lista e formulário). A página real já segue esta tela; em `tests/telas/calendario.spec.mjs`, os testes que usam os dados fixos da tela rodam só nela, e a página real tem testes próprios para as entradas
+  - `tarot-site.html`, `tarot-app.html` (aba Tarô): busca, grupos (Todas, Arcanos Maiores e o botão "Naipes", que abre e fecha o menu com Paus, Copas, Espadas e Ouros) e as 78 cartas divididas em Arcanos Maiores e nos quatro naipes. As imagens vêm de `frontend/public/img/tarot/`, então abra o arquivo de dentro do repositório
 - **Tokens no código (já aplicados):**
   - `frontend/src/styles/tokens.css` → importado no `main.tsx`
   - `frontend/tailwind.tokens.js` → `tailwind.config.js` com `theme: { extend: yule }`
   - fontes no `<head>` de `frontend/index.html`
 - **Feito:** tema claro "Dia", com o botão no cabeçalho, no login e no topo da tela Hoje (celular). A escolha fica salva no aparelho.
-- **Ainda não feito:** tela de Tarô.
 
 ### Tasks de front (Fase 1)
 - [x] Tokens e fontes no `frontend`
