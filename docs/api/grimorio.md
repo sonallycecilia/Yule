@@ -2,7 +2,7 @@
 
 Base: `http://localhost:8080/api`. Todas as rotas precisam de login. Código: `backend/services/grimoire-service`. Tabelas: schema `grimoire` ([dados.md](../dados.md#schema-grimoire-grimoire-service)).
 
-Tipos de ficha (`type`): `CRISTAL`, `ERVA`, `TAROT`, `DEIDADE`, `RITUAL`, `CORRESPONDENCIA`. O nome para exibir vem em `typeName` ("Cristal", "Tarô", "Correspondência"…).
+Tipos de ficha (`type`): `CRISTAL`, `ERVA`, `TAROT`, `DEIDADE`, `RITUAL`, `CORRESPONDENCIA`, `CROCHE`. O nome para exibir vem em `typeName` ("Cristal", "Tarô", "Correspondência"…).
 
 ## Ficha completa (`ItemDetail`)
 

@@ -14,6 +14,9 @@ import org.springframework.security.oauth2.jwt.JwtValidators
 import org.springframework.security.oauth2.jwt.NimbusJwtDecoder
 import org.springframework.security.web.AuthenticationEntryPoint
 import org.springframework.security.web.SecurityFilterChain
+import org.springframework.web.cors.CorsConfiguration
+import org.springframework.web.cors.CorsConfigurationSource
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource
 import tools.jackson.databind.json.JsonMapper
 import javax.crypto.SecretKey
 import javax.crypto.spec.SecretKeySpec
@@ -31,6 +34,9 @@ class SecurityConfig(
     @Value("\${yule.jwt.secret}") private val secret: String,
     @Value("\${yule.security.public-paths:}") private val publicPaths: List<String>,
     @Value("\${yule.security.protected-paths:}") private val protectedPaths: List<String>,
+    // Origens de outro domínio que podem chamar a API pelo navegador (ex.: o site no GitHub Pages).
+    // Vazio = só a mesma origem (o site servido pelo próprio gateway), que é o padrão local.
+    @Value("\${yule.cors.allowed-origins:\${CORS_ALLOWED_ORIGINS:}}") private val corsOrigins: List<String>,
 ) {
     init {
         require(secret.toByteArray().size >= 32) { "yule.jwt.secret precisa ter pelo menos 32 bytes" }
@@ -59,6 +65,7 @@ class SecurityConfig(
         val open = DOCS_AND_HEALTH + publicPaths.filter { it.isNotBlank() }
         val closed = protectedPaths.filter { it.isNotBlank() }
         http
+            .cors { it.configurationSource(corsSource()) }
             .csrf { it.disable() }
             .sessionManagement { it.sessionCreationPolicy(SessionCreationPolicy.STATELESS) }
             .authorizeHttpRequests {
@@ -73,6 +80,28 @@ class SecurityConfig(
             }
             .exceptionHandling { it.authenticationEntryPoint(unauthorized) }
         return http.build()
+    }
+
+    /**
+     * CORS só para as origens listadas. A sessão vai no cabeçalho Authorization (não em cookie),
+     * então não há `allowCredentials`. Sem origens configuradas, nenhuma origem externa é aceita.
+     */
+    private fun corsSource(): CorsConfigurationSource {
+        val origins = corsOrigins.map { it.trim().removeSuffix("/") }.filter { it.isNotBlank() }
+        val source = UrlBasedCorsConfigurationSource()
+        if (origins.isNotEmpty()) {
+            source.registerCorsConfiguration(
+                "/**",
+                CorsConfiguration().apply {
+                    allowedOrigins = origins
+                    allowedMethods = listOf("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
+                    allowedHeaders = listOf("Authorization", "Content-Type", "Accept", "Accept-Language")
+                    exposedHeaders = listOf("Location")
+                    maxAge = 3600
+                },
+            )
+        }
+        return source
     }
 
     /** 401 no mesmo formato (Problem Details, RFC 9457) dos outros erros da API. */

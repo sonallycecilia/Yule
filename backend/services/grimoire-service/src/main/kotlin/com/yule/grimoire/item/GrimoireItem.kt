@@ -18,7 +18,7 @@ import java.time.Instant
 import java.util.UUID
 
 enum class ItemType(val label: String) {
-    CRISTAL("Cristal"), ERVA("Erva"), TAROT("Tarô"), DEIDADE("Deidade"), RITUAL("Ritual"), CORRESPONDENCIA("Correspondência")
+    CRISTAL("Cristal"), ERVA("Erva"), TAROT("Tarô"), DEIDADE("Deidade"), RITUAL("Ritual"), CORRESPONDENCIA("Correspondência"), CROCHE("Crochê")
 }
 
 /** Um card de propriedade da ficha: rótulo + valor ("Elemento" → "Ar"). */

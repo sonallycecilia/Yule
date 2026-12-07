@@ -107,7 +107,7 @@ erDiagram
     items {
         uuid id PK
         uuid user_id
-        varchar type "CRISTAL | ERVA | TAROT | DEIDADE | RITUAL | CORRESPONDENCIA"
+        varchar type "CRISTAL | ERVA | TAROT | DEIDADE | RITUAL | CORRESPONDENCIA | CROCHE"
         varchar name
         varchar summary "uma linha"
         text notes "anotações livres"

@@ -102,7 +102,7 @@ export interface TagCount {
 
 // ——— grimoire-service ———
 
-export type ItemType = 'CRISTAL' | 'ERVA' | 'TAROT' | 'DEIDADE' | 'RITUAL' | 'CORRESPONDENCIA'
+export type ItemType = 'CRISTAL' | 'ERVA' | 'TAROT' | 'DEIDADE' | 'RITUAL' | 'CORRESPONDENCIA' | 'CROCHE'
 
 export interface Property {
   label: string

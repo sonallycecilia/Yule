@@ -26,6 +26,8 @@
 
 Tudo roda em containers definidos no [docker-compose.yml](../docker-compose.yml). Só o gateway expõe porta para fora (8080). O Postgres também fica acessível em `127.0.0.1:5433`, mas só para ferramentas locais.
 
+Em produção o desenho muda um pouco (ver [deploy.md](deploy.md)): o site vai para o **GitHub Pages** e a API roda numa VM com `docker-compose.prod.yml`, onde um **Caddy** faz o HTTPS na frente do gateway e é o único com portas públicas (80/443). Como site e API ficam em domínios diferentes, os serviços liberam CORS só para as origens de `CORS_ALLOWED_ORIGINS` (configurado em `libs/common`, `SecurityConfig`). Lá o Swagger fica desligado e o gateway limita as tentativas de login e cadastro por IP (429).
+
 ## Pastas
 
 | Pasta | O que é |

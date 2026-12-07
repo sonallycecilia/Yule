@@ -20,7 +20,8 @@ const queryClient = new QueryClient({
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter>
+    {/* basename: no GitHub Pages o site vive em /Yule/ (vite.config.ts → base). */}
+    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
       <QueryClientProvider client={queryClient}>
         <AuthProvider>
           <App />

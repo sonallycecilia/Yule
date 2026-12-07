@@ -3,7 +3,8 @@ import type { Problem, TokenResponse } from './types.ts'
 /**
  * Endereço da API. No site (e no `npm run dev`, via proxy do Vite) é o mesmo servidor: `/api`.
  * No app Android, defina VITE_API_URL no build (ex.: `http://192.168.0.10:8080`), porque lá
- * `localhost` é o próprio celular.
+ * `localhost` é o próprio celular. No GitHub Pages o site e a API ficam em servidores diferentes,
+ * então o workflow de deploy passa VITE_API_URL com o endereço HTTPS da VM (ex.: `https://api.exemplo.com`).
  */
 export const API_BASE = `${import.meta.env.VITE_API_URL ?? ''}/api`
 

@@ -30,6 +30,7 @@ export const GRIMOIRE_TYPES: { type: ItemType; slug: string; label: string; sing
   { type: 'DEIDADE', slug: 'deidades', label: 'Deidades', singular: 'Deidade' },
   { type: 'RITUAL', slug: 'rituais', label: 'Rituais', singular: 'Ritual' },
   { type: 'CORRESPONDENCIA', slug: 'correspondencias', label: 'Correspondências', singular: 'Correspondência' },
+  { type: 'CROCHE', slug: 'croche', label: 'Crochê', singular: 'Crochê' },
 ]
 
 export const typeInfo = (type: ItemType) => GRIMOIRE_TYPES.find((t) => t.type === type)!
@@ -42,4 +43,5 @@ export const PROPERTY_HINTS: Record<ItemType, string[]> = {
   DEIDADE: ['Panteão', 'Domínio', 'Oferendas', 'Dia'],
   RITUAL: ['Fase', 'Duração', 'Intenção'],
   CORRESPONDENCIA: ['Cor', 'Elemento', 'Dia'],
+  CROCHE: ['Linha', 'Agulha', 'Pontos', 'Intenção'],
 }

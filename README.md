@@ -10,7 +10,7 @@ Diário lunar e grimório pessoal. Você registra o dia sob a Lua, guarda conhec
 - **Grimório:** fichas de cristais, ervas, tarô, deidades, rituais e correspondências, com foto, propriedades e anotações; busca; ligar fichas entre si; ver em quais entradas a ficha foi citada.
 - **Temas:** Noite (escuro, padrão) e Dia (claro). A escolha fica salva no aparelho.
 
-Ainda não feito: telas de **Calendário** e **Tarô**, app Android gerado (`mobile/android`) e configuração de produção (HTTPS, deploy).
+Ainda não feito: telas de **Calendário** e **Tarô**, app Android gerado (`mobile/android`). O deploy (site no GitHub Pages, API numa VM com HTTPS) está descrito em [docs/deploy.md](docs/deploy.md).
 
 ## Estrutura
 

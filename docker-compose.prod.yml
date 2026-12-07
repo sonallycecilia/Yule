@@ -1,0 +1,51 @@
+# Yule em produção, na VM: a API atrás de HTTPS. O site fica no GitHub Pages.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+#
+# Precisa de um .env na VM (modelo em .env.example) com, no mínimo: API_DOMAIN, CORS_ALLOWED_ORIGINS,
+# JWT_SECRET e as senhas do banco. As portas 80 e 443 da VM precisam estar abertas, e API_DOMAIN
+# precisa apontar (DNS) para o IP da VM: o Caddy pede o certificado ao Let's Encrypt sozinho.
+
+# Swagger desligado nos serviços: em produção ninguém precisa do mapa da API
+# (o Caddyfile também bloqueia /api/docs, como segunda barreira).
+x-sem-docs: &sem-docs
+  SPRINGDOC_API_DOCS_ENABLED: "false"
+  SPRINGDOC_SWAGGER_UI_ENABLED: "false"
+
+services:
+  auth-service:     { environment: *sem-docs }
+  diary-service:    { environment: *sem-docs }
+  grimoire-service: { environment: *sem-docs }
+  calendar-service: { environment: *sem-docs }
+
+  # O gateway deixa de ser público: só o Caddy fala com ele, pela rede interna.
+  gateway:
+    ports: !reset []
+    environment:
+      # Login e cadastro: 5 por minuto por IP, com folga de 5 seguidas. Depois disso, 429.
+      AUTH_RATE_LIMIT: 5r/m
+      AUTH_RATE_BURST: "5"
+
+  # Nada de chamar o Postgres de fora da VM (ele já escuta só em 127.0.0.1, isso garante).
+  postgres:
+    ports: !reset []
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      API_DOMAIN: "${API_DOMAIN:?Defina API_DOMAIN no .env, por exemplo api.seudominio.com}"
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./backend/gateway/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data       # certificados (não apague, ou o Let's Encrypt limita novos pedidos)
+      - caddy_config:/config
+    depends_on: [gateway]
+    networks: [backend]
+
+volumes:
+  caddy_data:
+  caddy_config:

@@ -44,7 +44,7 @@ Rota pública. Responde **201** com um `TokenResponse`, ou seja, a pessoa já en
 | `password` | 8 a 72 caracteres |
 | `displayName` | obrigatório, até 80 caracteres |
 
-Erros: **400** (campos), **409** `"Já existe uma conta com este e-mail."`
+Erros: **400** (campos), **409** `"Já existe uma conta com este e-mail."`, **429** (ver login)
 
 ## `POST /auth/login`: entrar
 Rota pública. Responde **200** com um `TokenResponse`.
@@ -52,6 +52,14 @@ Rota pública. Responde **200** com um `TokenResponse`.
 { "email": "voce@exemplo.com", "password": "minha-senha-longa" }
 ```
 Erros: **401** `"E-mail ou senha incorretos."`. A mensagem é a mesma nos dois casos, para não revelar quais e-mails têm conta.
+
+Erro **429** quando o mesmo IP tenta demais (limite do gateway; em produção, 5 por minuto com folga de 5 seguidas):
+
+```json
+{ "title": "Muitas tentativas", "status": 429, "detail": "Foram muitas tentativas seguidas. Espere um minuto e tente de novo." }
+```
+
+A resposta traz `Retry-After: 60`.
 
 ## `POST /auth/refresh`: renovar tokens
 Rota pública. Responde **200** com um `TokenResponse` novo. O refresh token enviado deixa de valer (rotação).

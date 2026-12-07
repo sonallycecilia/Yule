@@ -1,0 +1,17 @@
+# HTTPS da API na VM (docker-compose.prod.yml). O Caddy obtém e renova o certificado sozinho
+# e repassa tudo para o gateway nginx, que continua roteando /api/... para os serviços.
+# Por padrão o Caddy descarta o X-Forwarded-For vindo do cliente e põe o IP real: é ele que o
+# gateway usa para limitar as tentativas de login.
+{$API_DOMAIN} {
+	encode gzip
+
+	# Swagger fechado em produção (os serviços também o desligam).
+	handle /api/docs* {
+		header Content-Type application/problem+json
+		respond `{"title":"Não encontrado","status":404,"detail":"Rota inexistente na API."}` 404
+	}
+
+	handle {
+		reverse_proxy gateway:80
+	}
+}

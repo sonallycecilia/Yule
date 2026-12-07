@@ -208,8 +208,9 @@ POST   /files                         GET /files/{id}
 - [x] Capacitor configurado em `mobile/`
 - [ ] `npx cap add android` e gerar APK
 - [x] Dockerfiles (backend e frontend) + Compose
-- [ ] Compose de produção: HTTPS no gateway, segredos fortes no `.env`, sem porta do Postgres exposta
-- [ ] Deploy no servidor
+- [x] Compose de produção (`docker-compose.prod.yml`): HTTPS com Caddy na frente do gateway, segredos no `.env`, sem porta do gateway nem do Postgres exposta; CORS por `CORS_ALLOWED_ORIGINS`; Swagger fechado; limite de tentativas em login/cadastro (429)
+- [x] Workflow do GitHub Pages para o site (`.github/workflows/pages.yml`), passo a passo em `docs/deploy.md`
+- [ ] Deploy no servidor (VM) e primeira publicação no Pages
 - [ ] Backup diário com `pg_dump` + cron
 - [ ] Imagens com link assinado (para usar em `<img>` sem cabeçalho de token)
 - [ ] Extras: notificações de lua cheia/nova, tiragem de tarô no diário, estatísticas de humor por fase, exportar livreto em PDF
