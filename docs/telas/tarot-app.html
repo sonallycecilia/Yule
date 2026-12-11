@@ -41,6 +41,10 @@ ul{list-style:none;margin:0;padding:0}
 .naipe{min-height:56px;display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:12px;background:var(--noite-elevada);font-size:14px;line-height:20px}
 .naipe[aria-current="page"]{background:var(--ametista-suave)}
 .grade{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.guias{display:flex;gap:24px;margin:0;border-bottom:1px solid var(--linha)}
+.guia{margin-bottom:-1px;min-height:44px;display:flex;align-items:center;padding:0 4px;border-bottom:2px solid transparent;font-size:14px;line-height:20px;color:var(--nevoa)}
+.guia:hover{color:var(--luar)}
+.guia[aria-current="page"]{border-bottom-color:var(--ametista);color:var(--luar);font-weight:600}
 </style>
 </head>
 <body>
@@ -50,6 +54,7 @@ ul{list-style:none;margin:0;padding:0}
 <div style="flex:1 1 auto;overflow-y:auto;padding:16px 16px 160px;display:flex;flex-direction:column;gap:16px">
 <div style="display:flex;flex-direction:column;gap:8px">
 <h1 class="titulo" style="margin:8px 0 0">Tarô</h1>
+<nav data-testid="tarot-guias" aria-label="Seções do tarô"><ul class="guias"><li><a href="#" class="guia" aria-current="page">Cartas</a></li><li><a href="#" class="guia">Tiragens</a></li></ul></nav>
 <p class="corpo-pequeno" style="margin:0;color:var(--nevoa)">As 78 cartas do Rider-Waite-Smith: a imagem, o significado e a carta invertida.</p>
 </div>
 <label for="busca-tarot" class="so-leitor">Buscar carta</label>

@@ -6,6 +6,7 @@ import Card from '../components/Card.tsx'
 import EmptyState from '../components/EmptyState.tsx'
 import Input from '../components/Input.tsx'
 import Tag from '../components/Tag.tsx'
+import TarotGuias from '../components/TarotGuias.tsx'
 import { NaipeIcon } from '../components/icons.tsx'
 import { cx } from '../components/cx.ts'
 import { useGrimoire } from '../api/queries.ts'
@@ -73,9 +74,11 @@ export function TarotLista() {
 
   return (
     <div data-testid="pagina-tarot" className="mx-auto flex max-w-[1120px] flex-col gap-4 px-4 pt-6 md:flex-row md:flex-wrap md:items-start md:gap-8 md:p-8">
-      <div className="flex flex-col gap-2 md:hidden">
-        <h1 className="font-serif text-titulo">Tarô</h1>
-        <p className="text-corpo-pequeno text-nevoa">As 78 cartas do Rider-Waite-Smith: a imagem, o significado e a carta invertida.</p>
+      <div className="flex flex-col gap-2 md:basis-full">
+        <h1 className="font-serif text-titulo md:hidden">Tarô</h1>
+        <p className="rotulo hidden md:block">Tarô</p>
+        <TarotGuias />
+        <p className="text-corpo-pequeno text-nevoa md:hidden">As 78 cartas do Rider-Waite-Smith: a imagem, o significado e a carta invertida.</p>
       </div>
 
       <aside className="flex min-w-0 flex-col gap-4 md:flex-[1_1_220px]">
@@ -147,11 +150,11 @@ export function TarotLista() {
             })}
           </ul>
         </nav>
+
       </aside>
 
       <main className="flex min-w-0 flex-col gap-8 max-md:mt-2 md:flex-[999_1_560px]">
         <div className="hidden flex-col gap-2 md:flex">
-          <p className="rotulo">Tarô</p>
           <h1 className="font-serif text-display">{grupo?.label ?? 'As 78 cartas'}</h1>
           <p className="max-w-[60ch] text-nevoa">
             O baralho Rider-Waite-Smith, carta por carta: o que se vê na imagem, o significado e o que muda quando ela sai invertida.

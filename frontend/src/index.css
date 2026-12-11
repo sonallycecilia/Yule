@@ -8,3 +8,17 @@
     @apply text-rotulo uppercase tracking-[0.08em] text-nevoa;
   }
 }
+
+/* Tiragens: o monte embaralhando (as duas cartas de cima se abrem e voltam) e as cartas caindo na mesa. */
+@keyframes embaralhar-esq {
+  0%, 100% { transform: none; }
+  50% { transform: translateX(-45%) rotate(-10deg); }
+}
+@keyframes embaralhar-dir {
+  0%, 100% { transform: none; }
+  50% { transform: translateX(45%) rotate(10deg); }
+}
+@keyframes dar-carta {
+  from { opacity: 0; transform: translateY(-12px) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}

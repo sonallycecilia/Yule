@@ -39,6 +39,10 @@ ul{list-style:none;margin:0;padding:0}
 .grupo[aria-current="page"]{background:var(--ametista-suave);color:var(--luar);font-weight:600}
 .naipe{min-height:44px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:6px;font-size:14px;line-height:20px}
 .naipe[aria-current="page"]{background:var(--ametista-suave);color:var(--luar);font-weight:600}
+.guias{display:flex;gap:24px;margin:0;border-bottom:1px solid var(--linha)}
+.guia{margin-bottom:-1px;min-height:44px;display:flex;align-items:center;padding:0 4px;border-bottom:2px solid transparent;font-size:14px;line-height:20px;color:var(--nevoa)}
+.guia:hover{color:var(--luar)}
+.guia[aria-current="page"]{border-bottom-color:var(--ametista);color:var(--luar);font-weight:600}
 </style>
 </head>
 <body>
@@ -64,6 +68,11 @@ ul{list-style:none;margin:0;padding:0}
 <!-- Na página real, o "Céu do mês" fica numa barra lateral à esquerda (SkySidebar); aqui aparece só o conteúdo da aba. -->
 <div style="max-width:1120px;margin:0 auto;padding:32px 32px 64px;display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
 
+<div style="flex:1 1 100%;display:flex;flex-direction:column;gap:8px">
+<p class="rotulo" style="margin:0">Tarô</p>
+<nav data-testid="tarot-guias" aria-label="Seções do tarô"><ul class="guias"><li><a href="#" class="guia" aria-current="page">Cartas</a></li><li><a href="#" class="guia">Tiragens</a></li></ul></nav>
+</div>
+
 <aside style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:16px">
 <label for="busca-tarot" class="so-leitor">Buscar carta</label>
 <input id="busca-tarot" type="search" class="busca" placeholder="Buscar por nome ou palavra-chave">
@@ -87,7 +96,6 @@ ul{list-style:none;margin:0;padding:0}
 
 <main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:32px">
 <div style="display:flex;flex-direction:column;gap:8px">
-<p class="rotulo" style="margin:0">Tarô</p>
 <h1 class="display" style="margin:0">As 78 cartas</h1>
 <p style="margin:0;max-width:60ch;color:var(--nevoa)">O baralho Rider-Waite-Smith, carta por carta: o que se vê na imagem, o significado e o que muda quando ela sai invertida.</p>
 </div>

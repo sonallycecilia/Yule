@@ -10,6 +10,7 @@ import Ficha from './pages/Ficha.tsx'
 import { EditarFicha, NovaFicha } from './pages/FichaForm.tsx'
 import { NaoEncontrado } from './pages/EmBreve.tsx'
 import { TarotCarta, TarotLista } from './pages/Tarot.tsx'
+import { TarotTiragens } from './pages/Tiragens.tsx'
 import { Calendario } from './pages/Calendario.tsx'
 import { CalendarioMes } from './pages/CalendarioMes.tsx'
 
@@ -34,6 +35,7 @@ export default function App() {
         <Route path="grimorio/:id" element={<Ficha />} />
         <Route path="grimorio/:id/editar" element={<EditarFicha />} />
         <Route path="tarot" element={<TarotLista />} />
+        <Route path="tarot/tiragens" element={<TarotTiragens />} />
         <Route path="tarot/:carta" element={<TarotCarta />} />
         <Route path="sabbats" element={<Calendario />} />
         <Route path="calendario" element={<CalendarioMes />} />

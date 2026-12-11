@@ -1,0 +1,172 @@
+// Critérios de aceite da página de tiragens (/tarot/tiragens) e das guias Cartas/Tiragens da aba Tarô.
+// Ainda não há tela de referência para as tiragens, então tudo roda só na página real (projetos web-site e web-app).
+import { test as base, expect } from '@playwright/test'
+import { TEMAS, cores, aplicarTema, coresForaDosTokens, textosSemContraste, alvosPequenos, acoesOuro } from '../lib/design.mjs'
+import { abrirLogado } from '../lib/sessao.mjs'
+
+const test = base.extend({ formato: ['site', { option: true }] })
+
+const TIRAGENS = ['carta-do-dia', 'tres-cartas', 'lua-nova', 'lua-cheia', 'cruz-celta']
+
+test.beforeEach(({ formato }) => {
+  test.skip(formato !== 'web', 'as tiragens ainda não têm tela de referência')
+})
+
+test('as guias Cartas e Tiragens, abaixo de Tarô, levam de uma página à outra', async ({ page, baseURL }) => {
+  await abrirLogado(page, baseURL, '/tarot')
+  const guias = page.getByTestId('tarot-guias')
+  await expect(guias.getByRole('link')).toHaveText(['Cartas', 'Tiragens'])
+  await expect(guias.getByRole('link', { name: 'Cartas' })).toHaveAttribute('aria-current', 'page')
+
+  await guias.getByRole('link', { name: 'Tiragens' }).click()
+  await expect(page).toHaveURL(/\/tarot\/tiragens$/)
+  await expect(page.getByTestId('pagina-tiragens')).toBeVisible()
+  await expect(guias.getByRole('link', { name: 'Tiragens' })).toHaveAttribute('aria-current', 'page')
+  await expect(guias.getByRole('link', { name: 'Cartas' })).not.toHaveAttribute('aria-current', 'page')
+  // a aba Tarô da navegação principal continua marcada
+  await expect(page.getByRole('navigation', { name: 'Principal' }).getByRole('link', { name: 'Tarô' })).toHaveAttribute('aria-current', 'page')
+
+  await guias.getByRole('link', { name: 'Cartas' }).click()
+  await expect(page).toHaveURL(/\/tarot$/)
+  await expect(page.getByTestId('pagina-tarot')).toBeVisible()
+})
+
+test('as tiragens ficam no menu lateral, e o centro mostra a escolhida com o baralho e a mesa', async ({ page, baseURL }) => {
+  await abrirLogado(page, baseURL, '/tarot/tiragens')
+  const menu = page.getByTestId('tiragens-menu')
+  const links = menu.getByRole('link')
+  await expect(links).toHaveCount(TIRAGENS.length)
+  expect(await links.evaluateAll((els) => els.map((a) => new URL(a.href).searchParams.get('tiragem')))).toEqual(TIRAGENS)
+
+  // sem escolha, abre a Carta do dia
+  const centro = page.getByTestId('tiragem')
+  await expect(centro).toHaveAttribute('data-tiragem', 'carta-do-dia')
+  await expect(menu.getByRole('link', { name: /Carta do dia/ })).toHaveAttribute('aria-current', 'page')
+  await expect(page.getByRole('heading', { name: 'Carta do dia', level: 1 })).toBeVisible()
+  await expect(page.getByTestId('baralho')).toBeVisible()
+  await expect(page.getByTestId('baralho')).toContainText('78 cartas no monte')
+  await expect(page.getByTestId('tiragem-mesa').getByTestId('lugar')).toHaveCount(1)
+
+  await menu.getByRole('link', { name: /Cruz Celta/ }).click()
+  await expect(page).toHaveURL(/tiragem=cruz-celta/)
+  await expect(centro).toHaveAttribute('data-tiragem', 'cruz-celta')
+  await expect(menu.getByRole('link', { name: /Cruz Celta/ })).toHaveAttribute('aria-current', 'page')
+  await expect(page.getByRole('heading', { name: 'Cruz Celta', level: 1 })).toBeVisible()
+  await expect(centro).toContainText('10 cartas')
+  await expect(page.getByTestId('tiragem-mesa').getByTestId('lugar')).toHaveCount(10)
+  await expect(page.getByRole('list', { name: 'Posições' }).getByRole('listitem')).toHaveCount(10)
+
+  // um endereço com tiragem desconhecida cai na primeira
+  await page.goto(baseURL + '/tarot/tiragens?tiragem=nao-existe')
+  await expect(centro).toHaveAttribute('data-tiragem', 'carta-do-dia')
+})
+
+const mesa = (page) => page.getByTestId('tiragem-mesa')
+const cartasNaMesa = (page) => mesa(page).getByTestId('carta-na-mesa')
+const aviso = (page) => page.getByTestId('tiragem-aviso')
+
+/** Embaralha e tira as cartas da tiragem aberta. */
+async function embaralharETirar(page, n) {
+  await page.getByRole('button', { name: 'Embaralhar', exact: true }).click()
+  await expect(aviso(page)).toContainText('Monte embaralhado')
+  await page.getByRole('button', { name: n === 1 ? 'Tirar a carta' : `Tirar ${n} cartas` }).click()
+  await expect(cartasNaMesa(page)).toHaveCount(n)
+}
+
+test('embaralha, tira as cartas viradas para baixo e vira uma a uma; a mesa sobrevive a recarregar a página', async ({ page, baseURL }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await abrirLogado(page, baseURL, '/tarot/tiragens?tiragem=cruz-celta')
+  // antes de embaralhar não dá para tirar
+  await expect(page.getByRole('button', { name: /^Tirar/ })).toHaveCount(0)
+  await expect(page.getByRole('switch', { name: 'Cartas invertidas' })).toHaveAttribute('aria-checked', 'true')
+
+  await embaralharETirar(page, 10)
+  await expect(page.getByTestId('baralho')).toContainText('68 cartas no monte')
+  await expect(mesa(page).getByTestId('lugar')).toHaveCount(0)
+  await expect(aviso(page)).toContainText('0 de 10 cartas viradas')
+  await expect(page.getByTestId('posicao-carta')).toHaveCount(0)
+
+  await page.getByRole('button', { name: 'Virar a carta 3, O que coroa' }).click()
+  await expect(cartasNaMesa(page).nth(2)).toHaveAttribute('role', 'img')
+  await expect(aviso(page)).toContainText('1 de 10 cartas viradas')
+  const posicoes = page.getByTestId('posicao')
+  await expect(posicoes.nth(2).getByTestId('posicao-carta')).toBeVisible()
+  await expect(page.getByTestId('posicao-carta')).toHaveCount(1)
+
+  await page.reload()
+  await expect(cartasNaMesa(page)).toHaveCount(10)
+  await expect(aviso(page)).toContainText('1 de 10 cartas viradas')
+
+  await page.getByRole('button', { name: 'Virar todas' }).click()
+  await expect(aviso(page)).toContainText('Todas as cartas estão viradas')
+  await expect(page.getByRole('button', { name: 'Virar todas' })).toHaveCount(0)
+  const codes = await cartasNaMesa(page).evaluateAll((els) => els.map((e) => e.dataset.carta))
+  expect(codes.every(Boolean)).toBe(true)
+  expect(new Set(codes).size).toBe(10)
+  await expect(page.getByTestId('posicao-carta')).toHaveCount(10)
+
+  // o nome na lista leva à carta, e voltar mantém a mesa
+  const nome = await posicoes.first().getByRole('link').textContent()
+  await posicoes.first().getByRole('link').click()
+  await expect(page.getByRole('heading', { name: nome, level: 1 })).toBeVisible()
+  await page.goBack()
+  await expect(aviso(page)).toContainText('Todas as cartas estão viradas')
+
+  await page.getByRole('button', { name: 'Recomeçar' }).click()
+  await expect(mesa(page).getByTestId('lugar')).toHaveCount(10)
+  await expect(page.getByTestId('baralho')).toContainText('78 cartas no monte')
+  await expect(page.getByRole('button', { name: 'Embaralhar', exact: true })).toBeVisible()
+})
+
+test('sem cartas invertidas, nenhuma carta sai invertida, e a escolha fica guardada', async ({ page, baseURL }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await abrirLogado(page, baseURL, '/tarot/tiragens?tiragem=cruz-celta')
+  const interruptor = page.getByRole('switch', { name: 'Cartas invertidas' })
+  await interruptor.click()
+  await expect(interruptor).toHaveAttribute('aria-checked', 'false')
+  // 3 rodadas de 10 cartas: com invertidas ligadas, a chance de nenhuma sair invertida seria de 1 em 10^9
+  for (let r = 0; r < 3; r++) {
+    await embaralharETirar(page, 10)
+    await page.getByRole('button', { name: 'Virar todas' }).click()
+    await expect(cartasNaMesa(page).and(page.locator('[data-invertida]'))).toHaveCount(0)
+    await expect(page.getByTestId('posicao-carta').filter({ hasText: 'invertida' })).toHaveCount(0)
+    await page.getByRole('button', { name: 'Recomeçar' }).click()
+  }
+  await page.reload()
+  await expect(page.getByRole('switch', { name: 'Cartas invertidas' })).toHaveAttribute('aria-checked', 'false')
+})
+
+test('trocar de tiragem começa uma leitura nova', async ({ page, baseURL }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await abrirLogado(page, baseURL, '/tarot/tiragens?tiragem=tres-cartas')
+  await embaralharETirar(page, 3)
+  await page.getByTestId('tiragens-menu').getByRole('link', { name: /Carta do dia/ }).click()
+  await expect(mesa(page).getByTestId('lugar')).toHaveCount(1)
+  await expect(page.getByTestId('baralho')).toContainText('78 cartas no monte')
+  await embaralharETirar(page, 1)
+  await page.getByRole('button', { name: 'Virar a carta 1, O dia' }).click()
+  await expect(aviso(page)).toContainText('A carta está virada')
+})
+
+for (const tema of TEMAS) {
+  test(`segue o design system, tema ${tema}`, async ({ page, baseURL }) => {
+    await abrirLogado(page, baseURL, '/tarot/tiragens?tiragem=cruz-celta')
+    await aplicarTema(page, tema)
+    const pagina = page.getByTestId('pagina-tiragens')
+    await expect(pagina).toBeVisible()
+    expect(await coresForaDosTokens(pagina, Object.values(cores[tema]))).toEqual([])
+    expect(await textosSemContraste(pagina)).toEqual([])
+    expect(await alvosPequenos(pagina)).toEqual([])
+    expect(await acoesOuro(page.locator('body'), cores[tema].ouro)).toHaveLength(1)
+
+    // de novo com as cartas na mesa, metade virada
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await embaralharETirar(page, 10)
+    for (const i of [3, 5, 6, 8, 10]) await cartasNaMesa(page).nth(i - 1).getByRole('button').click()
+    await expect(aviso(page)).toContainText('5 de 10')
+    expect(await coresForaDosTokens(pagina, Object.values(cores[tema]))).toEqual([])
+    expect(await textosSemContraste(pagina)).toEqual([])
+    expect(await alvosPequenos(pagina)).toEqual([])
+    expect(await acoesOuro(page.locator('body'), cores[tema].ouro)).toHaveLength(1)
+  })
+}
