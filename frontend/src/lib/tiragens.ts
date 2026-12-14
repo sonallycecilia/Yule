@@ -1,6 +1,9 @@
 // As tiragens de tarô: cada uma é uma lista de posições, com o nome, o que a posição pergunta e
 // onde a carta fica na mesa. É conteúdo fixo, como as cartas, então fica no front.
-// O sorteio (embaralhar, tirar, invertida ou não) ainda vai entrar aqui.
+// O sorteio (embaralhar, invertidas) fica em lib/sorteio.ts.
+
+import type { ShuffleMethodCode } from '../api/types.ts'
+import type { Metodo } from './sorteio.ts'
 
 export interface Posicao {
   nome: string
@@ -31,11 +34,12 @@ export const TIRAGENS: Tiragem[] = [
   {
     id: 'tres-cartas',
     nome: 'Passado, presente e futuro',
-    resumo: 'A tiragem mais simples para olhar um caminho: de onde você vem, onde está e para onde as coisas apontam.',
+    resumo: 'Para olhar um caminho: de onde você vem, onde está, para onde as coisas apontam e o que o tarô aconselha.',
     posicoes: [
       { nome: 'Passado', sentido: 'O que trouxe você até aqui.', x: 0, y: 0 },
       { nome: 'Presente', sentido: 'O que está em jogo agora.', x: 1, y: 0 },
       { nome: 'Futuro', sentido: 'Para onde as coisas tendem, se nada mudar.', x: 2, y: 0 },
+      { nome: 'Conselho', sentido: 'O que o tarô aconselha para seguir esse caminho.', x: 1, y: 1 },
     ],
   },
   {
@@ -81,3 +85,16 @@ export const tiragemPorId = (id: string) => TIRAGENS.find((t) => t.id === id)
 
 /** “1 carta”, “3 cartas”. */
 export const quantasCartas = (t: Tiragem) => `${t.posicoes.length} ${t.posicoes.length === 1 ? 'carta' : 'cartas'}`
+
+/** Os jeitos de embaralhar, na ordem dos botões da mesa. */
+export const NOME_DO_METODO: Record<Metodo, string> = {
+  aleatorio: 'Aleatório',
+  intercalar: 'Intercalar',
+  'por-cima': 'Por cima',
+  cortar: 'Cortar',
+  lavar: 'Lavar na mesa',
+}
+
+/** 'por-cima' ↔ 'POR_CIMA': o jeito de embaralhar como a API grava. */
+export const metodoParaApi = (m: Metodo) => m.toUpperCase().replace('-', '_') as ShuffleMethodCode
+export const metodoDaApi = (c: ShuffleMethodCode) => c.toLowerCase().replace('_', '-') as Metodo

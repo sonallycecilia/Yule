@@ -11,6 +11,7 @@ npm run test:telas   # telas de referência (docs/telas), sem servidor
 npm run test:web     # a página real; precisa do Yule rodando (npm start)
 npm test             # os dois
 npm run relatorio    # abre o relatório HTML da última execução
+npm run test:unidade # testes de unidade da lógica do front (Node puro, sem servidor nem navegador)
 ```
 
 Da raiz, `npm run test:telas` e `npm run test:web` fazem o mesmo. Se o PowerShell bloquear o `npm`, use `npm.cmd`.
@@ -28,6 +29,7 @@ Na página real, os testes criam uma conta descartável (como o `scripts/smoke-t
 
 ## Organização
 
+- `unidade/`: testes do Node puro (`node --test`) para a lógica do front, como os jeitos de embaralhar (`sorteio.test.mjs`). O Node 24 lê o TypeScript direto.
 - `lib/sessao.mjs`: login na página real. Pede um refresh token novo a cada teste, porque ele é de uso único.
 
 - `telas/`: um `*.spec.mjs` por tela de referência de `docs/telas/`, com os critérios de aceite da tarefa.

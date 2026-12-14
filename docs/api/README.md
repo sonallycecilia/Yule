@@ -26,6 +26,7 @@ Na página http://localhost:8080/api/docs/ estão os links para os quatro Swagge
 | `GET POST /rituals`, `GET PUT DELETE /rituals/{id}` | calendar | sim | rituais |
 | `GET POST /entries`, `GET PUT DELETE /entries/{id}` | diary | sim | entradas do diário |
 | `GET /tags` | diary | sim | tags com contagem |
+| `GET POST /readings`, `GET PUT DELETE /readings/{id}` | diary | sim | diário do tarô (tiragens guardadas) |
 | `GET POST /grimoire`, `GET PUT DELETE /grimoire/{id}` | grimoire | sim | fichas |
 | `POST /grimoire/{id}/links`, `DELETE /grimoire/{id}/links/{targetId}` | grimoire | sim | ligar fichas |
 | `POST /files`, `GET /files/{id}` | grimoire | sim | imagens |
@@ -39,6 +40,9 @@ Na página http://localhost:8080/api/docs/ estão os links para os quatro Swagge
 | Nova entrada / Editar entrada | `POST /entries` ou `PUT /entries/{id}` (+ `GET /grimoire` para "Citar algo do grimório", + `GET /tags` para sugerir tags) |
 | Diário (`/diario`) | `GET /entries?tag=&phase=&page=&size=12` + `GET /tags` para o filtro |
 | Entrada (`/diario/{id}`) | `GET /entries/{id}` + `GET /grimoire` (nomes das fichas citadas); apagar: `DELETE /entries/{id}` |
+| Tiragens (`/tarot/tiragens`) | as cartas e o sorteio são do front; "Salvar no diário" faz `POST /readings` |
+| Diário do tarô (`/tarot/diario`) | `GET /readings?spread=&page=&size=12` |
+| Tiragem guardada (`/tarot/diario/{id}`) | `GET /readings/{id}`; pergunta e anotações: `PUT /readings/{id}`; apagar: `DELETE /readings/{id}` |
 | Grimório (lista) | `GET /grimoire?type=&q=` |
 | Ficha | `GET /grimoire/{id}` + `GET /entries?grimoireItem={id}` ("Citado no diário") + `GET /files/{id}` (foto); ligar: `POST /grimoire/{id}/links`; desligar: `DELETE /grimoire/{id}/links/{targetId}`; apagar: `DELETE /grimoire/{id}` |
 | Nova ficha / Editar ficha | `POST /files` (foto) + `POST /grimoire` ou `PUT /grimoire/{id}` |
@@ -57,7 +61,7 @@ Envie o cabeçalho `Authorization: Bearer <accessToken>` em toda rota marcada co
 - Os enums vêm em MAIÚSCULAS sem acento (`MINGUANTE`, `ESCORPIAO`). Quando aparecem na interface, a resposta traz também um campo `*Name` com o texto pronto (`"phaseName": "Lua Minguante"`, `"signName": "Escorpião"`).
 - A iluminação da Lua é um número de 0 a 1. Para mostrar em porcentagem, multiplique por 100.
 
-### Listas paginadas (`GET /entries`)
+### Listas paginadas (`GET /entries`, `GET /readings`)
 ```json
 { "items": [ ... ], "page": 0, "size": 20, "totalItems": 42, "totalPages": 3 }
 ```

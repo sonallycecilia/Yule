@@ -11,6 +11,10 @@ import type {
   ItemType,
   LoginRequest,
   Page,
+  Reading,
+  ReadingFilter,
+  ReadingRequest,
+  ReadingUpdate,
   RegisterRequest,
   Sabbat,
   CalendarMonth,
@@ -51,6 +55,14 @@ export const entriesApi = {
     return [first, ...rest].flatMap((p) => p.items).filter((e) => !seen.has(e.id) && seen.add(e.id))
   },
   tags: () => request<TagCount[]>('/tags'),
+}
+
+export const readingsApi = {
+  list: (filter: ReadingFilter = {}) => request<Page<Reading>>('/readings', { query: { ...filter } }),
+  get: (id: string) => request<Reading>(`/readings/${id}`),
+  create: (body: ReadingRequest) => request<Reading>('/readings', { method: 'POST', body }),
+  update: (id: string, body: ReadingUpdate) => request<Reading>(`/readings/${id}`, { method: 'PUT', body }),
+  remove: (id: string) => request<void>(`/readings/${id}`, { method: 'DELETE' }),
 }
 
 export const grimoireApi = {

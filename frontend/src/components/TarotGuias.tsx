@@ -4,9 +4,10 @@ import { cx } from './cx.ts'
 const GUIAS = [
   { to: '/tarot', label: 'Cartas' },
   { to: '/tarot/tiragens', label: 'Tiragens' },
+  { to: '/tarot/diario', label: 'Diário' },
 ]
 
-/** As guias da aba Tarô (Cartas e Tiragens), logo abaixo do nome da aba. */
+/** As guias da aba Tarô (Cartas, Tiragens e Diário), logo abaixo do nome da aba. */
 export default function TarotGuias() {
   return (
     <nav data-testid="tarot-guias" aria-label="Seções do tarô" className="border-b border-linha">

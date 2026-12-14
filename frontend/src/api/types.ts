@@ -87,6 +87,59 @@ export interface EntryFilter {
   size?: number
 }
 
+// ——— Diário do tarô (diary-service, /readings) ———
+
+/** Jeitos de embaralhar, como a API grava (ver lib/sorteio.ts, que usa 'por-cima' etc.). */
+export type ShuffleMethodCode = 'ALEATORIO' | 'INTERCALAR' | 'POR_CIMA' | 'CORTAR' | 'LAVAR'
+
+export interface ReadingCard {
+  /** posição na tiragem, a partir de 1 */
+  position: number
+  /** código da carta (ar00, cu03…) */
+  card: string
+  reversed: boolean
+}
+
+export interface Reading {
+  id: string
+  readingDate: string
+  /** id da tiragem em lib/tiragens.ts (ex.: cruz-celta) */
+  spread: string
+  question: string
+  notes: string
+  withReversed: boolean
+  shuffles: ShuffleMethodCode[]
+  cards: ReadingCard[]
+  /** calculado pelo servidor a partir de readingDate */
+  moon: MoonSnapshot
+  createdAt: string
+  updatedAt: string
+}
+
+/** Corpo de POST /readings. Não leva a Lua: o servidor calcula. */
+export interface ReadingRequest {
+  spread: string
+  question?: string
+  notes?: string
+  readingDate?: string
+  withReversed: boolean
+  shuffles: ShuffleMethodCode[]
+  cards: ReadingCard[]
+}
+
+/** Corpo de PUT /readings/{id}: as cartas ficam como saíram. */
+export interface ReadingUpdate {
+  question: string
+  notes: string
+}
+
+export interface ReadingFilter {
+  spread?: string
+  card?: string
+  page?: number
+  size?: number
+}
+
 export interface Page<T> {
   items: T[]
   page: number

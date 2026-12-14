@@ -1,4 +1,4 @@
-# diary-service: entradas e tags
+# diary-service: entradas, tags e diário do tarô
 
 Base: `http://localhost:8080/api`. Todas as rotas precisam de login. Código: `backend/services/diary-service`. Tabelas: schema `diary` ([dados.md](../dados.md#schema-diary-diary-service)).
 
@@ -95,3 +95,105 @@ O corpo é igual ao do POST e **substitui** a entrada inteira (tags e citações
 ```json
 [ { "name": "cristais", "count": 3 }, { "name": "sonhos", "count": 1 } ]
 ```
+
+---
+
+## Diário do tarô: tiragens guardadas
+
+As tiragens feitas em `/tarot/tiragens` e salvas no diário. As tiragens em si (nomes e posições) e as 78 cartas são conteúdo fixo do frontend (`frontend/src/lib/tiragens.ts` e `src/data/tarot.json`); a API guarda só o que saiu: o id da tiragem, as cartas por posição, a pergunta, as anotações e a Lua.
+
+### Tiragem guardada (`ReadingResponse`)
+
+```json
+{
+  "id": "6f435cee-2f01-4c02-a499-64cf3b2fca90",
+  "readingDate": "2026-12-24T01:00:00Z",
+  "spread": "tres-cartas",
+  "question": "O que pede atenção?",
+  "notes": "A Lua apareceu de novo.",
+  "withReversed": true,
+  "shuffles": ["INTERCALAR", "CORTAR"],
+  "cards": [
+    { "position": 1, "card": "ar18", "reversed": false },
+    { "position": 2, "card": "cu03", "reversed": true },
+    { "position": 3, "card": "pe10", "reversed": false },
+    { "position": 4, "card": "ar17", "reversed": false }
+  ],
+  "moon": {
+    "phase": "CHEIA",
+    "phaseName": "Lua Cheia",
+    "sign": "CANCER",
+    "signName": "Câncer",
+    "illumination": 0.998
+  },
+  "createdAt": "2026-12-24T01:02:11.410Z",
+  "updatedAt": "2026-12-24T01:02:11.410Z"
+}
+```
+
+| Campo | Significado |
+|---|---|
+| `readingDate` | Momento da tiragem (o front manda a hora em que o monte foi aberto). |
+| `spread` | Id da tiragem em `lib/tiragens.ts`: `carta-do-dia`, `tres-cartas`, `lua-nova`, `lua-cheia`, `cruz-celta`. O serviço só confere o formato (`[a-z0-9-]`, até 40), então uma tiragem nova no front não muda a API. |
+| `withReversed` | Se a leitura valia com cartas invertidas. Quando é `false`, todas as cartas voltam com `reversed: false`. |
+| `shuffles` | Os jeitos de embaralhar usados, em ordem: `ALEATORIO`, `INTERCALAR`, `POR_CIMA`, `CORTAR`, `LAVAR`. |
+| `cards` | Uma por posição, de 1 a N sem buracos, em ordem. `card` é o código da carta: `ar00`…`ar21` (Arcanos Maiores) ou `wa`/`cu`/`sw`/`pe` + `01`…`14` (Paus, Copas, Espadas, Ouros). |
+| `moon` | **Calculado pelo serviço** a partir de `readingDate`, como nas entradas. |
+
+### `GET /readings`: histórico
+**200** com uma página de `ReadingResponse`, da mais recente para a mais antiga.
+
+| Parâmetro | Exemplo | Efeito |
+|---|---|---|
+| `spread` | `cruz-celta` | só essa tiragem |
+| `card` | `ar18` | só tiragens em que essa carta saiu |
+| `page`, `size` | `0`, `12` | paginação (`size` de 1 a 100) |
+
+```http
+GET /api/readings?card=cu03
+```
+```json
+{ "items": [ { …ReadingResponse… } ], "page": 0, "size": 20, "totalItems": 1, "totalPages": 1 }
+```
+
+### `POST /readings`: guardar
+**201** com a `ReadingResponse` criada.
+
+```json
+{
+  "spread": "tres-cartas",
+  "question": "O que pede atenção?",
+  "notes": "",
+  "readingDate": "2026-12-23T22:00:00-03:00",
+  "withReversed": true,
+  "shuffles": ["INTERCALAR", "CORTAR"],
+  "cards": [
+    { "position": 1, "card": "ar18", "reversed": false },
+    { "position": 2, "card": "cu03", "reversed": true },
+    { "position": 3, "card": "pe10", "reversed": false },
+    { "position": 4, "card": "ar17", "reversed": false }
+  ]
+}
+```
+
+| Campo | Obrigatório | Regras |
+|---|---|---|
+| `spread` | sim | `[a-z0-9-]`, até 40 caracteres |
+| `cards` | sim | de 1 a 20; posições 1 a N, cada uma uma vez; a mesma carta não pode sair duas vezes; códigos válidos. Senão, **400**. |
+| `question` | não | até 500 caracteres |
+| `notes` | não | até 20.000 caracteres |
+| `readingDate` | não | instante ISO 8601. Se faltar, vale o momento do salvamento. |
+| `withReversed` | não | padrão `true` |
+| `shuffles` | não | até 80 |
+
+### `GET /readings/{id}`: detalhe
+**200** com uma `ReadingResponse`, ou **404**.
+
+### `PUT /readings/{id}`: alterar a pergunta e as anotações
+As cartas ficam como saíram: só estes dois campos mudam. Responde **200** com a `ReadingResponse` atualizada.
+```json
+{ "question": "O que pede atenção agora?", "notes": "A Lua apareceu de novo." }
+```
+
+### `DELETE /readings/{id}`: apagar
+**204**.

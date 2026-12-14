@@ -1,8 +1,8 @@
 // Hooks do TanStack Query: cache, carregamento e atualização das telas depois de cada gravação.
 import { useEffect, useState } from 'react'
 import { keepPreviousData, useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { calendarApi, entriesApi, filesApi, grimoireApi } from './endpoints.ts'
-import type { EntryFilter, EntryRequest, Hemisphere, ItemRequest, ItemType } from './types.ts'
+import { calendarApi, entriesApi, filesApi, grimoireApi, readingsApi } from './endpoints.ts'
+import type { EntryFilter, EntryRequest, Hemisphere, ItemRequest, ItemType, ReadingFilter, ReadingRequest, ReadingUpdate } from './types.ts'
 
 /** Chaves do cache. Invalidar `keys.entries` recarrega todas as listas de entradas, com qualquer filtro. */
 export const keys = {
@@ -12,6 +12,9 @@ export const keys = {
   entry: (id: string) => ['entries', 'detail', id] as const,
   entriesBetween: (from: string, to: string) => ['entries', 'between', from, to] as const,
   tags: ['tags'] as const,
+  readings: ['readings'] as const,
+  readingPages: (f: ReadingFilter) => ['readings', 'pages', f] as const,
+  reading: (id: string) => ['readings', 'detail', id] as const,
   grimoire: ['grimoire'] as const,
   grimoireList: (f: { type?: ItemType; q?: string }) => ['grimoire', 'list', f] as const,
   item: (id: string) => ['grimoire', 'detail', id] as const,
@@ -67,6 +70,43 @@ export function useDeleteEntry() {
       void qc.invalidateQueries({ queryKey: keys.entries })
       void qc.invalidateQueries({ queryKey: keys.tags })
     },
+  })
+}
+
+// ——— Diário do tarô ———
+
+/** Histórico de tiragens com "Carregar mais", da mais recente para a mais antiga. */
+export const useReadingPages = (filter: Omit<ReadingFilter, 'page'> = {}) =>
+  useInfiniteQuery({
+    queryKey: keys.readingPages(filter),
+    queryFn: ({ pageParam }) => readingsApi.list({ ...filter, page: pageParam }),
+    initialPageParam: 0,
+    getNextPageParam: (last) => (last.page + 1 < last.totalPages ? last.page + 1 : undefined),
+  })
+
+export const useReading = (id: string) => useQuery({ queryKey: keys.reading(id), queryFn: () => readingsApi.get(id) })
+
+export function useCreateReading() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: (body: ReadingRequest) => readingsApi.create(body),
+    onSuccess: () => qc.invalidateQueries({ queryKey: keys.readings }),
+  })
+}
+
+export function useUpdateReading() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: ({ id, body }: { id: string; body: ReadingUpdate }) => readingsApi.update(id, body),
+    onSuccess: () => qc.invalidateQueries({ queryKey: keys.readings }),
+  })
+}
+
+export function useDeleteReading() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: readingsApi.remove,
+    onSuccess: () => qc.invalidateQueries({ queryKey: keys.readings }),
   })
 }
 

@@ -33,4 +33,4 @@ yule:
   jwt:
     secret: ${JWT_SECRET:dev-only-secret-troque-em-producao-0123456789}
   openapi:
-    description: Entradas do diário (com fase, signo e iluminação da Lua calculados ao salvar) e tags.
+    description: Entradas do diário (com fase, signo e iluminação da Lua calculados ao salvar), tags e as tiragens de tarô salvas.

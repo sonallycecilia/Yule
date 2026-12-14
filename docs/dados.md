@@ -16,6 +16,7 @@ erDiagram
     AUTH_USERS ||--o{ DIARY_ENTRIES : "user_id"
     AUTH_USERS ||--o{ GRIMOIRE_ITEMS : "user_id"
     AUTH_USERS ||--o{ CALENDAR_RITUALS : "user_id"
+    AUTH_USERS ||--o{ DIARY_READINGS : "user_id"
     DIARY_ENTRIES }o..o{ GRIMOIRE_ITEMS : "entry_grimoire_refs (cita)"
     CALENDAR_RITUALS }o..o| DIARY_ENTRIES : "entry_id"
 ```
@@ -94,6 +95,39 @@ erDiagram
 
 - As três colunas `moon_*` são calculadas a partir de `entry_date` sempre que a entrada é criada ou alterada.
 - As tags são criadas automaticamente quando aparecem numa entrada pela primeira vez.
+
+### Diário do tarô (`V2__tarot_readings.sql`)
+
+```mermaid
+erDiagram
+    readings ||--|{ reading_cards : ""
+    readings {
+        uuid id PK
+        uuid user_id
+        timestamptz reading_date "momento da tiragem"
+        varchar spread "id da tiragem no front (cruz-celta)"
+        varchar question
+        text notes
+        boolean with_reversed
+        varchar shuffles "jeitos de embaralhar, separados por vírgula"
+        varchar moon_phase "calculado"
+        varchar moon_sign "calculado"
+        float moon_illumination "calculado, 0 a 1"
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    reading_cards {
+        uuid reading_id PK, FK
+        int position PK "1 a N"
+        varchar card_code "ar00…ar21, wa/cu/sw/pe01…14"
+        boolean reversed
+    }
+```
+
+- `readings` tem índice em `(user_id, reading_date)`, para o histórico; `reading_cards` tem índice em `card_code`, para `GET /readings?card=`.
+- As cartas de uma tiragem são apagadas junto com ela (`ON DELETE CASCADE`) e não mudam depois de salvas.
+- `shuffles` guarda `ALEATORIO`, `INTERCALAR`, `POR_CIMA`, `CORTAR` ou `LAVAR` em ordem (ex.: `INTERCALAR,CORTAR`).
+- As colunas `moon_*` têm os mesmos valores das entradas e são calculadas a partir de `reading_date` ao salvar.
 
 ---
 

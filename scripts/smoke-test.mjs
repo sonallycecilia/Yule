@@ -152,6 +152,36 @@ await call('PUT', `/entries/${entry.id}`, { body: { ...entry, entryDate: '2026-1
 const updated = await call('GET', `/entries/${entry.id}`)
 check('Lua recalculada ao mudar a data', updated.moon.phase === 'CHEIA', `${updated.moon.phaseName} em ${updated.moon.signName}`)
 
+// ——— diary-service: diário do tarô ———
+console.log('\ndiary-service (tiragens)')
+const reading = await call('POST', '/readings', {
+  expect: 201,
+  body: {
+    spread: 'tres-cartas',
+    question: 'O que pede atenção?',
+    readingDate: '2026-12-23T22:00:00-03:00',
+    withReversed: true,
+    shuffles: ['INTERCALAR', 'CORTAR'],
+    cards: [
+      { position: 1, card: 'ar18', reversed: false },
+      { position: 2, card: 'cu03', reversed: true },
+      { position: 3, card: 'pe10', reversed: false },
+      { position: 4, card: 'ar17', reversed: false },
+    ],
+  },
+})
+check('tiragem com Lua e cartas em ordem', reading.moon?.phase === 'CHEIA' && reading.cards?.map((c) => c.card).join() === 'ar18,cu03,pe10,ar17',
+  `${reading.moon?.phaseName}, ${reading.cards?.length} cartas`)
+await call('POST', '/readings', { expect: 400, body: { spread: 'tres-cartas', cards: [{ position: 1, card: 'ar18' }, { position: 1, card: 'cu03' }] } })
+await call('POST', '/readings', { expect: 400, body: { spread: 'carta-do-dia', cards: [{ position: 1, card: 'xx99' }] } })
+const byCard = await call('GET', '/readings?card=cu03')
+check('histórico filtrado por carta', byCard.totalItems === 1)
+await call('PUT', `/readings/${reading.id}`, { body: { question: 'O que pede atenção agora?', notes: 'A Lua apareceu de novo.' } })
+const readingAgain = await call('GET', `/readings/${reading.id}`)
+check('pergunta e anotações editadas', readingAgain.notes === 'A Lua apareceu de novo.' && readingAgain.cards.length === 4)
+await call('DELETE', `/readings/${reading.id}`, { expect: 204 })
+await call('GET', `/readings/${reading.id}`, { expect: 404 })
+
 // ——— calendar-service (com login) ———
 console.log('\ncalendar-service (rituais)')
 await call('POST', '/rituals', { expect: 201, body: { name: 'Banho de limpeza', ritualDate: '2026-12-23', intention: 'Fechar o ano', entryId: entry.id } })

@@ -9,16 +9,42 @@
   }
 }
 
-/* Tiragens: o monte embaralhando (as duas cartas de cima se abrem e voltam) e as cartas caindo na mesa. */
-@keyframes embaralhar-esq {
-  0%, 100% { transform: none; }
-  50% { transform: translateX(-45%) rotate(-10deg); }
-}
-@keyframes embaralhar-dir {
-  0%, 100% { transform: none; }
-  50% { transform: translateX(45%) rotate(10deg); }
-}
+/* Tiragens: as cartas aparecendo no monte aberto e caindo na mesa. */
 @keyframes dar-carta {
   from { opacity: 0; transform: translateY(-12px) scale(0.94); }
   to { opacity: 1; transform: none; }
+}
+
+/* Os gestos de embaralhar no monte fechado (as camadas de cima se mexem; o resultado já está sorteado). */
+@keyframes gesto-agitar {
+  0%, 100% { transform: none; }
+  25% { transform: translateX(-6px) rotate(-4deg); }
+  75% { transform: translateX(6px) rotate(4deg); }
+}
+@keyframes gesto-abrir-esq {
+  0%, 100% { transform: none; }
+  50% { transform: translateX(-45%) rotate(-10deg); }
+}
+@keyframes gesto-abrir-dir {
+  0%, 100% { transform: none; }
+  50% { transform: translateX(45%) rotate(10deg); }
+}
+@keyframes gesto-subir {
+  0%, 100% { transform: none; }
+  50% { transform: translate(8%, -30%); }
+}
+@keyframes gesto-lavar-a {
+  0%, 100% { transform: none; }
+  33% { transform: translate(-40%, 10%) rotate(-25deg); }
+  66% { transform: translate(30%, -8%) rotate(20deg); }
+}
+@keyframes gesto-lavar-b {
+  0%, 100% { transform: none; }
+  33% { transform: translate(40%, -10%) rotate(30deg); }
+  66% { transform: translate(-35%, 8%) rotate(-20deg); }
+}
+@keyframes gesto-lavar-c {
+  0%, 100% { transform: none; }
+  33% { transform: translate(30%, 14%) rotate(-15deg); }
+  66% { transform: translate(-30%, -12%) rotate(25deg); }
 }

@@ -11,7 +11,8 @@
     "sabbats:seed": "node scripts/sabbats-seed.mjs",
     "tarot:gerar": "node scripts/tarot-gerar.mjs",
     "test:telas": "npm --prefix tests run test:telas",
-    "test:web": "npm --prefix tests run test:web"
+    "test:web": "npm --prefix tests run test:web",
+    "test:unidade": "npm --prefix tests run test:unidade"
   },
   "engines": {
     "node": ">=18"
